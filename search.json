@@ -263,7 +263,84 @@
     "href": "chapters/ch03-measurement-as-intelligence.html",
     "title": "3  Measurement as intelligence",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. How metrology moves from reporting what happened to informing decisions. Based on “From Measurement to Intelligence: Rethinking Semiconductor Metrology”.",
+    "text": "3.1 Three old questions, four new ones\nWhy it matters. A fab spends a large share of its equipment budget and cycle time on measurement. Most of that information is used once, to pass or fail a wafer, and then filed. The same numbers, read with physics and connected to later steps, could warn of problems before they reach the customer and tell engineers which knob to turn.\nFor decades, semiconductor metrology has answered three questions:\nThese questions remain essential. As manufacturing grows more complex, they are no longer sufficient. The next challenge is to move from measuring process outcomes to understanding, predicting and influencing them.\nTake silicon wafer manufacturing. Modern tools measure wafer geometry (thickness, flatness, BOW, warp), surface defects, crystal quality and material properties on almost every wafer. Yet much of this information is still used for specification compliance, process monitoring and root-cause analysis after the fact.\nA measurement system connected to physics-based models and machine learning could do four more things:\nThis is the path from conventional metrology toward AI-assisted metrology and, for some decisions, closed-loop manufacturing.\nLesson: a measurement that is only compared with a limit is a measurement used once.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html#three-old-questions-four-new-ones",
+    "href": "chapters/ch03-measurement-as-intelligence.html#three-old-questions-four-new-ones",
+    "title": "3  Measurement as intelligence",
+    "section": "",
+    "text": "What happened?\nWhere did it happen?\nHow far did the process deviate from specification?\n\n\n\n\n\n\n\n\n\n\n\n\nLevel\nWhat metrology does\nExample question\n\n\n\n\nUnderstand\nRelate process conditions and material behavior to what is measured\nWhy did BOW rise on this lot?\n\n\nPredict\nAnticipate a result before it is measured, or before the next step\nWhat will BOW be after epi?\n\n\nRecommend\nSuggest an action within physical and quality limits\nWhich wafers need an extra check, which recipe needs review?\n\n\nLearn\nImprove its models from validated feedback\nWas the prediction right, and what did it miss?",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html#a-prediction-is-not-a-controller",
+    "href": "chapters/ch03-measurement-as-intelligence.html#a-prediction-is-not-a-controller",
+    "title": "3  Measurement as intelligence",
+    "section": "3.2 A prediction is not a controller",
+    "text": "3.2 A prediction is not a controller\nThere is an important distinction. A model that predicts well is not automatically a reliable process controller.\nSemiconductor manufacturing involves complex physical interactions, measurement uncertainty, equipment variation and strict quality requirements. A recommendation has to be grounded in physical understanding, validated against experimental evidence and deployed within clear engineering control boundaries. Otherwise a model that was right on average can push a process in the wrong direction on exactly the wafers that matter.\nThe objective is not to remove engineers from decisions. It is to extend their ability to understand and control systems that are now too complex to watch by hand. When AI should move from recommending to acting is the subject of Chapter 7 and Chapter 8.\nLesson: prediction earns a seat at the table; only validation earns the right to act.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html#a-worked-example-predicting-bow-after-epi",
+    "href": "chapters/ch03-measurement-as-intelligence.html#a-worked-example-predicting-bow-after-epi",
+    "title": "3  Measurement as intelligence",
+    "section": "3.3 A worked example: predicting BOW after epi",
+    "text": "3.3 A worked example: predicting BOW after epi\nThe data in this example are fictional, built to show the pattern.\nChapter 2 explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.\nFor a thin film on a much thicker substrate, Stoney’s equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius \\(r\\) is approximately\n\\[\n\\Delta\\text{BOW} \\approx \\frac{3\\,\\varepsilon\\,h_f\\,r^2}{h_s^2},\n\\]\nwhere \\(\\varepsilon\\) is the lattice mismatch, \\(h_f\\) the epi thickness and \\(h_s\\) the substrate thickness. With boron, \\(\\varepsilon \\approx \\beta N\\) (Chapter 2), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.\nFor a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at \\(10^{19}\\) cm⁻³ gives a mismatch of about \\(5\\times10^{-5}\\) and a predicted BOW change of about 22 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.\nThe physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (Chapter 2), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 fictional wafers:\n\nData only: a straight-line fit on raw inputs (doping, epi thickness, substrate thickness).\nPhysics only: the formula above, no fitting.\nPhysics plus learned residual: the formula as the main feature, with a small correction learned from data for what it leaves out.\n\nAll three are trained on wafers with moderate doping and tested on a later group with heavier doping, the situation in which a model is most likely to be wrong.\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(3)\nbeta, r = 5e-24, 0.15                       # cm^3/atom, m\n\ndef make(n, n_lo, n_hi):\n    N = 10 ** rng.uniform(np.log10(n_lo), np.log10(n_hi), n)    # boron, cm^-3\n    hf = rng.uniform(3e-6, 6e-6, n)                             # epi thickness, m\n    hs = rng.normal(775e-6, 5e-6, n)                            # substrate thickness, m\n    eps = beta * N\n    physics = 3 * eps * hf * r**2 / hs**2 * 1e6                 # µm\n    # \"true\" behavior (fictional): partial relaxation at high strain-thickness, plus scatter\n    relax = 1 / (1 + (eps * hf / 6e-10) ** 2)\n    true = physics * (0.8 + 0.2 * relax) + rng.normal(0, 1.5, n)\n    return N, hf, hs, physics, true\n\nN_tr, hf_tr, hs_tr, ph_tr, y_tr = make(200, 2e18, 1e19)         # training: moderate doping\nN_te, hf_te, hs_te, ph_te, y_te = make(100, 1e19, 2.5e19)       # test: heavier doping\n\n# Data only: linear fit on raw inputs\nX = lambda N, hf, hs: np.column_stack([np.ones_like(N), N / 1e19, hf * 1e6, hs * 1e6])\nc_data, *_ = np.linalg.lstsq(X(N_tr, hf_tr, hs_tr), y_tr, rcond=None)\np_data = X(N_te, hf_te, hs_te) @ c_data\n\n# Physics only\np_phys = ph_te\n\n# Physics plus learned residual: correction as a function of strain x thickness\ns_tr, s_te = beta * N_tr * hf_tr * 1e10, beta * N_te * hf_te * 1e10\nc_res = np.polyfit(np.column_stack([s_tr])[:, 0], y_tr / ph_tr, 1)\np_hyb = ph_te * np.polyval(c_res, s_te)\n\nmae = lambda p: np.mean(np.abs(p - y_te))\nfig, ax = plt.subplots(figsize=(6, 4))\nlim = [0, max(y_te.max(), p_phys.max(), p_data.max()) * 1.05]\nax.plot(lim, lim, color=\"#888888\", lw=0.8)\nax.scatter(y_te, p_data, s=10, color=\"#e08a00\", alpha=0.7, label=f\"data only (error {mae(p_data):.1f} µm)\")\nax.scatter(y_te, p_phys, s=10, color=\"#1d6fd8\", alpha=0.7, label=f\"physics only (error {mae(p_phys):.1f} µm)\")\nax.scatter(y_te, p_hyb, s=10, color=\"#0e9488\", alpha=0.8, label=f\"physics + residual (error {mae(p_hyb):.1f} µm)\")\nax.set_xlim(lim); ax.set_ylim(lim)\nax.set_xlabel(\"Measured BOW change after epi (µm)\")\nax.set_ylabel(\"Predicted BOW change (µm)\")\nax.legend(fontsize=8, loc=\"upper left\")\nplt.tight_layout()\nplt.show()\n\nfor name, p in [(\"Data only\", p_data), (\"Physics only\", p_phys), (\"Physics + learned residual\", p_hyb)]:\n    print(f\"{name:28s} mean error {mae(p):5.1f} µm on heavier-doped test wafers\")\n\n\n\n\n\n\n\n\nFigure 3.1: Fictional data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out.\n\n\n\n\n\nData only                    mean error   3.7 µm on heavier-doped test wafers\nPhysics only                 mean error   2.9 µm on heavier-doped test wafers\nPhysics + learned residual   mean error   1.6 µm on heavier-doped test wafers\n\n\nThe data-only fit is the weakest on the new wafers. It treats doping and thickness as separate straight-line effects, while the physics says they multiply, so it scatters as soon as it leaves the range it was trained on. Physics alone captures the trend but overestimates the most strained wafers, because it does not know about relaxation. The hybrid keeps the physics as its backbone and learns only the correction, so it carries into the heavier-doped range with the smallest error. The further the models are asked to extrapolate, the more the hybrid’s advantage grows (exercise 2).\nNow the measurement becomes a decision tool. If post-epi BOW can be predicted to within a few micrometers before the wafer enters the reactor, engineers can flag the wafers likely to exceed a BOW limit, adjust the epi recipe or substrate choice for a lot, or measure fewer wafers that are safely inside the limit. Each of those is a recommendation. Each still needs a person, or a validated rule, to act on it.\nLesson: physics makes a measurement predictive; data makes the prediction honest.\nIn most fabs I have worked with, the geometry data that could have predicted a downstream problem was already in a database; nobody had connected it to the next step.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html#measurement-uncertainty-travels",
+    "href": "chapters/ch03-measurement-as-intelligence.html#measurement-uncertainty-travels",
+    "title": "3  Measurement as intelligence",
+    "section": "3.4 Measurement uncertainty travels",
+    "text": "3.4 Measurement uncertainty travels\nA prediction is only as good as the measurements it is built on. Every number in the example above (resistivity, thickness, BOW) has an uncertainty, and those uncertainties travel into the prediction. Two tools that disagree by a few micrometers on the same wafer, or a change in how a tool fits its reference plane, can look exactly like a process change (Chapter 4). Chapter 5 treats this in detail.\nFor an intelligent metrology system this means three things:\n\nEach measurement carries its method, tool and recipe version with it.\nEach prediction carries its uncertainty, not only a value.\nThe system knows its range. A prediction outside the conditions it was validated on is labeled as such.\n\nLesson: a number without its uncertainty and its method is not ready for a model.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch03-measurement-as-intelligence.html#what-this-means-for-an-ai-native-fab",
+    "title": "3  Measurement as intelligence",
+    "section": "3.5 What this means for an AI-native fab",
+    "text": "3.5 What this means for an AI-native fab\n\nUse every measurement twice: once to pass or fail the wafer, and once to learn about the process.\nStart with physics where it exists. A simple physical relation often predicts better outside the training range than a larger data-only model.\nLearn the residual, not the whole problem. Let data explain what physics leaves out.\nKeep recommendations inside engineering limits and record who acted on each one.\nClose the loop on learning before closing the loop on control. Check predictions against what really happened, every time.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html#lessons",
+    "href": "chapters/ch03-measurement-as-intelligence.html#lessons",
+    "title": "3  Measurement as intelligence",
+    "section": "3.6 Lessons",
+    "text": "3.6 Lessons\n\nA measurement only compared with a limit is used once.\nPrediction earns a seat at the table; validation earns the right to act.\nPhysics makes a measurement predictive; data makes the prediction honest.\nA number without its uncertainty and method is not ready for a model.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html#for-the-classroom",
+    "href": "chapters/ch03-measurement-as-intelligence.html#for-the-classroom",
+    "title": "3  Measurement as intelligence",
+    "section": "3.7 For the classroom",
+    "text": "3.7 For the classroom\nExercises\n\nUsing the formula in this chapter, estimate the BOW change for a 200 mm wafer, 725 µm thick, with a 5 µm epi layer on a substrate doped at \\(2\\times10^{19}\\) cm⁻³. Compare it with the 300 mm case and explain the difference.\nIn the worked example, move the test wafers to doping between \\(2.5\\times10^{19}\\) and \\(5\\times10^{19}\\) cm⁻³. How do the three errors change, and why does the hybrid degrade least? Then train on the full range with a random split: what does that hide?\nReplace the linear residual with a constant correction factor. When is that good enough?\nFor one measurement in a process you know, write down how it is used today, and one way it could be used to predict or recommend. What would you need to validate first?\n(Discussion) When should a metrology system move from detecting deviations to recommending, or even carrying out, corrective actions?\n\nSources and further reading\n\nG. G. Stoney, “The tension of metallic films deposited by electrolysis,” Proceedings of the Royal Society of London A 82, 172–175 (1909).\nUS Patent 4,769,689, “Stress relief in epitaxial wafers”: heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. https://patents.google.com/patent/US4769689\nH. Hu, “From Measurement to Intelligence: Rethinking Semiconductor Metrology,” AI-Native Manufacturing Notes, LinkedIn, October 10, 2026. https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/",
     "crumbs": [
       "Part I. Foundations: physics, materials and measurement",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
