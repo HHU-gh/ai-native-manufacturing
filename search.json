@@ -164,7 +164,95 @@
     "href": "chapters/ch02-silicon-to-epi.html",
     "title": "2  From silicon to epi: why AI chips start with the wafer",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. Plain-language primer on wafers and epitaxy, and why AI chips depend on them. Based on the Week 12 edition.",
+    "text": "2.1 What epi is\nWhy it matters. Every advanced AI chip is built on a layer of silicon only a few micrometers thick, about a twentieth the width of a human hair. If that layer is flawed, the chip runs slower, fails its tests or never works at all, and the cost lands on yield, price and delivery dates.\nThis chapter is written so that a manager, an investor or a first-year student can follow it. Engineers will find the physics in the notes and the worked example.\nEpi is short for epitaxy, from the Greek for “arranged on top.” It is a fresh layer of silicon crystal grown on a silicon wafer, atom by atom. The new atoms line up with the wafer’s crystal pattern, so the layer continues the same crystal without a seam.\nWhat changes is the doping: the tiny amount of another element, such as boron or phosphorus, added to set how well silicon conducts electricity. The wafer underneath, called the substrate, is often heavily doped. The epi layer on top is usually lightly doped, set to a precise value for the transistors that will be built in it.\nThink of an old tiled floor. You lay new tiles exactly on the grid of the old ones, so the new floor continues the pattern. But the new tiles are a hair larger. For the first few rows you can squeeze them into the old grid. Keep going, and the squeeze adds up.\nLesson: epi copies the substrate’s crystal, but not its doping, and that difference matters.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#why-ai-chips-depend-on-it",
+    "href": "chapters/ch02-silicon-to-epi.html#why-ai-chips-depend-on-it",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.2 Why AI chips depend on it",
+    "text": "2.2 Why AI chips depend on it\nA raw wafer, sliced from a large crystal grown from molten silicon, carries tiny imperfections from the way it was made: oxygen picked up from the crucible, clusters of missing atoms, and traces of the growth process (Chapter 4). For simple chips that is fine. For a leading-edge AI processor, with tens of billions of transistors on one chip, it is not.\nGrowing an epi layer gives the chip a purer, more uniform starting point. Engineers can set its thickness and electrical properties to a tight recipe, independent of the crystal underneath. The heavily doped substrate below can still do useful work, for example helping to trap metal contamination away from the devices.\nThis is why the industry association SEMI attributes the 2026 growth in silicon wafer shipments largely to AI-related demand for advanced epitaxial wafers for leading-edge logic.\nLesson: the more demanding the chip, the more it relies on a layer most people never see.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#why-it-is-so-hard-to-get-right",
+    "href": "chapters/ch02-silicon-to-epi.html#why-it-is-so-hard-to-get-right",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.3 Why it is so hard to get right",
+    "text": "2.3 Why it is so hard to get right\nEpi is grown in a reactor at temperatures above 1,000 °C, with silicon-carrying gases flowing over the wafer. Small changes in temperature, gas flow or timing leave traces that cannot be seen by eye:\n\nMisfit. Dopant atoms such as boron are smaller than silicon atoms, so a heavily doped substrate has slightly tighter atomic spacing than the lightly doped layer grown on it. The first atoms of the layer are forced to match the substrate. As the layer thickens, the strain builds, and past a certain thickness it is released by misfit dislocations: lines of broken crystal along the boundary that can make transistors leak current.\nBOW. The same strain can bend the whole wafer slightly, a shape engineers call BOW, which makes it harder to print chip patterns accurately and to bond wafers together later (Chapter 12).\nDopant creep. At growth temperature, dopant from the substrate drifts up into the new layer, blurring the boundary between the two.\nUneven thickness. A layer slightly thicker at the center than at the edge means chips from different parts of the wafer behave differently.\nSlip. Temperature differences across the wafer create stress that can make the crystal slide along its planes, leaving lines at the edge (Chapter 11).\n\n\n\n\n\n\n\nTipNote for engineers\n\n\n\nSubstitutional boron contracts the silicon lattice roughly in proportion to its concentration: the relative change in lattice spacing is about \\(\\Delta a / a \\approx -\\beta N\\), with \\(\\beta\\) of the order of \\(5\\times10^{-24}\\) cm³ per atom. At \\(N = 10^{19}\\) cm⁻³ the mismatch is about \\(5\\times10^{-5}\\); at \\(10^{20}\\) cm⁻³ it is about \\(5\\times10^{-4}\\). That looks tiny, but over a 300 mm wafer and a layer several micrometers thick it is enough to bow the wafer measurably and, past a critical thickness, to nucleate misfit dislocations at the interface. Dopant out-diffusion from the substrate is the second constraint: it sets a lower limit on how sharp the transition between substrate and layer can be for a given thermal budget.\n\n\nThe real problem is timing. Many of these flaws show up weeks later, when the finished chip fails a test. By then, hundreds of wafers may have gone through the same reactor.\nLesson: in epi, the cost of a mistake grows with every hour it goes unnoticed.\nThe epi excursions that cost the most in my experience were never the dramatic ones; they were small drifts that stayed inside specification long enough for nobody to look.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#a-worked-example-seeing-a-drift-before-it-crosses-the-line",
+    "href": "chapters/ch02-silicon-to-epi.html#a-worked-example-seeing-a-drift-before-it-crosses-the-line",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.4 A worked example: seeing a drift before it crosses the line",
+    "text": "2.4 A worked example: seeing a drift before it crosses the line\nThe data in this example are fictional, built to show the pattern.\nImagine one epi reactor growing a layer with a target thickness of 4.00 µm and a specification of ±3 percent. Every wafer is measured. From wafer 150, a slow drift starts: a coating building up inside the chamber nudges the thickness up by a tiny amount on every run, far smaller than the normal wafer-to-wafer scatter.\nThree ways of watching the same numbers are compared:\n\nSpecification limit: act only when a wafer is out of specification.\nClassic control chart: act when a single wafer falls outside three standard deviations of normal scatter.\nTrend-aware monitor: an exponentially weighted moving average (EWMA), which gives recent wafers more weight and so responds to a small, steady drift. It stands in for the simplest kind of model that watches every measurement.\n\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(12)\nn = 400\ntarget, sigma = 4.00, 0.025               # µm, normal wafer-to-wafer scatter (fictional)\ndrift_start, drift_per_wafer = 150, 0.0006  # µm per wafer after the start (fictional)\n\nwafer = np.arange(1, n + 1)\ndrift = np.where(wafer &gt;= drift_start, (wafer - drift_start) * drift_per_wafer, 0.0)\nthickness = target + drift + rng.normal(0, sigma, n)\n\nspec = 0.03 * target                      # ±3 % specification\nlam, L = 0.2, 3.0                         # EWMA weight and limit width\newma = np.empty(n)\nz = target\nfor i, x in enumerate(thickness):\n    z = lam * x + (1 - lam) * z\n    ewma[i] = z\newma_limit = L * sigma * np.sqrt(lam / (2 - lam))\n\ndef first(mask):\n    idx = np.flatnonzero(mask & (wafer &gt;= drift_start))\n    return int(wafer[idx[0]]) if idx.size else None\n\nalarm_spec = first(np.abs(thickness - target) &gt; spec)\nalarm_shewhart = first(np.abs(thickness - target) &gt; 3 * sigma)\nalarm_ewma = first(np.abs(ewma - target) &gt; ewma_limit)\n\nfig, ax = plt.subplots(figsize=(6.5, 3.6))\nax.plot(wafer, thickness, \".\", ms=3, color=\"#1f3b63\", alpha=0.5, label=\"measured thickness\")\nax.plot(wafer, ewma, color=\"#0e9488\", lw=2, label=\"trend-aware monitor (EWMA)\")\nax.axhline(target + spec, color=\"#e08a00\", ls=\"--\", lw=1.2, label=\"specification limit\")\nax.axhline(target + 3 * sigma, color=\"#1d6fd8\", ls=\":\", lw=1.2, label=\"3-sigma limit, single wafer\")\nax.axhline(target + ewma_limit, color=\"#0e9488\", ls=\":\", lw=1.2)\nax.axvline(drift_start, color=\"#888888\", lw=0.8)\nax.text(drift_start + 3, target - 0.075, \"drift starts\", fontsize=8, color=\"#555555\")\nax.set_xlabel(\"Wafer number\")\nax.set_ylabel(\"Epi thickness (µm)\")\nax.set_ylim(target - 0.09, target + 0.2)\nax.legend(fontsize=7.5, loc=\"upper left\")\nplt.tight_layout()\nplt.show()\n\nfor name, a in [(\"Trend-aware monitor (EWMA)\", alarm_ewma),\n                (\"Single-wafer 3-sigma limit\", alarm_shewhart),\n                (\"Specification limit\", alarm_spec)]:\n    print(f\"{name:28s} first alarm at wafer {a}  ({a - drift_start} wafers after the drift began)\")\n\n\n\n\n\n\n\n\nFigure 2.1: Fictional data: a slow thickness drift starting at wafer 150. The trend-aware monitor flags it well before any wafer leaves the specification.\n\n\n\n\n\nTrend-aware monitor (EWMA)   first alarm at wafer 174  (24 wafers after the drift began)\nSingle-wafer 3-sigma limit   first alarm at wafer 222  (72 wafers after the drift began)\nSpecification limit          first alarm at wafer 276  (126 wafers after the drift began)\n\n\nThe specification limit is the last to react: by the time one wafer is out of specification, the reactor has been drifting for a long stretch, and every wafer grown in that stretch was a little further off target than the one before. The single-wafer chart reacts sooner, but only when random scatter happens to push one wafer over its line. The trend-aware monitor reacts first, because it is built to notice a small change that persists. It is not free: like any alarm, it can also fire when nothing has changed, and setting its sensitivity is a trade-off between early warnings and false ones (exercise 4).\nNone of this needs a large model. It needs every wafer to be measured and read, every time, with a method that is looking for the right kind of change. That is the part people struggle to do at scale and machines do well.\nLesson: the earliest warning comes from watching every wafer for persistent change, not from waiting for one wafer to fail.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#where-ai-comes-in",
+    "href": "chapters/ch02-silicon-to-epi.html#where-ai-comes-in",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.5 Where AI comes in",
+    "text": "2.5 Where AI comes in\nThis is where AI earns its place. Every epi wafer is measured: its shape, its thickness map, its surface. Each measurement is a small picture of what happened in the reactor. An engineer can review a handful. A model can review all of them, compare them with the reactor’s own logs, and notice when a pattern starts to drift before it crosses a limit, as in the example above but across many measurements at once.\nThink of it as a probation period. A new AI system does not get to make decisions on day one. First it watches and flags. Engineers check its warnings against what really happened. Only when it has been right, lot after lot, does it earn the authority to act on its own, perhaps by deciding which wafers need an extra check (Chapter 8, Chapter 9).\nLesson: AI earns trust in a fab the same way a new engineer does, one lot at a time.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#why-this-matters-beyond-the-fab",
+    "href": "chapters/ch02-silicon-to-epi.html#why-this-matters-beyond-the-fab",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.6 Why this matters beyond the fab",
+    "text": "2.6 Why this matters beyond the fab\nDemand for AI chips is putting pressure on the whole supply chain, right down to the wafer. TrendForce reported in September 2026 that new long-term contract prices for 300 mm wafers, epi wafers included, could rise substantially in 2027. When a material becomes more expensive and harder to get, wasting it becomes more expensive too.\nFor leaders and investors, the message is simple. The race in AI hardware is not only about chip design. It is also about how well the industry controls the earliest, least visible steps of manufacturing, and how quickly it learns from them.\nLesson: the next gains in AI hardware may come from the bottom of the stack, not the top.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch02-silicon-to-epi.html#what-this-means-for-an-ai-native-fab",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.7 What this means for an AI-native fab",
+    "text": "2.7 What this means for an AI-native fab\n\nMeasure every epi wafer that matters, and keep the reactor’s logs with the measurement, so a model can connect cause and effect.\nWatch for persistent change, not only for out-of-specification wafers. Trend-aware monitoring is the first, cheapest step.\nRespect the physics of the stack. Substrate doping, layer thickness and thermal budget set the limits for misfit, BOW and dopant creep; a model should know them as inputs.\nLet AI earn authority in stages: watch, recommend, then act on low-risk decisions.\nExplain epi to non-engineers. Budgets and supply decisions for AI hardware are made by people who have never heard the word.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#lessons",
+    "href": "chapters/ch02-silicon-to-epi.html#lessons",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.8 Lessons",
+    "text": "2.8 Lessons\n\nEpi copies the substrate’s crystal, but not its doping.\nThe more demanding the chip, the more it depends on this hidden layer.\nIn epi, the cost of a mistake grows with every hour it goes unnoticed.\nThe earliest warning comes from watching every wafer for persistent change.\nAI earns trust one lot at a time.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html#for-the-classroom",
+    "href": "chapters/ch02-silicon-to-epi.html#for-the-classroom",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "2.9 For the classroom",
+    "text": "2.9 For the classroom\nExercises\n\nExplain epitaxy to someone with no science background in three sentences, using your own analogy instead of the tiled floor.\nUsing the note for engineers, estimate the lattice mismatch between a layer doped at \\(10^{15}\\) cm⁻³ and a substrate doped at \\(5\\times10^{19}\\) cm⁻³ with boron. Why does the layer’s own doping hardly matter?\nIn the worked example, halve the drift rate. How many wafers pass before each method raises its first alarm? Then double the normal scatter. Which method suffers most, and why?\nChange the EWMA weight lam from 0.2 to 0.05 and to 0.5. What do you gain and lose in each case?\n(Discussion) Which single measurement on an epi wafer would you choose as the earliest warning that a reactor is starting to drift, and what would you need to record with it?\n\nSources and further reading\n\nSEMI, “SEMI Forecasts 11.8 Percent Growth in Silicon Wafer Shipments in 2026 with Record Highs Expected Through 2029,” press release, October 21, 2026. https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029\nTrendForce, “12-inch Wafer Price Hikes Loom for 2027 as AI Demand Tightens Supply,” September 25, 2026. https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/\nUS Patent 4,769,689, “Stress relief in epitaxial wafers”: background on heavy boron doping contracting the substrate lattice and bowing p/p+ epi wafers. https://patents.google.com/patent/US4769689\nUS Patent 5,553,566: background on misfit dislocations at the n-/n+ interface and dopant out-diffusion into the epi layer. https://patents.google.com/patent/US5553566\nD. C. Montgomery, Introduction to Statistical Quality Control, Wiley: for control charts and the EWMA monitor used in the worked example.",
     "crumbs": [
       "Part I. Foundations: physics, materials and measurement",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
