@@ -1,0 +1,5 @@
+# What an autonomous lab taught me about metrology {#sec-lab}
+
+::: {.callout-note}
+**Coming soon.** Lessons from an autonomous materials laboratory, with a worked example from 300 mm wafer geometry.
+:::
