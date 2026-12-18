@@ -1,5 +1,154 @@
 # From SPC to adaptive process control {#sec-spc}
 
-::: {.callout-note}
-**Coming soon.** When AI should close the loop, and what SPC still does better.
+> **Opening question.** Statistical process control tells us when a process has changed. What if we could predict the change and correct it before product quality is affected?
+
+**Why it matters.** Every correction that comes after an alarm is paid for in wafers already made. A controller that adjusts the process a little on every run can keep it on target, but a controller that is wrong adjusts every run in the wrong direction. The step from watching to acting is where the largest gains, and the largest risks, sit.
+
+## What SPC does, and what it does not
+
+Semiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.
+
+What SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.
+
+Consider crystal growth or wafer processing. Conventional SPC monitors critical parameters and calls for engineering intervention when limits are exceeded. An AI-enabled system could go further by combining real-time measurements, equipment histories, process conditions and physics-based models to anticipate changes in product characteristics. The possible evolution is:
+
+**Monitor → Detect → Diagnose → Predict → Recommend → Control**
+
+Each arrow is a step in authority, not only in technology.
+
+*Lesson: SPC is the alarm; control is the hand on the knob. They need different levels of trust.*
+
+## Three questions before closing the loop
+
+**1. Can we trust the prediction?** A model may show excellent statistical accuracy and still fail when operating conditions change. Physical consistency, uncertainty estimates and validation across tools and operating conditions are essential (@sec-measurement).
+
+**2. Can we act on it safely?** A process adjustment must respect equipment limits, physical constraints, process interactions and every product specification, not only the one being controlled. Improving one parameter must not quietly damage another.
+
+**3. Who makes the final decision?** Not every decision needs the same level of autonomy. Some adjustments can be automated within validated boundaries; others need engineering review and approval (@sec-decision-authority).
+
+*Lesson: trust the prediction, bound the action, and name the decision owner, in that order.*
+
+## A worked example: watching, adjusting, and adjusting wrongly
+
+*The data in this example are fictional, built to show the pattern.*
+
+A deposition step has a target thickness of 100 (arbitrary units). Its output depends on a recipe setting, here a process time, with a gain of about 2 units per unit of time. A slow drift pushes the output up, and twice a sudden step change hits the process, for example after maintenance.
+
+Four strategies run on the same 300 runs:
+
+- **No control:** the recipe never changes.
+- **SPC with manual correction:** when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.
+- **Run-to-run controller (R2R):** after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.
+- **R2R with a wrong model:** the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.
+
+```{python}
+#| label: fig-r2r
+#| fig-cap: "Fictional data: the same drifting process under four control strategies. A correct run-to-run controller holds target; the same controller with a wrong gain over-corrects and oscillates."
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(5)
+n, target, b_true = 300, 100.0, 2.0
+noise = rng.normal(0, 0.6, n)
+disturb = 0.02 * np.arange(n) + np.where(np.arange(n) >= 100, 3.0, 0) + np.where(np.arange(n) >= 220, -4.0, 0)
+a0 = 60.0                                     # process offset at u = 0 (fictional)
+
+def run(strategy, b_model=2.0, lam=0.4, delay=10):
+    u = (target - a0) / b_true               # start on target
+    a_hat = a0 + (b_true - b_model) * u     # calibrated at the starting recipe
+    y = np.empty(n)
+    pending = None
+    for t in range(n):
+        y[t] = a0 + disturb[t] + b_true * u + noise[t]
+        if strategy == "r2r":
+            a_hat = lam * (y[t] - b_model * u) + (1 - lam) * a_hat
+            u = (target - a_hat) / b_model
+        elif strategy == "spc":
+            if pending is None and abs(y[t] - target) > 3 * 0.6:
+                pending = t + delay
+            if pending is not None and t >= pending:
+                u += (target - np.mean(y[t - 4:t + 1])) / b_true
+                pending = None
+    return y
+
+results = {"No control": run("none"),
+           "SPC + manual correction": run("spc"),
+           "R2R, correct model": run("r2r", b_model=2.0),
+           "R2R, wrong gain": run("r2r", b_model=0.42)}
+
+colors = {"No control": "#888888", "SPC + manual correction": "#e08a00",
+          "R2R, correct model": "#0e9488", "R2R, wrong gain": "#c0392b"}
+fig, axes = plt.subplots(2, 1, figsize=(6.5, 5), sharex=True)
+for name in ["No control", "SPC + manual correction", "R2R, correct model"]:
+    axes[0].plot(results[name], lw=1, color=colors[name], label=name)
+axes[1].plot(results["R2R, wrong gain"], lw=1, color=colors["R2R, wrong gain"], label="R2R, wrong gain")
+for ax in axes:
+    ax.axhline(target, color="#0b1f3a", lw=0.8)
+    ax.set_ylabel("Thickness (a.u.)")
+    ax.legend(fontsize=7.5, loc="upper left")
+axes[1].set_xlabel("Run")
+plt.tight_layout()
+plt.show()
+
+for name, y in results.items():
+    rmse = np.sqrt(np.mean((y - target) ** 2))
+    print(f"{name:26s} distance from target (RMS): {rmse:5.2f}")
+```
+
+Without control, the drift and the steps carry the process away. SPC catches the large deviations, but each correction arrives after a delay, and the slow drift between corrections still reaches product. The run-to-run controller with a correct model keeps the process close to target throughout, because it corrects a little on every run instead of a lot after an alarm.
+
+The last panel is the warning. The same controller, given a wrong model of how strongly the recipe affects the output, over-corrects on every run. Each correction overshoots and the next tries to undo it, so the output rings around the target, amplifying ordinary noise. It ends up further from target than the plain SPC loop, and it is one small step from instability: with a slightly smaller assumed gain, the oscillation grows without limit (exercise 2). All of this comes from a system that was "adapting" the whole time.
+
+::: {.callout-tip title="Note for engineers"}
+For this simple EWMA controller, with true gain $b$, assumed gain $\hat b$ and weight $\lambda$, the closed loop is stable only if $0 < \lambda\, b / \hat b < 2$. Here $\lambda = 0.4$ and $b/\hat b \approx 4.8$, so $\lambda b/\hat b \approx 1.9$: formally stable, but every correction overshoots and the loop amplifies noise, which is why the output rings. Below $\hat b = 0.4$ the product passes 2 and the loop diverges. Real controllers add bounds on each adjustment, dead bands and model checks, and are qualified on the range of gains the process can actually show.
 :::
+
+*Lesson: closing the loop multiplies the model's errors as well as its insight; bound the action before you automate it.*
+
+Even where we automated corrections, the SPC chart remained the first thing I looked at, because it is the one check the controller cannot argue with.
+
+## What changes in the organization
+
+AI-native manufacturing does not mean removing engineers from the control loop. It means building systems that understand their physical processes, anticipate risks and take increasingly capable actions with appropriate oversight.
+
+The move from SPC to adaptive control is therefore not a software upgrade. It changes:
+
+- **Process engineering:** the gain of each knob has to be known and kept current, not assumed.
+- **Metrology:** measurement delay and uncertainty set how fast and how hard a controller can act (@sec-uncertainty).
+- **Control architecture:** limits on each adjustment, fallback to a fixed recipe, and alarms on the controller itself.
+- **Validation:** controllers are qualified like process changes, across tools and conditions.
+- **Human roles:** engineers move from making every correction to supervising the corrector and investigating what it cannot handle.
+
+*Lesson: an adaptive process needs engineers who supervise the adapter.*
+
+## What this means for an AI-native fab
+
+- **Keep SPC.** It remains the independent check on any controller.
+- **Start with run-to-run control where the physics is simple and the gain is well known.**
+- **Bound every automatic adjustment** in size and range, with a fallback to the qualified recipe.
+- **Monitor the controller, not only the process:** its corrections, its model error, its oscillation.
+- **Decide case by case which loops close automatically** and which stay with an engineer.
+
+## Lessons
+
+- SPC is the alarm; control is the hand on the knob.
+- Trust the prediction, bound the action, name the owner.
+- Closing the loop multiplies a model's errors as well as its insight.
+- An adaptive process needs engineers who supervise the adapter.
+
+## For the classroom
+
+**Exercises**
+
+1. In the worked example, change the controller weight `lam` to 0.1 and to 0.8 with the correct model. What do you gain and lose?
+2. Find the assumed gain at which the "wrong model" controller becomes unstable. Check your answer against the stability condition in the note.
+3. Add a limit so that no single adjustment changes the recipe by more than 0.5 units. How does that change the behavior of the wrong-gain controller?
+4. Reduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?
+5. (Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?
+
+**Sources and further reading**
+
+- D. C. Montgomery, *Introduction to Statistical Quality Control*, Wiley: control charts and EWMA.
+- E. Sachs, A. Hu and A. Ingolfsson, "Run by run process control: combining SPC and feedback control," *IEEE Transactions on Semiconductor Manufacturing* 8(1), 26–43 (1995).
+- J. Moyne, E. del Castillo and A. M. Hurwitz (eds.), *Run-to-Run Control in Semiconductor Manufacturing*, CRC Press (2001).
+- H. Hu, "From SPC to Adaptive Process Control: When Should AI Close the Loop?," *AI-Native Manufacturing Notes*, LinkedIn, October 18, 2026. <https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/>
