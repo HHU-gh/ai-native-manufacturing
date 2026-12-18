@@ -11,6 +11,7 @@ book:
   repo-url: https://github.com/HHU-gh/ai-native-manufacturing
   repo-actions: [issue]
   search: true
+  downloads: [pdf, epub]
   chapters:
     - index.qmd
     - part: "Part I. Foundations: physics, materials and measurement"
@@ -54,7 +55,17 @@ format:
     code-tools: true
   pdf:
     documentclass: scrreprt
+    papersize: a4
     number-sections: true
+    pdf-engine: xelatex
+    mainfont: "DejaVu Serif"
+    sansfont: "DejaVu Sans"
+    monofont: "DejaVu Sans Mono"
+    CJKmainfont: "Noto Serif CJK SC"
+    echo: false
+  epub:
+    number-sections: true
+    echo: false
 
 execute:
   freeze: auto
