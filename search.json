@@ -428,7 +428,117 @@
     "href": "chapters/ch06-missing-link.html",
     "title": "6  The missing link: from AI models to manufacturing decisions",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. Why prediction accuracy alone does not deliver an autonomous fab; an epitaxy workflow example.",
+    "text": "6.1 Start with a decision worth improving\nWhy it matters. Most of the cost of a manufacturing AI project is spent before anyone asks what the model’s output will change. When the answer is “nothing in particular,” the model becomes another screen to look at, and the investment returns little.\nThe missing question is often deceptively simple: what decision will this prediction change?\n“Predict wafer quality” describes a modeling objective. It does not define an operational use case. An actionable objective is more specific:\nEach of these decisions has a different time window, a different cost of error and a different accountable owner. A screening decision can tolerate some extra inspection. A process adjustment needs stronger evidence, because it changes the conditions under which every following wafer is made.\nSo the first design task is to specify the decision: its deadline, the available actions, and the consequence of getting it wrong. Only then can the team decide which data and which model are needed.\nLesson: design the decision first; the model follows.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#start-with-a-decision-worth-improving",
+    "href": "chapters/ch06-missing-link.html#start-with-a-decision-worth-improving",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "",
+    "text": "identify which wafers need an additional measurement before the next process step;\nrecommend whether an engineer should review a recipe;\nprioritize an investigation when a recurring spatial signature appears on wafer maps.\n\n\n\n\n\n\n\n\n\n\nDecision element\nQuestion to answer before modeling\n\n\n\n\nDecision\nWhat exactly will be decided, by whom?\n\n\nDeadline\nBy when must it be made to be useful?\n\n\nActions\nWhat can actually be done: measure, hold, review, adjust?\n\n\nCost of error\nWhat does a false alarm cost, and what does a miss cost?\n\n\nOwner\nWho approves, who can override, who investigates disagreement?",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#a-practical-example-geometry-before-and-after-epi",
+    "href": "chapters/ch06-missing-link.html#a-practical-example-geometry-before-and-after-epi",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.2 A practical example: geometry before and after epi",
+    "text": "6.2 A practical example: geometry before and after epi\nConsider a workflow that connects wafer geometry measured before epi, the reactor’s process history and the geometry measured after epi (Chapter 2, Chapter 3). A model might estimate post-epi geometry, or flag wafers likely to approach an internal review threshold.\nThat output can support several decisions, and they are not interchangeable. An engineer could request a confirmatory measurement, review incoming geometry, investigate the chamber condition, or evaluate a bounded recipe adjustment through an approved experiment.\nPrediction alone does not establish which action will work. A model may learn that a geometry signature accompanies a particular chamber history without proving that changing one recipe parameter will correct it. An association that is useful for screening is not automatically a valid control relationship.\nBefore moving from prediction to intervention, the team must establish process sensitivity, measurement capability, operating limits and interactions with other quality attributes. An improvement in geometry has to be judged alongside everything else the process must deliver.\nLesson: a pattern good enough to screen with is not yet a lever good enough to pull.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#a-worked-example-choosing-a-screening-threshold",
+    "href": "chapters/ch06-missing-link.html#a-worked-example-choosing-a-screening-threshold",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.3 A worked example: choosing a screening threshold",
+    "text": "6.3 A worked example: choosing a screening threshold\nThe data in this example are fictional, built to show the pattern.\nTake the simplest of these decisions: which wafers get a confirmatory BOW measurement after epi. A model gives each wafer a risk score. Above a threshold, the wafer is measured; below it, it moves on. About 3 percent of wafers are truly at risk. A small group, about 2 percent, comes from conditions the model was never validated on, and there its score means little.\nChanging the threshold does not change the model’s accuracy at all. It changes the decision, and with it the two costs that matter on the floor: excursions missed and measurements added.\n\n\nCode\nimport numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(21)\nn = 20000\n# Inputs outside the validated range for about 2 % of wafers (fictional); these are riskier\nout_of_range = rng.random(n) &lt; 0.02\nat_risk = rng.random(n) &lt; np.where(out_of_range, 0.15, 0.03)\n# Risk score: informative inside the validated range, close to uninformative outside it\nscore = np.where(at_risk, rng.normal(0.70, 0.15, n), rng.normal(0.30, 0.15, n))\nscore_oor = np.where(out_of_range, rng.normal(0.35, 0.15, n), score)\n\nrows = []\nfor thr in [0.40, 0.50, 0.60, 0.70]:\n    flag = score_oor &gt; thr\n    missed = np.sum(at_risk & ~flag)\n    rows.append({\"Threshold\": f\"{thr:.2f}\",\n                 \"Wafers measured (%)\": round(100 * flag.mean(), 1),\n                 \"At-risk wafers missed (of %d)\" % at_risk.sum(): int(missed)})\n    if thr == 0.50:\n        flag_u = flag | out_of_range            # always measure what the model cannot vouch for\n        rows.append({\"Threshold\": \"0.50 + measure out-of-range\",\n                     \"Wafers measured (%)\": round(100 * flag_u.mean(), 1),\n                     \"At-risk wafers missed (of %d)\" % at_risk.sum(): int(np.sum(at_risk & ~flag_u))})\npd.DataFrame(rows).style.hide(axis=\"index\").format(precision=1)\n\n\n\n\nTable 6.1: Fictional data: the same model, four thresholds. Each row is a different decision with a different cost.\n\n\n\n\n\n\n\n\nThreshold\nWafers measured (%)\nAt-risk wafers missed (of 635)\n\n\n\n\n0.40\n27.5\n51\n\n\n0.50\n12.0\n105\n\n\n0.50 + measure out-of-range\n13.6\n50\n\n\n0.60\n4.4\n211\n\n\n0.70\n1.8\n338\n\n\n\n\n\n\n\n\nA low threshold misses few at-risk wafers but sends more than a quarter of all wafers to the metrology queue. A high threshold keeps the queue short and lets excursions through. Neither is “right”; the choice depends on what a miss costs compared with a measurement, and that is a business and quality judgment, not a modeling one.\nThe extra row shows the second idea of this chapter. Wafers whose inputs fall outside the conditions the model was validated on are measured regardless of their score. That adds a few percent more measurements and roughly halves the misses at that threshold, because those were wafers the model had no business judging in the first place.\nLesson: the threshold is a decision, not a model parameter; set it with the people who pay for each kind of error.\nI have seen accurate models end up as dashboards nobody opened, because no one had decided which action their output should trigger.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#physics-helps-define-credible-actions",
+    "href": "chapters/ch06-missing-link.html#physics-helps-define-credible-actions",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.4 Physics helps define credible actions",
+    "text": "6.4 Physics helps define credible actions\nPhysics-informed machine learning combines observations with physical knowledge, such as governing equations and model structure. In semiconductor manufacturing, that knowledge can rule out solutions that are physically implausible.\nEmbedding physics does not automatically make a recommendation reliable. Boundary conditions may be uncertain, important mechanisms may be missing, and the actual state of the equipment may differ from the assumed one. The practical question is whether the physical information improves this decision: does it reduce implausible recommendations, identify operating limits, or hold up under conditions that matter in production?\nNor does every use case need a physics-informed neural network. A calibrated engineering model, a statistical method or a simple hybrid may be enough (Chapter 3). The method should follow the decision and the evidence available.\nLesson: use as much physics as the decision needs, and test that it helps.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#make-uncertainty-change-the-workflow",
+    "href": "chapters/ch06-missing-link.html#make-uncertainty-change-the-workflow",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.5 Make uncertainty change the workflow",
+    "text": "6.5 Make uncertainty change the workflow\nUncertainty is useful only when it changes what happens next:\n\na recommendation inside the validated operating range goes to engineering review;\nan unfamiliar input pattern triggers an additional measurement;\nmissing or inconsistent data make the system withhold its recommendation and fall back to the established procedure.\n\nThese responses should be designed before deployment. A confidence score alone is not enough; the team must test whether the uncertainty estimates are calibrated and whether unfamiliar conditions are actually detected.\nThis also makes human responsibility concrete. Who can approve the action? Who can override it? Who investigates when the model and the measurement disagree? The NIST AI Risk Management Framework addresses exactly these points: evaluation, monitoring and post-deployment response, including override and recovery.\nLesson: decide in advance what the system does when it is unsure.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#measure-decisions-and-outcomes-together",
+    "href": "chapters/ch06-missing-link.html#measure-decisions-and-outcomes-together",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.6 Measure decisions and outcomes together",
+    "text": "6.6 Measure decisions and outcomes together\nModel error remains important, but it is only one layer of evaluation:\n\n\n\n\n\n\n\nLayer\nWhat to measure\n\n\n\n\nModel\nPrediction error, calibration, out-of-range detection\n\n\nDecision\nMissed excursions, unnecessary holds, added measurements, time to disposition\n\n\nOperation\nYield, rework, cycle time, total cost against a defined baseline\n\n\n\nThese measures can conflict. A conservative screen may cut missed excursions while creating an unacceptable inspection queue. Faster disposition may be valuable even when prediction accuracy barely changes.\nOperational claims also need an evaluation design that accounts for product mix, equipment maintenance and other process changes. Otherwise a favorable trend may be credited to AI when its cause lies elsewhere.\nLesson: a better model is not the goal; a better decision, measured in production, is.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#build-autonomy-through-evidence",
+    "href": "chapters/ch06-missing-link.html#build-autonomy-through-evidence",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.7 Build autonomy through evidence",
+    "text": "6.7 Build autonomy through evidence\nA practical progression:\n\nShadow mode: the model runs, its outputs are recorded, nobody acts on them.\nEngineer-reviewed recommendations: people decide, and the system records what they decided and why.\nBounded automation: where evidence supports it, the system acts within a documented operating envelope.\n\nEach step needs predefined acceptance criteria, monitoring and a fallback procedure. Some decisions may stay under engineering approval for good, because their consequences or their uncertainty justify it. Chapter 8 and Chapter 9 develop this further.\nFor manufacturing leaders, the implication is direct: sponsor a better decision, specify how its value will be measured, and make ownership clear.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch06-missing-link.html#what-this-means-for-an-ai-native-fab",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.8 What this means for an AI-native fab",
+    "text": "6.8 What this means for an AI-native fab\n\nWrite the decision down before the model: deadline, actions, costs of error, owner.\nKeep screening and control separate. A useful association is not a proven lever.\nSet thresholds with the people who pay for errors, and revisit them when costs change.\nRoute the unfamiliar to people or measurement, never to an automatic decision.\nEvaluate at three layers: model, decision and operation.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#lessons",
+    "href": "chapters/ch06-missing-link.html#lessons",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.9 Lessons",
+    "text": "6.9 Lessons\n\nDesign the decision first; the model follows.\nA pattern good enough to screen with is not yet a lever to pull.\nThe threshold is a decision, not a model parameter.\nDecide in advance what the system does when it is unsure.\nA better decision, measured in production, is the goal.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html#for-the-classroom",
+    "href": "chapters/ch06-missing-link.html#for-the-classroom",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "6.10 For the classroom",
+    "text": "6.10 For the classroom\nExercises\n\nPick one AI or analytics project you know. Fill in the decision table at the start of this chapter. Which cells were never discussed?\nIn the worked example, suppose a miss costs 200 times as much as a measurement. Which threshold minimizes the total cost? What if it costs 20 times as much?\nChange the share of at-risk wafers from 3 percent to 0.5 percent. What happens to the share of measured wafers that are truly at risk, and why does this matter for engineers’ trust in the alarm?\nDescribe a case where a correlation is useful for screening but would be harmful as a control rule.\n(Discussion) Where is the biggest gap between an AI prediction and a manufacturing action: measurement confidence, process understanding, workflow integration, or decision ownership?\n\nSources and further reading\n\nG. E. Karniadakis et al., “Physics-informed machine learning,” Nature Reviews Physics 3, 422–440 (2021). https://doi.org/10.1038/s42254-021-00314-5\nNIST, Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (2023), especially the MEASURE and MANAGE functions. https://doi.org/10.6028/NIST.AI.100-1\nH. Hu, “From AI Models to Manufacturing Decisions: The Missing Link,” AI-Native Manufacturing Notes, LinkedIn, October 18, 2026. https://www.linkedin.com/pulse/from-ai-models-manufacturing-decisions-missing-link-hiroshi-hu--evzrc/",
     "crumbs": [
       "Part II. From prediction to decision",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
@@ -439,7 +549,73 @@
     "href": "chapters/ch07-spc-to-adaptive-control.html",
     "title": "7  From SPC to adaptive process control",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. When AI should close the loop, and what SPC still does better.",
+    "text": "7.1 What SPC does, and what it does not\nWhy it matters. Every correction that comes after an alarm is paid for in wafers already made. A controller that adjusts the process a little on every run can keep it on target, but a controller that is wrong adjusts every run in the wrong direction. The step from watching to acting is where the largest gains, and the largest risks, sit.\nSemiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.\nWhat SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.\nConsider crystal growth or wafer processing. Conventional SPC monitors critical parameters and calls for engineering intervention when limits are exceeded. An AI-enabled system could go further by combining real-time measurements, equipment histories, process conditions and physics-based models to anticipate changes in product characteristics. The possible evolution is:\nMonitor → Detect → Diagnose → Predict → Recommend → Control\nEach arrow is a step in authority, not only in technology.\nLesson: SPC is the alarm; control is the hand on the knob. They need different levels of trust.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#three-questions-before-closing-the-loop",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#three-questions-before-closing-the-loop",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.2 Three questions before closing the loop",
+    "text": "7.2 Three questions before closing the loop\n1. Can we trust the prediction? A model may show excellent statistical accuracy and still fail when operating conditions change. Physical consistency, uncertainty estimates and validation across tools and operating conditions are essential (Chapter 3).\n2. Can we act on it safely? A process adjustment must respect equipment limits, physical constraints, process interactions and every product specification, not only the one being controlled. Improving one parameter must not quietly damage another.\n3. Who makes the final decision? Not every decision needs the same level of autonomy. Some adjustments can be automated within validated boundaries; others need engineering review and approval (Chapter 8).\nLesson: trust the prediction, bound the action, and name the decision owner, in that order.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#a-worked-example-watching-adjusting-and-adjusting-wrongly",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#a-worked-example-watching-adjusting-and-adjusting-wrongly",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.3 A worked example: watching, adjusting, and adjusting wrongly",
+    "text": "7.3 A worked example: watching, adjusting, and adjusting wrongly\nThe data in this example are fictional, built to show the pattern.\nA deposition step has a target thickness of 100 (arbitrary units). Its output depends on a recipe setting, here a process time, with a gain of about 2 units per unit of time. A slow drift pushes the output up, and twice a sudden step change hits the process, for example after maintenance.\nFour strategies run on the same 300 runs:\n\nNo control: the recipe never changes.\nSPC with manual correction: when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.\nRun-to-run controller (R2R): after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.\nR2R with a wrong model: the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.\n\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(5)\nn, target, b_true = 300, 100.0, 2.0\nnoise = rng.normal(0, 0.6, n)\ndisturb = 0.02 * np.arange(n) + np.where(np.arange(n) &gt;= 100, 3.0, 0) + np.where(np.arange(n) &gt;= 220, -4.0, 0)\na0 = 60.0                                     # process offset at u = 0 (fictional)\n\ndef run(strategy, b_model=2.0, lam=0.4, delay=10):\n    u = (target - a0) / b_true               # start on target\n    a_hat = a0 + (b_true - b_model) * u     # calibrated at the starting recipe\n    y = np.empty(n)\n    pending = None\n    for t in range(n):\n        y[t] = a0 + disturb[t] + b_true * u + noise[t]\n        if strategy == \"r2r\":\n            a_hat = lam * (y[t] - b_model * u) + (1 - lam) * a_hat\n            u = (target - a_hat) / b_model\n        elif strategy == \"spc\":\n            if pending is None and abs(y[t] - target) &gt; 3 * 0.6:\n                pending = t + delay\n            if pending is not None and t &gt;= pending:\n                u += (target - np.mean(y[t - 4:t + 1])) / b_true\n                pending = None\n    return y\n\nresults = {\"No control\": run(\"none\"),\n           \"SPC + manual correction\": run(\"spc\"),\n           \"R2R, correct model\": run(\"r2r\", b_model=2.0),\n           \"R2R, wrong gain\": run(\"r2r\", b_model=0.42)}\n\ncolors = {\"No control\": \"#888888\", \"SPC + manual correction\": \"#e08a00\",\n          \"R2R, correct model\": \"#0e9488\", \"R2R, wrong gain\": \"#c0392b\"}\nfig, axes = plt.subplots(2, 1, figsize=(6.5, 5), sharex=True)\nfor name in [\"No control\", \"SPC + manual correction\", \"R2R, correct model\"]:\n    axes[0].plot(results[name], lw=1, color=colors[name], label=name)\naxes[1].plot(results[\"R2R, wrong gain\"], lw=1, color=colors[\"R2R, wrong gain\"], label=\"R2R, wrong gain\")\nfor ax in axes:\n    ax.axhline(target, color=\"#0b1f3a\", lw=0.8)\n    ax.set_ylabel(\"Thickness (a.u.)\")\n    ax.legend(fontsize=7.5, loc=\"upper left\")\naxes[1].set_xlabel(\"Run\")\nplt.tight_layout()\nplt.show()\n\nfor name, y in results.items():\n    rmse = np.sqrt(np.mean((y - target) ** 2))\n    print(f\"{name:26s} distance from target (RMS): {rmse:5.2f}\")\n\n\n\n\n\n\n\n\nFigure 7.1: Fictional data: the same drifting process under four control strategies. A correct run-to-run controller holds target; the same controller with a wrong gain over-corrects and oscillates.\n\n\n\n\n\nNo control                 distance from target (RMS):  4.60\nSPC + manual correction    distance from target (RMS):  1.28\nR2R, correct model         distance from target (RMS):  0.71\nR2R, wrong gain            distance from target (RMS):  2.43\n\n\nWithout control, the drift and the steps carry the process away. SPC catches the large deviations, but each correction arrives after a delay, and the slow drift between corrections still reaches product. The run-to-run controller with a correct model keeps the process close to target throughout, because it corrects a little on every run instead of a lot after an alarm.\nThe last panel is the warning. The same controller, given a wrong model of how strongly the recipe affects the output, over-corrects on every run. Each correction overshoots and the next tries to undo it, so the output rings around the target, amplifying ordinary noise. It ends up further from target than the plain SPC loop, and it is one small step from instability: with a slightly smaller assumed gain, the oscillation grows without limit (exercise 2). All of this comes from a system that was “adapting” the whole time.\n\n\n\n\n\n\nTipNote for engineers\n\n\n\nFor this simple EWMA controller, with true gain \\(b\\), assumed gain \\(\\hat b\\) and weight \\(\\lambda\\), the closed loop is stable only if \\(0 &lt; \\lambda\\, b / \\hat b &lt; 2\\). Here \\(\\lambda = 0.4\\) and \\(b/\\hat b \\approx 4.8\\), so \\(\\lambda b/\\hat b \\approx 1.9\\): formally stable, but every correction overshoots and the loop amplifies noise, which is why the output rings. Below \\(\\hat b = 0.4\\) the product passes 2 and the loop diverges. Real controllers add bounds on each adjustment, dead bands and model checks, and are qualified on the range of gains the process can actually show.\n\n\nLesson: closing the loop multiplies the model’s errors as well as its insight; bound the action before you automate it.\nEven where we automated corrections, the SPC chart remained the first thing I looked at, because it is the one check the controller cannot argue with.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#what-changes-in-the-organization",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#what-changes-in-the-organization",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.4 What changes in the organization",
+    "text": "7.4 What changes in the organization\nAI-native manufacturing does not mean removing engineers from the control loop. It means building systems that understand their physical processes, anticipate risks and take increasingly capable actions with appropriate oversight.\nThe move from SPC to adaptive control is therefore not a software upgrade. It changes:\n\nProcess engineering: the gain of each knob has to be known and kept current, not assumed.\nMetrology: measurement delay and uncertainty set how fast and how hard a controller can act (Chapter 5).\nControl architecture: limits on each adjustment, fallback to a fixed recipe, and alarms on the controller itself.\nValidation: controllers are qualified like process changes, across tools and conditions.\nHuman roles: engineers move from making every correction to supervising the corrector and investigating what it cannot handle.\n\nLesson: an adaptive process needs engineers who supervise the adapter.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#what-this-means-for-an-ai-native-fab",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.5 What this means for an AI-native fab",
+    "text": "7.5 What this means for an AI-native fab\n\nKeep SPC. It remains the independent check on any controller.\nStart with run-to-run control where the physics is simple and the gain is well known.\nBound every automatic adjustment in size and range, with a fallback to the qualified recipe.\nMonitor the controller, not only the process: its corrections, its model error, its oscillation.\nDecide case by case which loops close automatically and which stay with an engineer.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#lessons",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#lessons",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.6 Lessons",
+    "text": "7.6 Lessons\n\nSPC is the alarm; control is the hand on the knob.\nTrust the prediction, bound the action, name the owner.\nClosing the loop multiplies a model’s errors as well as its insight.\nAn adaptive process needs engineers who supervise the adapter.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#for-the-classroom",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#for-the-classroom",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.7 For the classroom",
+    "text": "7.7 For the classroom\nExercises\n\nIn the worked example, change the controller weight lam to 0.1 and to 0.8 with the correct model. What do you gain and lose?\nFind the assumed gain at which the “wrong model” controller becomes unstable. Check your answer against the stability condition in the note.\nAdd a limit so that no single adjustment changes the recipe by more than 0.5 units. How does that change the behavior of the wrong-gain controller?\nReduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?\n(Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?\n\nSources and further reading\n\nD. C. Montgomery, Introduction to Statistical Quality Control, Wiley: control charts and EWMA.\nE. Sachs, A. Hu and A. Ingolfsson, “Run by run process control: combining SPC and feedback control,” IEEE Transactions on Semiconductor Manufacturing 8(1), 26–43 (1995).\nJ. Moyne, E. del Castillo and A. M. Hurwitz (eds.), Run-to-Run Control in Semiconductor Manufacturing, CRC Press (2001).\nH. Hu, “From SPC to Adaptive Process Control: When Should AI Close the Loop?,” AI-Native Manufacturing Notes, LinkedIn, October 18, 2026. https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/",
     "crumbs": [
       "Part II. From prediction to decision",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"

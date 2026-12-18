@@ -84,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -113,6 +113,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -349,15 +378,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-spc-does-and-what-it-does-not" id="toc-what-spc-does-and-what-it-does-not" class="nav-link active" data-scroll-target="#what-spc-does-and-what-it-does-not"><span class="header-section-number">7.1</span> What SPC does, and what it does not</a></li>
+  <li><a href="#three-questions-before-closing-the-loop" id="toc-three-questions-before-closing-the-loop" class="nav-link" data-scroll-target="#three-questions-before-closing-the-loop"><span class="header-section-number">7.2</span> Three questions before closing the loop</a></li>
+  <li><a href="#a-worked-example-watching-adjusting-and-adjusting-wrongly" id="toc-a-worked-example-watching-adjusting-and-adjusting-wrongly" class="nav-link" data-scroll-target="#a-worked-example-watching-adjusting-and-adjusting-wrongly"><span class="header-section-number">7.3</span> A worked example: watching, adjusting, and adjusting wrongly</a></li>
+  <li><a href="#what-changes-in-the-organization" id="toc-what-changes-in-the-organization" class="nav-link" data-scroll-target="#what-changes-in-the-organization"><span class="header-section-number">7.4</span> What changes in the organization</a></li>
+  <li><a href="#what-this-means-for-an-ai-native-fab" id="toc-what-this-means-for-an-ai-native-fab" class="nav-link" data-scroll-target="#what-this-means-for-an-ai-native-fab"><span class="header-section-number">7.5</span> What this means for an AI-native fab</a></li>
+  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons"><span class="header-section-number">7.6</span> Lessons</a></li>
+  <li><a href="#for-the-classroom" id="toc-for-the-classroom" class="nav-link" data-scroll-target="#for-the-classroom"><span class="header-section-number">7.7</span> For the classroom</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch06-missing-link.html">Part II. From prediction to decision</a></li><li class="breadcrumb-item"><a href="../chapters/ch07-spc-to-adaptive-control.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">From SPC to adaptive process control</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-spc" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">From SPC to adaptive process control</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-spc" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">From SPC to adaptive process control</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -374,23 +415,181 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<blockquote class="blockquote">
+<p><strong>Opening question.</strong> Statistical process control tells us when a process has changed. What if we could predict the change and correct it before product quality is affected?</p>
+</blockquote>
+<p><strong>Why it matters.</strong> Every correction that comes after an alarm is paid for in wafers already made. A controller that adjusts the process a little on every run can keep it on target, but a controller that is wrong adjusts every run in the wrong direction. The step from watching to acting is where the largest gains, and the largest risks, sit.</p>
+<section id="what-spc-does-and-what-it-does-not" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="what-spc-does-and-what-it-does-not"><span class="header-section-number">7.1</span> What SPC does, and what it does not</h2>
+<p>Semiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.</p>
+<p>What SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.</p>
+<p>Consider crystal growth or wafer processing. Conventional SPC monitors critical parameters and calls for engineering intervention when limits are exceeded. An AI-enabled system could go further by combining real-time measurements, equipment histories, process conditions and physics-based models to anticipate changes in product characteristics. The possible evolution is:</p>
+<p><strong>Monitor → Detect → Diagnose → Predict → Recommend → Control</strong></p>
+<p>Each arrow is a step in authority, not only in technology.</p>
+<p><em>Lesson: SPC is the alarm; control is the hand on the knob. They need different levels of trust.</em></p>
+</section>
+<section id="three-questions-before-closing-the-loop" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="three-questions-before-closing-the-loop"><span class="header-section-number">7.2</span> Three questions before closing the loop</h2>
+<p><strong>1. Can we trust the prediction?</strong> A model may show excellent statistical accuracy and still fail when operating conditions change. Physical consistency, uncertainty estimates and validation across tools and operating conditions are essential (<a href="ch03-measurement-as-intelligence.html" class="quarto-xref"><span>Chapter 3</span></a>).</p>
+<p><strong>2. Can we act on it safely?</strong> A process adjustment must respect equipment limits, physical constraints, process interactions and every product specification, not only the one being controlled. Improving one parameter must not quietly damage another.</p>
+<p><strong>3. Who makes the final decision?</strong> Not every decision needs the same level of autonomy. Some adjustments can be automated within validated boundaries; others need engineering review and approval (<a href="ch08-decision-authority.html" class="quarto-xref"><span>Chapter 8</span></a>).</p>
+<p><em>Lesson: trust the prediction, bound the action, and name the decision owner, in that order.</em></p>
+</section>
+<section id="a-worked-example-watching-adjusting-and-adjusting-wrongly" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="a-worked-example-watching-adjusting-and-adjusting-wrongly"><span class="header-section-number">7.3</span> A worked example: watching, adjusting, and adjusting wrongly</h2>
+<p><em>The data in this example are fictional, built to show the pattern.</em></p>
+<p>A deposition step has a target thickness of 100 (arbitrary units). Its output depends on a recipe setting, here a process time, with a gain of about 2 units per unit of time. A slow drift pushes the output up, and twice a sudden step change hits the process, for example after maintenance.</p>
+<p>Four strategies run on the same 300 runs:</p>
+<ul>
+<li><strong>No control:</strong> the recipe never changes.</li>
+<li><strong>SPC with manual correction:</strong> when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.</li>
+<li><strong>Run-to-run controller (R2R):</strong> after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.</li>
+<li><strong>R2R with a wrong model:</strong> the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.</li>
+</ul>
+<div id="cell-fig-r2r" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>n, target, b_true <span class="op">=</span> <span class="dv">300</span>, <span class="fl">100.0</span>, <span class="fl">2.0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, n)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>disturb <span class="op">=</span> <span class="fl">0.02</span> <span class="op">*</span> np.arange(n) <span class="op">+</span> np.where(np.arange(n) <span class="op">&gt;=</span> <span class="dv">100</span>, <span class="fl">3.0</span>, <span class="dv">0</span>) <span class="op">+</span> np.where(np.arange(n) <span class="op">&gt;=</span> <span class="dv">220</span>, <span class="op">-</span><span class="fl">4.0</span>, <span class="dv">0</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>a0 <span class="op">=</span> <span class="fl">60.0</span>                                     <span class="co"># process offset at u = 0 (fictional)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run(strategy, b_model<span class="op">=</span><span class="fl">2.0</span>, lam<span class="op">=</span><span class="fl">0.4</span>, delay<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> (target <span class="op">-</span> a0) <span class="op">/</span> b_true               <span class="co"># start on target</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    a_hat <span class="op">=</span> a0 <span class="op">+</span> (b_true <span class="op">-</span> b_model) <span class="op">*</span> u     <span class="co"># calibrated at the starting recipe</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.empty(n)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    pending <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        y[t] <span class="op">=</span> a0 <span class="op">+</span> disturb[t] <span class="op">+</span> b_true <span class="op">*</span> u <span class="op">+</span> noise[t]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> strategy <span class="op">==</span> <span class="st">"r2r"</span>:</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            a_hat <span class="op">=</span> lam <span class="op">*</span> (y[t] <span class="op">-</span> b_model <span class="op">*</span> u) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> lam) <span class="op">*</span> a_hat</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            u <span class="op">=</span> (target <span class="op">-</span> a_hat) <span class="op">/</span> b_model</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> strategy <span class="op">==</span> <span class="st">"spc"</span>:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> pending <span class="kw">is</span> <span class="va">None</span> <span class="kw">and</span> <span class="bu">abs</span>(y[t] <span class="op">-</span> target) <span class="op">&gt;</span> <span class="dv">3</span> <span class="op">*</span> <span class="fl">0.6</span>:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                pending <span class="op">=</span> t <span class="op">+</span> delay</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> pending <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> t <span class="op">&gt;=</span> pending:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                u <span class="op">+=</span> (target <span class="op">-</span> np.mean(y[t <span class="op">-</span> <span class="dv">4</span>:t <span class="op">+</span> <span class="dv">1</span>])) <span class="op">/</span> b_true</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>                pending <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> {<span class="st">"No control"</span>: run(<span class="st">"none"</span>),</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>           <span class="st">"SPC + manual correction"</span>: run(<span class="st">"spc"</span>),</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>           <span class="st">"R2R, correct model"</span>: run(<span class="st">"r2r"</span>, b_model<span class="op">=</span><span class="fl">2.0</span>),</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>           <span class="st">"R2R, wrong gain"</span>: run(<span class="st">"r2r"</span>, b_model<span class="op">=</span><span class="fl">0.42</span>)}</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> {<span class="st">"No control"</span>: <span class="st">"#888888"</span>, <span class="st">"SPC + manual correction"</span>: <span class="st">"#e08a00"</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>          <span class="st">"R2R, correct model"</span>: <span class="st">"#0e9488"</span>, <span class="st">"R2R, wrong gain"</span>: <span class="st">"#c0392b"</span>}</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">5</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"No control"</span>, <span class="st">"SPC + manual correction"</span>, <span class="st">"R2R, correct model"</span>]:</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>].plot(results[name], lw<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span>colors[name], label<span class="op">=</span>name)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(results[<span class="st">"R2R, wrong gain"</span>], lw<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span>colors[<span class="st">"R2R, wrong gain"</span>], label<span class="op">=</span><span class="st">"R2R, wrong gain"</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    ax.axhline(target, color<span class="op">=</span><span class="st">"#0b1f3a"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Thickness (a.u.)"</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Run"</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y <span class="kw">in</span> results.items():</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    rmse <span class="op">=</span> np.sqrt(np.mean((y <span class="op">-</span> target) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:26s}</span><span class="ss"> distance from target (RMS): </span><span class="sc">{</span>rmse<span class="sc">:5.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-r2r" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-r2r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch07-spc-to-adaptive-control_files/figure-html/fig-r2r-output-1.png" width="616" height="470" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r2r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Fictional data: the same drifting process under four control strategies. A correct run-to-run controller holds target; the same controller with a wrong gain over-corrects and oscillates.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>No control                 distance from target (RMS):  4.60
+SPC + manual correction    distance from target (RMS):  1.28
+R2R, correct model         distance from target (RMS):  0.71
+R2R, wrong gain            distance from target (RMS):  2.43</code></pre>
+</div>
+</div>
+<p>Without control, the drift and the steps carry the process away. SPC catches the large deviations, but each correction arrives after a delay, and the slow drift between corrections still reaches product. The run-to-run controller with a correct model keeps the process close to target throughout, because it corrects a little on every run instead of a lot after an alarm.</p>
+<p>The last panel is the warning. The same controller, given a wrong model of how strongly the recipe affects the output, over-corrects on every run. Each correction overshoots and the next tries to undo it, so the output rings around the target, amplifying ordinary noise. It ends up further from target than the plain SPC loop, and it is one small step from instability: with a slightly smaller assumed gain, the oscillation grows without limit (exercise 2). All of this comes from a system that was “adapting” the whole time.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Tip</span>Note for engineers
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Coming soon.</strong> When AI should close the loop, and what SPC still does better.</p>
+<p>For this simple EWMA controller, with true gain <span class="math inline">\(b\)</span>, assumed gain <span class="math inline">\(\hat b\)</span> and weight <span class="math inline">\(\lambda\)</span>, the closed loop is stable only if <span class="math inline">\(0 &lt; \lambda\, b / \hat b &lt; 2\)</span>. Here <span class="math inline">\(\lambda = 0.4\)</span> and <span class="math inline">\(b/\hat b \approx 4.8\)</span>, so <span class="math inline">\(\lambda b/\hat b \approx 1.9\)</span>: formally stable, but every correction overshoots and the loop amplifies noise, which is why the output rings. Below <span class="math inline">\(\hat b = 0.4\)</span> the product passes 2 and the loop diverges. Real controllers add bounds on each adjustment, dead bands and model checks, and are qualified on the range of gains the process can actually show.</p>
 </div>
 </div>
+<p><em>Lesson: closing the loop multiplies the model’s errors as well as its insight; bound the action before you automate it.</em></p>
+<p>Even where we automated corrections, the SPC chart remained the first thing I looked at, because it is the one check the controller cannot argue with.</p>
+</section>
+<section id="what-changes-in-the-organization" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="what-changes-in-the-organization"><span class="header-section-number">7.4</span> What changes in the organization</h2>
+<p>AI-native manufacturing does not mean removing engineers from the control loop. It means building systems that understand their physical processes, anticipate risks and take increasingly capable actions with appropriate oversight.</p>
+<p>The move from SPC to adaptive control is therefore not a software upgrade. It changes:</p>
+<ul>
+<li><strong>Process engineering:</strong> the gain of each knob has to be known and kept current, not assumed.</li>
+<li><strong>Metrology:</strong> measurement delay and uncertainty set how fast and how hard a controller can act (<a href="ch05-uncertainty.html" class="quarto-xref"><span>Chapter 5</span></a>).</li>
+<li><strong>Control architecture:</strong> limits on each adjustment, fallback to a fixed recipe, and alarms on the controller itself.</li>
+<li><strong>Validation:</strong> controllers are qualified like process changes, across tools and conditions.</li>
+<li><strong>Human roles:</strong> engineers move from making every correction to supervising the corrector and investigating what it cannot handle.</li>
+</ul>
+<p><em>Lesson: an adaptive process needs engineers who supervise the adapter.</em></p>
+</section>
+<section id="what-this-means-for-an-ai-native-fab" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="what-this-means-for-an-ai-native-fab"><span class="header-section-number">7.5</span> What this means for an AI-native fab</h2>
+<ul>
+<li><strong>Keep SPC.</strong> It remains the independent check on any controller.</li>
+<li><strong>Start with run-to-run control where the physics is simple and the gain is well known.</strong></li>
+<li><strong>Bound every automatic adjustment</strong> in size and range, with a fallback to the qualified recipe.</li>
+<li><strong>Monitor the controller, not only the process:</strong> its corrections, its model error, its oscillation.</li>
+<li><strong>Decide case by case which loops close automatically</strong> and which stay with an engineer.</li>
+</ul>
+</section>
+<section id="lessons" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="lessons"><span class="header-section-number">7.6</span> Lessons</h2>
+<ul>
+<li>SPC is the alarm; control is the hand on the knob.</li>
+<li>Trust the prediction, bound the action, name the owner.</li>
+<li>Closing the loop multiplies a model’s errors as well as its insight.</li>
+<li>An adaptive process needs engineers who supervise the adapter.</li>
+</ul>
+</section>
+<section id="for-the-classroom" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="for-the-classroom"><span class="header-section-number">7.7</span> For the classroom</h2>
+<p><strong>Exercises</strong></p>
+<ol type="1">
+<li>In the worked example, change the controller weight <code>lam</code> to 0.1 and to 0.8 with the correct model. What do you gain and lose?</li>
+<li>Find the assumed gain at which the “wrong model” controller becomes unstable. Check your answer against the stability condition in the note.</li>
+<li>Add a limit so that no single adjustment changes the recipe by more than 0.5 units. How does that change the behavior of the wrong-gain controller?</li>
+<li>Reduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?</li>
+<li>(Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?</li>
+</ol>
+<p><strong>Sources and further reading</strong></p>
+<ul>
+<li>D. C. Montgomery, <em>Introduction to Statistical Quality Control</em>, Wiley: control charts and EWMA.</li>
+<li>E. Sachs, A. Hu and A. Ingolfsson, “Run by run process control: combining SPC and feedback control,” <em>IEEE Transactions on Semiconductor Manufacturing</em> 8(1), 26–43 (1995).</li>
+<li>J. Moyne, E. del Castillo and A. M. Hurwitz (eds.), <em>Run-to-Run Control in Semiconductor Manufacturing</em>, CRC Press (2001).</li>
+<li>H. Hu, “From SPC to Adaptive Process Control: When Should AI Close the Loop?,” <em>AI-Native Manufacturing Notes</em>, LinkedIn, October 18, 2026. <a href="https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/" class="uri">https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/</a></li>
+</ul>
 
 
 <!-- -->
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -932,15 +1131,165 @@ Note
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># From SPC to adaptive process control {#sec-spc}</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>**Coming soon.** When AI should close the loop, and what SPC still does better.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># From SPC to adaptive process control {#sec-spc}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Opening question.** Statistical process control tells us when a process has changed. What if we could predict the change and correct it before product quality is affected?</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>**Why it matters.** Every correction that comes after an alarm is paid for in wafers already made. A controller that adjusts the process a little on every run can keep it on target, but a controller that is wrong adjusts every run in the wrong direction. The step from watching to acting is where the largest gains, and the largest risks, sit.</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## What SPC does, and what it does not</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Semiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>What SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>Consider crystal growth or wafer processing. Conventional SPC monitors critical parameters and calls for engineering intervention when limits are exceeded. An AI-enabled system could go further by combining real-time measurements, equipment histories, process conditions and physics-based models to anticipate changes in product characteristics. The possible evolution is:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>**Monitor → Detect → Diagnose → Predict → Recommend → Control**</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>Each arrow is a step in authority, not only in technology.</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>*Lesson: SPC is the alarm; control is the hand on the knob. They need different levels of trust.*</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three questions before closing the loop</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>**1. Can we trust the prediction?** A model may show excellent statistical accuracy and still fail when operating conditions change. Physical consistency, uncertainty estimates and validation across tools and operating conditions are essential (@sec-measurement).</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>**2. Can we act on it safely?** A process adjustment must respect equipment limits, physical constraints, process interactions and every product specification, not only the one being controlled. Improving one parameter must not quietly damage another.</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>**3. Who makes the final decision?** Not every decision needs the same level of autonomy. Some adjustments can be automated within validated boundaries; others need engineering review and approval (@sec-decision-authority).</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>*Lesson: trust the prediction, bound the action, and name the decision owner, in that order.*</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: watching, adjusting, and adjusting wrongly</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>*The data in this example are fictional, built to show the pattern.*</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>A deposition step has a target thickness of 100 (arbitrary units). Its output depends on a recipe setting, here a process time, with a gain of about 2 units per unit of time. A slow drift pushes the output up, and twice a sudden step change hits the process, for example after maintenance.</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>Four strategies run on the same 300 runs:</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No control:** the recipe never changes.</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**SPC with manual correction:** when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Run-to-run controller (R2R):** after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**R2R with a wrong model:** the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-r2r</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Fictional data: the same drifting process under four control strategies. A correct run-to-run controller holds target; the same controller with a wrong gain over-corrects and oscillates."</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>n, target, b_true <span class="op">=</span> <span class="dv">300</span>, <span class="fl">100.0</span>, <span class="fl">2.0</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, n)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>disturb <span class="op">=</span> <span class="fl">0.02</span> <span class="op">*</span> np.arange(n) <span class="op">+</span> np.where(np.arange(n) <span class="op">&gt;=</span> <span class="dv">100</span>, <span class="fl">3.0</span>, <span class="dv">0</span>) <span class="op">+</span> np.where(np.arange(n) <span class="op">&gt;=</span> <span class="dv">220</span>, <span class="op">-</span><span class="fl">4.0</span>, <span class="dv">0</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>a0 <span class="op">=</span> <span class="fl">60.0</span>                                     <span class="co"># process offset at u = 0 (fictional)</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run(strategy, b_model<span class="op">=</span><span class="fl">2.0</span>, lam<span class="op">=</span><span class="fl">0.4</span>, delay<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> (target <span class="op">-</span> a0) <span class="op">/</span> b_true               <span class="co"># start on target</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    a_hat <span class="op">=</span> a0 <span class="op">+</span> (b_true <span class="op">-</span> b_model) <span class="op">*</span> u     <span class="co"># calibrated at the starting recipe</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.empty(n)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    pending <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>        y[t] <span class="op">=</span> a0 <span class="op">+</span> disturb[t] <span class="op">+</span> b_true <span class="op">*</span> u <span class="op">+</span> noise[t]</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> strategy <span class="op">==</span> <span class="st">"r2r"</span>:</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>            a_hat <span class="op">=</span> lam <span class="op">*</span> (y[t] <span class="op">-</span> b_model <span class="op">*</span> u) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> lam) <span class="op">*</span> a_hat</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>            u <span class="op">=</span> (target <span class="op">-</span> a_hat) <span class="op">/</span> b_model</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> strategy <span class="op">==</span> <span class="st">"spc"</span>:</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> pending <span class="kw">is</span> <span class="va">None</span> <span class="kw">and</span> <span class="bu">abs</span>(y[t] <span class="op">-</span> target) <span class="op">&gt;</span> <span class="dv">3</span> <span class="op">*</span> <span class="fl">0.6</span>:</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>                pending <span class="op">=</span> t <span class="op">+</span> delay</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> pending <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> t <span class="op">&gt;=</span> pending:</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>                u <span class="op">+=</span> (target <span class="op">-</span> np.mean(y[t <span class="op">-</span> <span class="dv">4</span>:t <span class="op">+</span> <span class="dv">1</span>])) <span class="op">/</span> b_true</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>                pending <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> {<span class="st">"No control"</span>: run(<span class="st">"none"</span>),</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>           <span class="st">"SPC + manual correction"</span>: run(<span class="st">"spc"</span>),</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>           <span class="st">"R2R, correct model"</span>: run(<span class="st">"r2r"</span>, b_model<span class="op">=</span><span class="fl">2.0</span>),</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>           <span class="st">"R2R, wrong gain"</span>: run(<span class="st">"r2r"</span>, b_model<span class="op">=</span><span class="fl">0.42</span>)}</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> {<span class="st">"No control"</span>: <span class="st">"#888888"</span>, <span class="st">"SPC + manual correction"</span>: <span class="st">"#e08a00"</span>,</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>          <span class="st">"R2R, correct model"</span>: <span class="st">"#0e9488"</span>, <span class="st">"R2R, wrong gain"</span>: <span class="st">"#c0392b"</span>}</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">5</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"No control"</span>, <span class="st">"SPC + manual correction"</span>, <span class="st">"R2R, correct model"</span>]:</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>].plot(results[name], lw<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span>colors[name], label<span class="op">=</span>name)</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(results[<span class="st">"R2R, wrong gain"</span>], lw<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span>colors[<span class="st">"R2R, wrong gain"</span>], label<span class="op">=</span><span class="st">"R2R, wrong gain"</span>)</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    ax.axhline(target, color<span class="op">=</span><span class="st">"#0b1f3a"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Thickness (a.u.)"</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Run"</span>)</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y <span class="kw">in</span> results.items():</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    rmse <span class="op">=</span> np.sqrt(np.mean((y <span class="op">-</span> target) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:26s}</span><span class="ss"> distance from target (RMS): </span><span class="sc">{</span>rmse<span class="sc">:5.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>Without control, the drift and the steps carry the process away. SPC catches the large deviations, but each correction arrives after a delay, and the slow drift between corrections still reaches product. The run-to-run controller with a correct model keeps the process close to target throughout, because it corrects a little on every run instead of a lot after an alarm.</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>The last panel is the warning. The same controller, given a wrong model of how strongly the recipe affects the output, over-corrects on every run. Each correction overshoots and the next tries to undo it, so the output rings around the target, amplifying ordinary noise. It ends up further from target than the plain SPC loop, and it is one small step from instability: with a slightly smaller assumed gain, the oscillation grows without limit (exercise 2). All of this comes from a system that was "adapting" the whole time.</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Note for engineers"}</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>For this simple EWMA controller, with true gain $b$, assumed gain $\hat b$ and weight $\lambda$, the closed loop is stable only if $0 &lt; \lambda\, b / \hat b &lt; 2$. Here $\lambda = 0.4$ and $b/\hat b \approx 4.8$, so $\lambda b/\hat b \approx 1.9$: formally stable, but every correction overshoots and the loop amplifies noise, which is why the output rings. Below $\hat b = 0.4$ the product passes 2 and the loop diverges. Real controllers add bounds on each adjustment, dead bands and model checks, and are qualified on the range of gains the process can actually show.</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>*Lesson: closing the loop multiplies the model's errors as well as its insight; bound the action before you automate it.*</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>Even where we automated corrections, the SPC chart remained the first thing I looked at, because it is the one check the controller cannot argue with.</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## What changes in the organization</span></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>AI-native manufacturing does not mean removing engineers from the control loop. It means building systems that understand their physical processes, anticipate risks and take increasingly capable actions with appropriate oversight.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>The move from SPC to adaptive control is therefore not a software upgrade. It changes:</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Process engineering:** the gain of each knob has to be known and kept current, not assumed.</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Metrology:** measurement delay and uncertainty set how fast and how hard a controller can act (@sec-uncertainty).</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Control architecture:** limits on each adjustment, fallback to a fixed recipe, and alarms on the controller itself.</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Validation:** controllers are qualified like process changes, across tools and conditions.</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Human roles:** engineers move from making every correction to supervising the corrector and investigating what it cannot handle.</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>*Lesson: an adaptive process needs engineers who supervise the adapter.*</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep SPC.** It remains the independent check on any controller.</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Start with run-to-run control where the physics is simple and the gain is well known.**</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bound every automatic adjustment** in size and range, with a fallback to the qualified recipe.</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Monitor the controller, not only the process:** its corrections, its model error, its oscillation.</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Decide case by case which loops close automatically** and which stay with an engineer.</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SPC is the alarm; control is the hand on the knob.</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Trust the prediction, bound the action, name the owner.</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Closing the loop multiplies a model's errors as well as its insight.</span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>An adaptive process needs engineers who supervise the adapter.</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, change the controller weight <span class="in">`lam`</span> to 0.1 and to 0.8 with the correct model. What do you gain and lose?</span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Find the assumed gain at which the "wrong model" controller becomes unstable. Check your answer against the stability condition in the note.</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Add a limit so that no single adjustment changes the recipe by more than 0.5 units. How does that change the behavior of the wrong-gain controller?</span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Reduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>D. C. Montgomery, *Introduction to Statistical Quality Control*, Wiley: control charts and EWMA.</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>E. Sachs, A. Hu and A. Ingolfsson, "Run by run process control: combining SPC and feedback control," *IEEE Transactions on Semiconductor Manufacturing* 8(1), 26–43 (1995).</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>J. Moyne, E. del Castillo and A. M. Hurwitz (eds.), *Run-to-Run Control in Semiconductor Manufacturing*, CRC Press (2001).</span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "From SPC to Adaptive Process Control: When Should AI Close the Loop?," *AI-Native Manufacturing Notes*, LinkedIn, October 18, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/&gt;</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
