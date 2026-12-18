@@ -1,5 +1,171 @@
 # The missing link: from AI models to manufacturing decisions {#sec-missing-link}
 
-::: {.callout-note}
-**Coming soon.** Why prediction accuracy alone does not deliver an autonomous fab; an epitaxy workflow example.
-:::
+> **Opening question.** A team builds an AI model that predicts a quality parameter with promising accuracy. A dashboard goes live. Why does the production workflow barely change?
+
+**Why it matters.** Most of the cost of a manufacturing AI project is spent before anyone asks what the model's output will change. When the answer is "nothing in particular," the model becomes another screen to look at, and the investment returns little.
+
+## Start with a decision worth improving
+
+The missing question is often deceptively simple: *what decision will this prediction change?*
+
+"Predict wafer quality" describes a modeling objective. It does not define an operational use case. An actionable objective is more specific:
+
+- identify which wafers need an additional measurement before the next process step;
+- recommend whether an engineer should review a recipe;
+- prioritize an investigation when a recurring spatial signature appears on wafer maps.
+
+Each of these decisions has a different time window, a different cost of error and a different accountable owner. A screening decision can tolerate some extra inspection. A process adjustment needs stronger evidence, because it changes the conditions under which every following wafer is made.
+
+So the first design task is to specify the decision: its deadline, the available actions, and the consequence of getting it wrong. Only then can the team decide which data and which model are needed.
+
+| Decision element | Question to answer before modeling |
+|---|---|
+| Decision | What exactly will be decided, by whom? |
+| Deadline | By when must it be made to be useful? |
+| Actions | What can actually be done: measure, hold, review, adjust? |
+| Cost of error | What does a false alarm cost, and what does a miss cost? |
+| Owner | Who approves, who can override, who investigates disagreement? |
+
+*Lesson: design the decision first; the model follows.*
+
+## A practical example: geometry before and after epi
+
+Consider a workflow that connects wafer geometry measured before epi, the reactor's process history and the geometry measured after epi (@sec-epi, @sec-measurement). A model might estimate post-epi geometry, or flag wafers likely to approach an internal review threshold.
+
+That output can support several decisions, and they are not interchangeable. An engineer could request a confirmatory measurement, review incoming geometry, investigate the chamber condition, or evaluate a bounded recipe adjustment through an approved experiment.
+
+Prediction alone does not establish which action will work. A model may learn that a geometry signature accompanies a particular chamber history without proving that changing one recipe parameter will correct it. An association that is useful for screening is not automatically a valid control relationship.
+
+Before moving from prediction to intervention, the team must establish process sensitivity, measurement capability, operating limits and interactions with other quality attributes. An improvement in geometry has to be judged alongside everything else the process must deliver.
+
+*Lesson: a pattern good enough to screen with is not yet a lever good enough to pull.*
+
+## A worked example: choosing a screening threshold
+
+*The data in this example are fictional, built to show the pattern.*
+
+Take the simplest of these decisions: which wafers get a confirmatory BOW measurement after epi. A model gives each wafer a risk score. Above a threshold, the wafer is measured; below it, it moves on. About 3 percent of wafers are truly at risk. A small group, about 2 percent, comes from conditions the model was never validated on, and there its score means little.
+
+Changing the threshold does not change the model's accuracy at all. It changes the decision, and with it the two costs that matter on the floor: excursions missed and measurements added.
+
+```{python}
+#| label: tbl-threshold
+#| tbl-cap: "Fictional data: the same model, four thresholds. Each row is a different decision with a different cost."
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(21)
+n = 20000
+# Inputs outside the validated range for about 2 % of wafers (fictional); these are riskier
+out_of_range = rng.random(n) < 0.02
+at_risk = rng.random(n) < np.where(out_of_range, 0.15, 0.03)
+# Risk score: informative inside the validated range, close to uninformative outside it
+score = np.where(at_risk, rng.normal(0.70, 0.15, n), rng.normal(0.30, 0.15, n))
+score_oor = np.where(out_of_range, rng.normal(0.35, 0.15, n), score)
+
+rows = []
+for thr in [0.40, 0.50, 0.60, 0.70]:
+    flag = score_oor > thr
+    missed = np.sum(at_risk & ~flag)
+    rows.append({"Threshold": f"{thr:.2f}",
+                 "Wafers measured (%)": round(100 * flag.mean(), 1),
+                 "At-risk wafers missed (of %d)" % at_risk.sum(): int(missed)})
+    if thr == 0.50:
+        flag_u = flag | out_of_range            # always measure what the model cannot vouch for
+        rows.append({"Threshold": "0.50 + measure out-of-range",
+                     "Wafers measured (%)": round(100 * flag_u.mean(), 1),
+                     "At-risk wafers missed (of %d)" % at_risk.sum(): int(np.sum(at_risk & ~flag_u))})
+pd.DataFrame(rows).style.hide(axis="index").format(precision=1)
+```
+
+A low threshold misses few at-risk wafers but sends more than a quarter of all wafers to the metrology queue. A high threshold keeps the queue short and lets excursions through. Neither is "right"; the choice depends on what a miss costs compared with a measurement, and that is a business and quality judgment, not a modeling one.
+
+The extra row shows the second idea of this chapter. Wafers whose inputs fall outside the conditions the model was validated on are measured regardless of their score. That adds a few percent more measurements and roughly halves the misses at that threshold, because those were wafers the model had no business judging in the first place.
+
+*Lesson: the threshold is a decision, not a model parameter; set it with the people who pay for each kind of error.*
+
+I have seen accurate models end up as dashboards nobody opened, because no one had decided which action their output should trigger.
+
+## Physics helps define credible actions
+
+Physics-informed machine learning combines observations with physical knowledge, such as governing equations and model structure. In semiconductor manufacturing, that knowledge can rule out solutions that are physically implausible.
+
+Embedding physics does not automatically make a recommendation reliable. Boundary conditions may be uncertain, important mechanisms may be missing, and the actual state of the equipment may differ from the assumed one. The practical question is whether the physical information improves *this* decision: does it reduce implausible recommendations, identify operating limits, or hold up under conditions that matter in production?
+
+Nor does every use case need a physics-informed neural network. A calibrated engineering model, a statistical method or a simple hybrid may be enough (@sec-measurement). The method should follow the decision and the evidence available.
+
+*Lesson: use as much physics as the decision needs, and test that it helps.*
+
+## Make uncertainty change the workflow
+
+Uncertainty is useful only when it changes what happens next:
+
+- a recommendation inside the validated operating range goes to engineering review;
+- an unfamiliar input pattern triggers an additional measurement;
+- missing or inconsistent data make the system withhold its recommendation and fall back to the established procedure.
+
+These responses should be designed before deployment. A confidence score alone is not enough; the team must test whether the uncertainty estimates are calibrated and whether unfamiliar conditions are actually detected.
+
+This also makes human responsibility concrete. Who can approve the action? Who can override it? Who investigates when the model and the measurement disagree? The NIST AI Risk Management Framework addresses exactly these points: evaluation, monitoring and post-deployment response, including override and recovery.
+
+*Lesson: decide in advance what the system does when it is unsure.*
+
+## Measure decisions and outcomes together
+
+Model error remains important, but it is only one layer of evaluation:
+
+| Layer | What to measure |
+|---|---|
+| Model | Prediction error, calibration, out-of-range detection |
+| Decision | Missed excursions, unnecessary holds, added measurements, time to disposition |
+| Operation | Yield, rework, cycle time, total cost against a defined baseline |
+
+These measures can conflict. A conservative screen may cut missed excursions while creating an unacceptable inspection queue. Faster disposition may be valuable even when prediction accuracy barely changes.
+
+Operational claims also need an evaluation design that accounts for product mix, equipment maintenance and other process changes. Otherwise a favorable trend may be credited to AI when its cause lies elsewhere.
+
+*Lesson: a better model is not the goal; a better decision, measured in production, is.*
+
+## Build autonomy through evidence
+
+A practical progression:
+
+1. **Shadow mode:** the model runs, its outputs are recorded, nobody acts on them.
+2. **Engineer-reviewed recommendations:** people decide, and the system records what they decided and why.
+3. **Bounded automation:** where evidence supports it, the system acts within a documented operating envelope.
+
+Each step needs predefined acceptance criteria, monitoring and a fallback procedure. Some decisions may stay under engineering approval for good, because their consequences or their uncertainty justify it. @sec-decision-authority and @sec-first-decision develop this further.
+
+For manufacturing leaders, the implication is direct: sponsor a better decision, specify how its value will be measured, and make ownership clear.
+
+## What this means for an AI-native fab
+
+- **Write the decision down before the model:** deadline, actions, costs of error, owner.
+- **Keep screening and control separate.** A useful association is not a proven lever.
+- **Set thresholds with the people who pay for errors,** and revisit them when costs change.
+- **Route the unfamiliar to people or measurement,** never to an automatic decision.
+- **Evaluate at three layers:** model, decision and operation.
+
+## Lessons
+
+- Design the decision first; the model follows.
+- A pattern good enough to screen with is not yet a lever to pull.
+- The threshold is a decision, not a model parameter.
+- Decide in advance what the system does when it is unsure.
+- A better decision, measured in production, is the goal.
+
+## For the classroom
+
+**Exercises**
+
+1. Pick one AI or analytics project you know. Fill in the decision table at the start of this chapter. Which cells were never discussed?
+2. In the worked example, suppose a miss costs 200 times as much as a measurement. Which threshold minimizes the total cost? What if it costs 20 times as much?
+3. Change the share of at-risk wafers from 3 percent to 0.5 percent. What happens to the share of measured wafers that are truly at risk, and why does this matter for engineers' trust in the alarm?
+4. Describe a case where a correlation is useful for screening but would be harmful as a control rule.
+5. (Discussion) Where is the biggest gap between an AI prediction and a manufacturing action: measurement confidence, process understanding, workflow integration, or decision ownership?
+
+**Sources and further reading**
+
+- G. E. Karniadakis et al., "Physics-informed machine learning," *Nature Reviews Physics* 3, 422–440 (2021). <https://doi.org/10.1038/s42254-021-00314-5>
+- NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), especially the MEASURE and MANAGE functions. <https://doi.org/10.6028/NIST.AI.100-1>
+- H. Hu, "From AI Models to Manufacturing Decisions: The Missing Link," *AI-Native Manufacturing Notes*, LinkedIn, October 18, 2026. <https://www.linkedin.com/pulse/from-ai-models-manufacturing-decisions-missing-link-hiroshi-hu--evzrc/>
