@@ -1,0 +1,5 @@
+# Toward physics-informed autonomous manufacturing (PIASM) {#sec-piasm}
+
+::: {.callout-note}
+**Coming soon.** The PIASM framework and the road ahead. New chapter.
+:::
