@@ -384,7 +384,7 @@
     "href": "chapters/ch11-will-this-wafer-slip.html#closing",
     "title": "11  Will this wafer slip? Thermal stress and AI",
     "section": "11.7 Closing",
-    "text": "11.7 Closing\nSlip is an old problem, which makes it a good test for AI-native manufacturing. The physics has been known for decades. The opportunity is to compute it on every wafer and let data handle the part physics cannot see.\n[Add one sentence from your own experience]",
+    "text": "11.7 Closing\nSlip is an old problem, which makes it a good test for AI-native manufacturing. The physics has been known for decades. The opportunity is to compute it on every wafer and let data handle the part physics cannot see.\nMore than once, a chamber that matched on peak temperature still produced slip, and the answer was in the ramp and the support, not in the setpoint.",
     "crumbs": [
       "Part III. Physics-first worked examples",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
