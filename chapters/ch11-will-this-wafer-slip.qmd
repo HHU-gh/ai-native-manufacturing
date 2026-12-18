@@ -112,7 +112,7 @@ If the margin ranks risk correctly on a chamber it never saw, the model has lear
 
 Slip is an old problem, which makes it a good test for AI-native manufacturing. The physics has been known for decades. The opportunity is to compute it on every wafer and let data handle the part physics cannot see.
 
-[Add one sentence from your own experience]
+More than once, a chamber that matched on peak temperature still produced slip, and the answer was in the ramp and the support, not in the setpoint.
 
 ## For the classroom
 
