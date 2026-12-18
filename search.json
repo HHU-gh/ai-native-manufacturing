@@ -34,7 +34,7 @@
     "href": "index.html#where-this-book-comes-from",
     "title": "AI-Native Manufacturing",
     "section": "Where this book comes from",
-    "text": "Where this book comes from\nThe chapters grew out of AI-Native Manufacturing Notes, a weekly LinkedIn newsletter that started in 2026. Readers’ questions and comments shaped many of the arguments here, and I thank everyone who joined those conversations.\n[Add a short personal note: why you are writing this book, and what you hope readers will do differently after reading it.]",
+    "text": "Where this book comes from\nThe chapters grew out of AI-Native Manufacturing Notes, a weekly LinkedIn newsletter that started in 2026. Readers’ questions and comments shaped many of the arguments here, and I thank everyone who joined those conversations.\nAfter many years in wafer manufacturing, I have seen AI projects fail because data scientists and process engineers spoke different languages. I wrote this book so that engineers question their data, and data scientists respect the physics.",
     "crumbs": [
       "Preface"
     ]
