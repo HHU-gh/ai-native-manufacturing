@@ -1,5 +1,169 @@
 # Measurement as intelligence {#sec-measurement}
 
-::: {.callout-note}
-**Coming soon.** How metrology moves from reporting what happened to informing decisions. Based on "From Measurement to Intelligence: Rethinking Semiconductor Metrology".
-:::
+> **Opening question.** If metrology already tells us what happened, where it happened and how far it was off, what is missing?
+
+**Why it matters.** A fab spends a large share of its equipment budget and cycle time on measurement. Most of that information is used once, to pass or fail a wafer, and then filed. The same numbers, read with physics and connected to later steps, could warn of problems before they reach the customer and tell engineers which knob to turn.
+
+## Three old questions, four new ones
+
+For decades, semiconductor metrology has answered three questions:
+
+- What happened?
+- Where did it happen?
+- How far did the process deviate from specification?
+
+These questions remain essential. As manufacturing grows more complex, they are no longer sufficient. The next challenge is to move from measuring process outcomes to understanding, predicting and influencing them.
+
+Take silicon wafer manufacturing. Modern tools measure wafer geometry (thickness, flatness, BOW, warp), surface defects, crystal quality and material properties on almost every wafer. Yet much of this information is still used for specification compliance, process monitoring and root-cause analysis after the fact.
+
+A measurement system connected to physics-based models and machine learning could do four more things:
+
+| Level | What metrology does | Example question |
+|---|---|---|
+| **Understand** | Relate process conditions and material behavior to what is measured | Why did BOW rise on this lot? |
+| **Predict** | Anticipate a result before it is measured, or before the next step | What will BOW be after epi? |
+| **Recommend** | Suggest an action within physical and quality limits | Which wafers need an extra check, which recipe needs review? |
+| **Learn** | Improve its models from validated feedback | Was the prediction right, and what did it miss? |
+
+This is the path from conventional metrology toward AI-assisted metrology and, for some decisions, closed-loop manufacturing.
+
+*Lesson: a measurement that is only compared with a limit is a measurement used once.*
+
+## A prediction is not a controller
+
+There is an important distinction. A model that predicts well is not automatically a reliable process controller.
+
+Semiconductor manufacturing involves complex physical interactions, measurement uncertainty, equipment variation and strict quality requirements. A recommendation has to be grounded in physical understanding, validated against experimental evidence and deployed within clear engineering control boundaries. Otherwise a model that was right on average can push a process in the wrong direction on exactly the wafers that matter.
+
+The objective is not to remove engineers from decisions. It is to extend their ability to understand and control systems that are now too complex to watch by hand. When AI should move from recommending to acting is the subject of @sec-spc and @sec-decision-authority.
+
+*Lesson: prediction earns a seat at the table; only validation earns the right to act.*
+
+## A worked example: predicting BOW after epi
+
+*The data in this example are fictional, built to show the pattern.*
+
+@sec-epi explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.
+
+For a thin film on a much thicker substrate, Stoney's equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius $r$ is approximately
+
+$$
+\Delta\text{BOW} \approx \frac{3\,\varepsilon\,h_f\,r^2}{h_s^2},
+$$
+
+where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.
+
+For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 22 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.
+
+The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (@sec-epi), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 fictional wafers:
+
+- **Data only:** a straight-line fit on raw inputs (doping, epi thickness, substrate thickness).
+- **Physics only:** the formula above, no fitting.
+- **Physics plus learned residual:** the formula as the main feature, with a small correction learned from data for what it leaves out.
+
+All three are trained on wafers with moderate doping and tested on a later group with heavier doping, the situation in which a model is most likely to be wrong.
+
+```{python}
+#| label: fig-bow-predict
+#| fig-cap: "Fictional data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out."
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(3)
+beta, r = 5e-24, 0.15                       # cm^3/atom, m
+
+def make(n, n_lo, n_hi):
+    N = 10 ** rng.uniform(np.log10(n_lo), np.log10(n_hi), n)    # boron, cm^-3
+    hf = rng.uniform(3e-6, 6e-6, n)                             # epi thickness, m
+    hs = rng.normal(775e-6, 5e-6, n)                            # substrate thickness, m
+    eps = beta * N
+    physics = 3 * eps * hf * r**2 / hs**2 * 1e6                 # µm
+    # "true" behavior (fictional): partial relaxation at high strain-thickness, plus scatter
+    relax = 1 / (1 + (eps * hf / 6e-10) ** 2)
+    true = physics * (0.8 + 0.2 * relax) + rng.normal(0, 1.5, n)
+    return N, hf, hs, physics, true
+
+N_tr, hf_tr, hs_tr, ph_tr, y_tr = make(200, 2e18, 1e19)         # training: moderate doping
+N_te, hf_te, hs_te, ph_te, y_te = make(100, 1e19, 2.5e19)       # test: heavier doping
+
+# Data only: linear fit on raw inputs
+X = lambda N, hf, hs: np.column_stack([np.ones_like(N), N / 1e19, hf * 1e6, hs * 1e6])
+c_data, *_ = np.linalg.lstsq(X(N_tr, hf_tr, hs_tr), y_tr, rcond=None)
+p_data = X(N_te, hf_te, hs_te) @ c_data
+
+# Physics only
+p_phys = ph_te
+
+# Physics plus learned residual: correction as a function of strain x thickness
+s_tr, s_te = beta * N_tr * hf_tr * 1e10, beta * N_te * hf_te * 1e10
+c_res = np.polyfit(np.column_stack([s_tr])[:, 0], y_tr / ph_tr, 1)
+p_hyb = ph_te * np.polyval(c_res, s_te)
+
+mae = lambda p: np.mean(np.abs(p - y_te))
+fig, ax = plt.subplots(figsize=(6, 4))
+lim = [0, max(y_te.max(), p_phys.max(), p_data.max()) * 1.05]
+ax.plot(lim, lim, color="#888888", lw=0.8)
+ax.scatter(y_te, p_data, s=10, color="#e08a00", alpha=0.7, label=f"data only (error {mae(p_data):.1f} µm)")
+ax.scatter(y_te, p_phys, s=10, color="#1d6fd8", alpha=0.7, label=f"physics only (error {mae(p_phys):.1f} µm)")
+ax.scatter(y_te, p_hyb, s=10, color="#0e9488", alpha=0.8, label=f"physics + residual (error {mae(p_hyb):.1f} µm)")
+ax.set_xlim(lim); ax.set_ylim(lim)
+ax.set_xlabel("Measured BOW change after epi (µm)")
+ax.set_ylabel("Predicted BOW change (µm)")
+ax.legend(fontsize=8, loc="upper left")
+plt.tight_layout()
+plt.show()
+
+for name, p in [("Data only", p_data), ("Physics only", p_phys), ("Physics + learned residual", p_hyb)]:
+    print(f"{name:28s} mean error {mae(p):5.1f} µm on heavier-doped test wafers")
+```
+
+The data-only fit is the weakest on the new wafers. It treats doping and thickness as separate straight-line effects, while the physics says they multiply, so it scatters as soon as it leaves the range it was trained on. Physics alone captures the trend but overestimates the most strained wafers, because it does not know about relaxation. The hybrid keeps the physics as its backbone and learns only the correction, so it carries into the heavier-doped range with the smallest error. The further the models are asked to extrapolate, the more the hybrid's advantage grows (exercise 2).
+
+Now the measurement becomes a decision tool. If post-epi BOW can be predicted to within a few micrometers before the wafer enters the reactor, engineers can flag the wafers likely to exceed a BOW limit, adjust the epi recipe or substrate choice for a lot, or measure fewer wafers that are safely inside the limit. Each of those is a recommendation. Each still needs a person, or a validated rule, to act on it.
+
+*Lesson: physics makes a measurement predictive; data makes the prediction honest.*
+
+In most fabs I have worked with, the geometry data that could have predicted a downstream problem was already in a database; nobody had connected it to the next step.
+
+## Measurement uncertainty travels
+
+A prediction is only as good as the measurements it is built on. Every number in the example above (resistivity, thickness, BOW) has an uncertainty, and those uncertainties travel into the prediction. Two tools that disagree by a few micrometers on the same wafer, or a change in how a tool fits its reference plane, can look exactly like a process change (@sec-two-answers). @sec-uncertainty treats this in detail.
+
+For an intelligent metrology system this means three things:
+
+- **Each measurement carries its method,** tool and recipe version with it.
+- **Each prediction carries its uncertainty,** not only a value.
+- **The system knows its range.** A prediction outside the conditions it was validated on is labeled as such.
+
+*Lesson: a number without its uncertainty and its method is not ready for a model.*
+
+## What this means for an AI-native fab
+
+- **Use every measurement twice:** once to pass or fail the wafer, and once to learn about the process.
+- **Start with physics where it exists.** A simple physical relation often predicts better outside the training range than a larger data-only model.
+- **Learn the residual, not the whole problem.** Let data explain what physics leaves out.
+- **Keep recommendations inside engineering limits** and record who acted on each one.
+- **Close the loop on learning before closing the loop on control.** Check predictions against what really happened, every time.
+
+## Lessons
+
+- A measurement only compared with a limit is used once.
+- Prediction earns a seat at the table; validation earns the right to act.
+- Physics makes a measurement predictive; data makes the prediction honest.
+- A number without its uncertainty and method is not ready for a model.
+
+## For the classroom
+
+**Exercises**
+
+1. Using the formula in this chapter, estimate the BOW change for a 200 mm wafer, 725 µm thick, with a 5 µm epi layer on a substrate doped at $2\times10^{19}$ cm⁻³. Compare it with the 300 mm case and explain the difference.
+2. In the worked example, move the test wafers to doping between $2.5\times10^{19}$ and $5\times10^{19}$ cm⁻³. How do the three errors change, and why does the hybrid degrade least? Then train on the full range with a random split: what does that hide?
+3. Replace the linear residual with a constant correction factor. When is that good enough?
+4. For one measurement in a process you know, write down how it is used today, and one way it could be used to predict or recommend. What would you need to validate first?
+5. (Discussion) When should a metrology system move from detecting deviations to recommending, or even carrying out, corrective actions?
+
+**Sources and further reading**
+
+- G. G. Stoney, "The tension of metallic films deposited by electrolysis," *Proceedings of the Royal Society of London A* 82, 172–175 (1909).
+- US Patent 4,769,689, "Stress relief in epitaxial wafers": heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <https://patents.google.com/patent/US4769689>
+- H. Hu, "From Measurement to Intelligence: Rethinking Semiconductor Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 10, 2026. <https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/>
