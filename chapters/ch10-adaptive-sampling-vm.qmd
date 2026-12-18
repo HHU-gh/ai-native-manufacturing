@@ -1,0 +1,5 @@
+# Adaptive sampling and virtual metrology in practice {#sec-vm}
+
+::: {.callout-note}
+**Coming soon.** Why adaptive sampling rarely sticks, and how virtual metrology earns the right to replace a measurement: qualified ranges and machine state.
+:::
