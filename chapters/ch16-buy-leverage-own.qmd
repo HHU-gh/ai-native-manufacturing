@@ -1,0 +1,5 @@
+# Buy, leverage, own: architecture and the open-source shelf {#sec-blo}
+
+::: {.callout-note}
+**Coming soon.** What to buy, what to leverage and what to own in an AI-native enterprise, and what open-source tools already offer.
+:::
