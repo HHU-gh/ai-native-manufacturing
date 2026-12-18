@@ -1,5 +1,0 @@
-# Testing AI tools on real fab problems {#sec-testing}
-
-::: {.callout-note}
-**Coming soon.** A method for evaluating AI tools, built on a hands-on test with a quality workflow.
-:::

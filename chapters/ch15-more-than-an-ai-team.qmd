@@ -1,5 +1,0 @@
-# AI-native manufacturing needs more than an AI team {#sec-org}
-
-::: {.callout-note}
-**Coming soon.** Roles, skills and organization for AI-native manufacturing.
-:::

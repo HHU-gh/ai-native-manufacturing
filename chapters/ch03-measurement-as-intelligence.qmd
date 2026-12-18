@@ -1,5 +1,0 @@
-# Measurement as intelligence {#sec-measurement}
-
-::: {.callout-note}
-**Coming soon.** How metrology moves from reporting what happened to informing decisions. Based on "From Measurement to Intelligence: Rethinking Semiconductor Metrology".
-:::

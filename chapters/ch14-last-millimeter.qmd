@@ -1,5 +1,0 @@
-# The last millimeter: AI inspection at packaging {#sec-packaging}
-
-::: {.callout-note}
-**Coming soon.** Wrong and displaced labels, traceability and zero false accepts at the final packaging step. New chapter.
-:::

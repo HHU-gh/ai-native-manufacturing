@@ -1,5 +1,0 @@
-# The first decision: letting AI choose when to measure {#sec-first-decision}
-
-::: {.callout-note}
-**Coming soon.** A worked example of earning decision authority in 300 mm wafer metrology.
-:::

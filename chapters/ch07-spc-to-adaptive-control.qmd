@@ -1,5 +1,0 @@
-# From SPC to adaptive process control {#sec-spc}
-
-::: {.callout-note}
-**Coming soon.** When AI should close the loop, and what SPC still does better.
-:::

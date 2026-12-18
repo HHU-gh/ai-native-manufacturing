@@ -1,0 +1,503 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AI-Native Manufacturing",
+    "section": "",
+    "text": "Preface\nFree online edition. Draft, December 2026.\nA connected factory is not automatically an intelligent one. Over the past decade, semiconductor manufacturers have connected their tools, collected more data than ever, and built dashboards for almost everything. Yet the hardest engineering decisions, such as whether to release a lot, hold a shipment, change a recipe or notify a customer, have not become much easier.\nThis book is about closing that gap. It argues that AI becomes trustworthy in a fab when it is built on three things that the industry already knows well: physics, measurement and clear decision ownership.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#who-this-book-is-for",
+    "href": "index.html#who-this-book-is-for",
+    "title": "AI-Native Manufacturing",
+    "section": "Who this book is for",
+    "text": "Who this book is for\n\nEngineers in process, metrology, quality and yield who want to use AI without losing physical credibility.\nManagers who need to decide where AI should advise, where it may act, and how to govern it after launch.\nStudents who want to see how machine learning meets real manufacturing physics. Every chapter ends with a For the classroom section with exercises, code and data.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#how-each-chapter-works",
+    "href": "index.html#how-each-chapter-works",
+    "title": "AI-Native Manufacturing",
+    "section": "How each chapter works",
+    "text": "How each chapter works\n\nAn opening question and a plain why it matters line that anyone can follow.\nThe physics or measurement principle, with every term explained at first use.\nA worked example. All data in the worked examples are fictional, built to show the pattern. In the online edition, the Python code runs and can be changed.\nPractical rules for an AI-native fab, and one-line lessons.\nFor the classroom: exercises, a dataset and further reading.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#where-this-book-comes-from",
+    "href": "index.html#where-this-book-comes-from",
+    "title": "AI-Native Manufacturing",
+    "section": "Where this book comes from",
+    "text": "Where this book comes from\nThe chapters grew out of AI-Native Manufacturing Notes, a weekly LinkedIn newsletter that started in 2026. Readers’ questions and comments shaped many of the arguments here, and I thank everyone who joined those conversations.\n[Add a short personal note: why you are writing this book, and what you hope readers will do differently after reading it.]",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#about-the-author",
+    "href": "index.html#about-the-author",
+    "title": "AI-Native Manufacturing",
+    "section": "About the author",
+    "text": "About the author\nHiroshi (Hao) Hu is a physicist (Ph.D.) and semiconductor technology executive working on 300 mm silicon, epitaxy and SOI, with a D.Sc. (Tech) and an EMBA. He is an IEEE Senior Member and an adjunct professor at Fudan University, and writes about physics-informed AI and AI-native manufacturing.\n\n\n\n\n\n\nNote\n\n\n\nThis is a living draft. Chapters marked coming soon are planned and will be added over 2027. Suggestions and corrections are welcome through the repository’s issue tracker.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html",
+    "href": "chapters/ch01-physics-not-just-data.html",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "",
+    "text": "1.1 A connected factory is not an intelligent one\nWhy it matters. AI that ignores the physics of the process looks excellent in a pilot and fails quietly when the process changes. In a fab, a quiet failure means scrapped wafers, a missed escape to a customer, or engineers who stop trusting the tool.\nOver the past few years, semiconductor manufacturers have invested heavily in manufacturing execution systems (MES), statistical process control (SPC), automated inspection, advanced metrology and factory dashboards. We have become very good at connecting equipment and collecting data. But more data, by itself, has not shortened root-cause analysis, reduced product risk, or made the hardest engineering decisions easier.\nI see this every day in 200 mm and 300 mm silicon wafer manufacturing. A single decision, such as releasing a lot, holding a shipment, adjusting a process window, changing an inspection recipe or notifying a customer, rarely depends on one data stream. Engineers have to read crystal growth conditions, wafer geometry, polishing and cleaning results, surface inspection maps, bulk defect information, customer specifications and qualification history together, often under real uncertainty.\nAI can help. But only when it is built into that engineering context, not bolted on top of it.\nLesson: data is necessary, but a decision is what you are trying to improve.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#ai-deployment-is-not-a-software-project",
+    "href": "chapters/ch01-physics-not-just-data.html#ai-deployment-is-not-a-software-project",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.2 AI deployment is not a software project",
+    "text": "1.2 AI deployment is not a software project\nThe common mistake is to treat AI adoption as a technical upgrade: which algorithm, which platform, how many data sources. Those are fair questions, but they are not the first ones. The better first questions are operational:\n\nWhat engineering decision are we actually trying to improve?\nWhat physical mechanism must the model respect?\nWhat does a false alarm cost, compared with a missed defect?\nWho is allowed to override the AI’s recommendation?\nHow will the model be monitored after it goes live?\n\nAI enters a factory that already has process ownership, customer commitments, quality gates and engineering habits built up over years. If it does not fit that environment, it stays an impressive pilot and never becomes a trusted operating capability.\nLesson: ask what decision changes before you ask which algorithm to use.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#start-with-physics-not-with-data",
+    "href": "chapters/ch01-physics-not-just-data.html#start-with-physics-not-with-data",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.3 Start with physics, not with data",
+    "text": "1.3 Start with physics, not with data\nIn silicon wafer manufacturing, defects are not just labels in a training set. They are shaped by thermal history, impurity behavior, crystal growth dynamics, mechanical stress, surface processing and measurement sensitivity. A model trained only on historical patterns can look great in validation and then fail the moment the process shifts.\nPhysics-informed AI does not mean that every model has to be a physics equation. It means that physical and process knowledge shapes four things from day one:\n\nThe data structure: which measurements belong together, and what conditions must travel with each result.\nThe features: physical quantities such as stress, temperature gradients or dissolved oxygen, rather than tool names or recipe IDs.\nThe constraints: what the model is never allowed to predict, such as a negative thickness or a defect density that violates mass balance.\nThe acceptance criteria: tests on conditions the model has not seen, not only accuracy on a random split.\n\nThat is why process engineers, metrology engineers and defect specialists need a seat at the table when a model is designed, not only when it is deployed.\nLesson: put physics into the model’s inputs and tests, and let data explain what physics leaves out.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#a-small-illustration",
+    "href": "chapters/ch01-physics-not-just-data.html#a-small-illustration",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.4 A small illustration",
+    "text": "1.4 A small illustration\nThe data in this example are fictional, built to show the pattern.\nImagine two models that predict a wafer defect rate from process conditions. Model A uses the chamber name and recipe number as inputs. Model B uses a physical quantity that drives the defect, here a simple stress ratio. Both are trained on one chamber and then applied to a second chamber that runs hotter.\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\n\ndef true_defect_rate(stress_ratio):\n    # Defects rise sharply once the stress ratio approaches 1 (fictional law)\n    return 100 / (1 + np.exp(-12 * (stress_ratio - 0.8)))\n\n# Chamber 1 (training): stress ratio 0.4 to 0.85\ns1 = rng.uniform(0.4, 0.85, 200)\ny1 = true_defect_rate(s1) + rng.normal(0, 3, s1.size)\n# Chamber 2 (new, hotter): stress ratio 0.6 to 1.0\ns2 = rng.uniform(0.6, 1.0, 200)\ny2 = true_defect_rate(s2) + rng.normal(0, 3, s2.size)\n\n# Model A: learns the average rate of chamber 1 (stands in for \"chamber + recipe\" features)\npred_A = np.full_like(y2, y1.mean())\n# Model B: fits the logistic shape on chamber 1 using the physical ratio\nfrom numpy.polynomial import polynomial as P\nlogit = np.log(np.clip(y1, 1, 99) / (100 - np.clip(y1, 1, 99)))\ncoef = np.polyfit(s1, logit, 1)\npred_B = 100 / (1 + np.exp(-(coef[0] * s2 + coef[1])))\n\nerr = lambda p: np.mean(np.abs(p - y2))\nfig, ax = plt.subplots(figsize=(6, 3.5))\nax.scatter(s2, y2, s=8, color=\"#1f3b63\", alpha=0.5, label=\"Chamber 2, measured\")\norder = np.argsort(s2)\nax.plot(s2[order], pred_B[order], color=\"#0e9488\", lw=2, label=f\"Model B, physics feature (error {err(pred_B):.1f})\")\nax.plot(s2[order], pred_A[order], color=\"#e08a00\", lw=2, label=f\"Model A, settings only (error {err(pred_A):.1f})\")\nax.set_xlabel(\"Stress ratio (applied stress / material limit)\")\nax.set_ylabel(\"Defect rate (a.u.)\")\nax.legend(fontsize=8, loc=\"upper left\")\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\nFigure 1.1: Fictional example: a model that learns a physical ratio transfers to a new chamber; a model that learns the old chamber’s settings does not.\n\n\n\n\n\nModel A memorized the first chamber. Model B learned a relationship that carries over, because its input means the same thing in both chambers. This is the central idea of the book, and later chapters return to it with real physics: measurement methods in Chapter 4 and thermal slip in Chapter 11.\nLesson: a feature with physical meaning transfers; a setting name does not.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#define-human-ai-decision-rights-explicitly",
+    "href": "chapters/ch01-physics-not-just-data.html#define-human-ai-decision-rights-explicitly",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.5 Define human-AI decision rights, explicitly",
+    "text": "1.5 Define human-AI decision rights, explicitly\nMany organizations introduce AI as a recommendation engine and never decide who is responsible for accepting, rejecting or overriding what it says. The result is predictable: engineers quietly ignore a model they do not trust, managers expect an instant drop in workload, and operators follow outputs they do not fully understand. None of that is healthy, and none of it scales.\nA practical structure uses three levels of AI involvement:\n\n\n\n\n\n\n\n\nLevel\nWhat AI does\nWho decides\n\n\n\n\n1. Support\nVisualizes and prioritizes\nA person makes the call\n\n\n2. Recommend\nProposes an action: lot hold, recipe review, tool check, more sampling\nA person reviews and records the decision\n\n\n3. Automate\nActs on low-risk decisions within pre-approved limits\nThe system, with human review of exceptions\n\n\n\nThis avoids the false choice between full automation and purely manual judgment. The realistic target is supervised autonomy, with authority earned one decision type at a time (Chapter 8).\nLesson: decide who owns each decision before the model goes live.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#treat-ai-as-a-management-system-not-a-one-time-project",
+    "href": "chapters/ch01-physics-not-just-data.html#treat-ai-as-a-management-system-not-a-one-time-project",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.6 Treat AI as a management system, not a one-time project",
+    "text": "1.6 Treat AI as a management system, not a one-time project\nA model that works well at launch can become unreliable as tools are upgraded, recipes change, inspection thresholds shift or the product mix evolves. Semiconductor manufacturing is dynamic, so the governance around AI must be dynamic too. That means defining up front:\n\nOwnership: who is accountable for the model’s decisions.\nReview frequency and retraining triggers: for example after maintenance events, recipe changes or new products.\nData-quality checks: including whether the measurement method changed (Chapter 4).\nEscalation rules: what happens when the model is unsure or out of range.\nMeasures beyond accuracy: engineering cycle time, false-alarm burden, escapes avoided and decision consistency across teams.\n\nThe AI must also live where engineers already work, inside SPC review, MES disposition, quality gates and customer engineering routines, not in a separate dashboard nobody opens.\nLesson: a model without an owner and a review cycle decays in silence.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#a-five-step-framework",
+    "href": "chapters/ch01-physics-not-just-data.html#a-five-step-framework",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.7 A five-step framework",
+    "text": "1.7 A five-step framework\nWhen planning a physics-informed AI deployment, I use five steps:\n\nDefine the physical decision you are trying to improve.\nMap the evidence chain: process, metrology, inspection, product history and engineering knowledge.\nSet the decision boundary: visualization, recommendation or automation, and where human review stays mandatory.\nMeasure operational impact beyond accuracy.\nGovern after deployment through ownership, review and retirement rules.\n\nThe framework is deliberately simple. It does not replace technical AI methods; it helps managers ask better questions before and after implementation.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#the-bigger-shift-is-organizational",
+    "href": "chapters/ch01-physics-not-just-data.html#the-bigger-shift-is-organizational",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.8 The bigger shift is organizational",
+    "text": "1.8 The bigger shift is organizational\nAn AI-native semiconductor enterprise is not a factory with fewer engineers. It needs stronger engineers, better managers and clearer organizational learning. AI changes the engineer’s role from data screener to problem definer, model supervisor, exception interpreter and decision architect.\nIt changes the manager’s role too. Technology managers must connect process physics, data science, production reality and business priorities, and build trust between groups that want different things: data scientists want model performance, engineers want physical credibility, production wants stability, and customers want assurance. This echoes Kejia Hu’s work at Oxford Saïd Business School on human-algorithm interaction, which frames the challenge as repositioning human roles, redesigning business processes and rethinking business models as algorithms enter organizational decision-making.\n[Add one sentence from your own experience]\nIndustry 4.0 connected the factory. The next challenge is to make it technically intelligent, operationally trustworthy and managerially accountable. That depends less on the algorithm and more on how we integrate AI into the real work of engineering decisions.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#lessons",
+    "href": "chapters/ch01-physics-not-just-data.html#lessons",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.9 Lessons",
+    "text": "1.9 Lessons\n\nData is necessary, but the decision is what you are trying to improve.\nPhysics belongs in the model’s inputs, constraints and tests.\nA feature with physical meaning transfers; a setting name does not.\nDecide who owns each AI-informed decision before launch.\nGovern AI as a management system, not a project.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#for-the-classroom",
+    "href": "chapters/ch01-physics-not-just-data.html#for-the-classroom",
+    "title": "1  Why AI-native manufacturing needs physics, not just data",
+    "section": "1.10 For the classroom",
+    "text": "1.10 For the classroom\nExercises\n\nChoose one decision in a manufacturing process you know (for example, lot release after a measurement step). List the evidence an engineer uses today, and mark which items a model could use directly.\nIn the illustration above, change chamber 2’s stress range to 0.4 to 0.85 (the same as chamber 1). How do the two models compare now? Explain why a random train/test split can hide the weakness of Model A.\nFor the three levels of AI involvement, give one example decision for each level in a fab, and state what would have to be true before moving it up a level.\nDraft the governance plan for one model: owner, review frequency, three retraining triggers and two escalation rules.\n\nFurther reading\n\nKejia Hu and co-authors’ research on human-algorithm interaction in organizations (Oxford Saïd Business School).\nIntroductory texts on statistical process control and design of experiments, for the measurement and process foundations used throughout this book.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Why AI-native manufacturing needs physics, not just data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html",
+    "href": "chapters/ch02-silicon-to-epi.html",
+    "title": "2  From silicon to epi: why AI chips start with the wafer",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Plain-language primer on wafers and epitaxy, and why AI chips depend on them. Based on the Week 12 edition.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>From silicon to epi: why AI chips start with the wafer</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html",
+    "href": "chapters/ch03-measurement-as-intelligence.html",
+    "title": "3  Measurement as intelligence",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. How metrology moves from reporting what happened to informing decisions. Based on “From Measurement to Intelligence: Rethinking Semiconductor Metrology”.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Measurement as intelligence</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04-same-wafer-two-answers.html",
+    "href": "chapters/ch04-same-wafer-two-answers.html",
+    "title": "4  Same wafer, two answers: measurement methods and AI labels",
+    "section": "",
+    "text": "4.1 What sits inside the wafer\nWhy it matters. Tiny oxygen precipitates deep inside every silicon wafer trap metal contamination that would otherwise ruin chips. Get them wrong and yield and reliability suffer, and an AI model trained on inconsistent measurements of them will confidently predict the wrong wafer.\nSilicon grown by the Czochralski method, the way almost all chip-grade silicon is made, picks up oxygen from the quartz crucible. When the wafer is heated during chipmaking, some of that oxygen clumps into particles a few tens of nanometers across. Engineers call them bulk micro defects, or BMDs.\nDeep in the wafer, BMDs are useful: they act as traps (getters) for metal atoms such as iron and copper, and they make the wafer more resistant to slip (Chapter 11). Near the surface, where transistors are built, they are harmful. So a good wafer has two zones: a clean layer at the top, the denuded zone, and a dense layer of BMDs below it.\nLesson: the goal is not zero defects, but the right defects in the right place.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Same wafer, two answers: measurement methods and AI labels</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04-same-wafer-two-answers.html#the-physics-that-writes-the-pattern",
+    "href": "chapters/ch04-same-wafer-two-answers.html#the-physics-that-writes-the-pattern",
+    "title": "4  Same wafer, two answers: measurement methods and AI labels",
+    "section": "4.2 The physics that writes the pattern",
+    "text": "4.2 The physics that writes the pattern\nWhether oxygen forms BMDs depends on three things:\n\nHow much oxygen is dissolved. Silicon holds more oxygen than it “wants” at chipmaking temperatures. The higher that excess, the stronger the drive to precipitate.\nHow many vacancies there are. Vacancies, empty sites in the crystal lattice, make it much easier for oxygen clusters to start. Their number depends on how the crystal was grown and cooled, so it changes along the ingot and across the wafer.\nThe thermal history. Clusters start (nucleate) at moderate temperatures, roughly 650 to 800 °C, and grow at higher ones. Clusters too small to survive a hot step dissolve again.\n\nWafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster’s “magic denuded zone” work showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.\nLesson: BMD density is not a fixed property of a wafer. It is a record of its history.\n\n\n\n\n\n\nTipNote for engineers\n\n\n\nNucleation rate rises steeply with oxygen supersaturation and with vacancy concentration, and the critical cluster size grows with temperature. This is why the same wafer can show very different BMD densities after two device processes that reach the same peak temperature.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Same wafer, two answers: measurement methods and AI labels</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04-same-wafer-two-answers.html#a-worked-example-the-drift-that-was-not-there",
+    "href": "chapters/ch04-same-wafer-two-answers.html#a-worked-example-the-drift-that-was-not-there",
+    "title": "4  Same wafer, two answers: measurement methods and AI labels",
+    "section": "4.3 A worked example: the drift that was not there",
+    "text": "4.3 A worked example: the drift that was not there\nThe data in this example are fictional, built to show the pattern.\nImagine a fab that wants an AI model to predict BMD density, so it can flag wafers whose gettering may be too weak before they enter a long process. It has 240 wafers from three positions along several ingots, two anneal recipes, and BMD measurements taken over six months.\nThe first model looks excellent in testing. Then, from month four, its predictions are suddenly about 40 percent too low. The team suspects a crystal growth change and opens an investigation.\nThe cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities. In our fictional fab, etch reports about 1.6 times the LST value.\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(7)\nn = 240\nmonth = np.repeat(np.arange(1, 7), n // 6)\noxygen = rng.normal(12.0, 1.0, n)          # dissolved oxygen, ppma (fictional)\nposition = rng.integers(0, 3, n)           # 0 seed end, 1 middle, 2 tail\nnucleation_h = rng.choice([2.0, 4.0], n)   # hours in the nucleation window\n\n# \"True\" BMD density in 1e9 cm^-3 (fictional physics-shaped law)\ntrue_bmd = 0.15 * np.exp(0.25 * (oxygen - 10)) * (1 + 0.3 * (2 - position)) * nucleation_h\nmethod = np.where(month &gt;= 4, \"etch\", \"LST\")\nmeasured = true_bmd * np.where(method == \"etch\", 1.6, 1.0) * rng.lognormal(0, 0.12, n)\n\nfig, ax = plt.subplots(figsize=(6, 3.5))\nfor m, c in [(\"LST\", \"#1d6fd8\"), (\"etch\", \"#e08a00\")]:\n    k = method == m\n    ax.scatter(month[k] + rng.uniform(-0.25, 0.25, k.sum()), measured[k], s=8, color=c, alpha=0.6, label=f\"measured by {m}\")\nax.plot(range(1, 7), [true_bmd[month == m].mean() for m in range(1, 7)], color=\"#0b1f3a\", lw=2, label=\"true mean (unchanged)\")\nax.set_xlabel(\"Month\")\nax.set_ylabel(\"BMD density (10$^9$ cm$^{-3}$)\")\nax.legend(fontsize=8)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\nFigure 4.1: Fictional data: the apparent drift from month 4 comes from the change of measurement method, not from the crystal.\n\n\n\n\n\nNothing in the crystal changed. The labels did.\nThe fix takes three steps:\n\nRecord the method with every number. Measurement method and detection threshold become inputs, not footnotes.\nBuild a bridge. Twelve reference wafers are measured both ways, giving a conversion between methods with its own uncertainty.\nUse physics as features. Dissolved oxygen, ingot position (a stand-in for vacancy level) and time in the nucleation window replace raw recipe IDs.\n\n\n\nCode\n# Bridge: 12 reference wafers measured by both methods\nref = rng.choice(n, 12, replace=False)\nlst_ref = true_bmd[ref] * rng.lognormal(0, 0.08, 12)\netch_ref = true_bmd[ref] * 1.6 * rng.lognormal(0, 0.08, 12)\nfactor = np.exp(np.mean(np.log(etch_ref / lst_ref)))\nfactor_sd = np.std(np.log(etch_ref / lst_ref), ddof=1) / np.sqrt(12)\n\n# Convert everything to the LST scale\nharmonized = np.where(method == \"etch\", measured / factor, measured)\n\n# Simple log-linear model on physical features, trained on months 1-3 (LST only)\nX = np.column_stack([np.ones(n), oxygen, position, np.log(nucleation_h)])\ntrain = month &lt;= 3\ncoef, *_ = np.linalg.lstsq(X[train], np.log(measured[train]), rcond=None)\npred = np.exp(X @ coef)\n\ntest = month &gt;= 4\nerr_raw = np.mean(np.abs(pred[test] - measured[test]) / measured[test]) * 100\nerr_harm = np.mean(np.abs(pred[test] - harmonized[test]) / harmonized[test]) * 100\n\nimport pandas as pd\npd.DataFrame({\n    \"Comparison\": [\"Model vs raw labels (months 4-6)\", \"Model vs harmonized labels (months 4-6)\"],\n    \"Mean error (%)\": [round(err_raw, 1), round(err_harm, 1)],\n}).style.hide(axis=\"index\").format(precision=1).set_caption(\n    f\"Bridge factor etch/LST = {factor:.2f} ± {factor_sd*factor:.2f}\")\n\n\n\n\nTable 4.1: Fictional data: model error before and after recording the method and bridging it with 12 reference wafers.\n\n\n\n\n\n\n\n\n(a) Bridge factor etch/LST = 1.59 ± 0.06\n\n\n\n\n\nComparison\nMean error (%)\n\n\n\n\nModel vs raw labels (months 4-6)\n39.2\n\n\nModel vs harmonized labels (months 4-6)\n9.9\n\n\n\n\n\n\n\n\n\n\n\nIn this fictional fab, recording the method and bridging it brings the model’s error back to its original level. In the newsletter version of this example, a data-only model trained on recipe names also failed when a new anneal recipe arrived, while the physics-feature model held: it had learned nucleation, not recipe names.\nLesson: before you blame the process for a drift, check whether the measurement changed.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Same wafer, two answers: measurement methods and AI labels</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04-same-wafer-two-answers.html#why-measurement-standards-are-training-data-infrastructure",
+    "href": "chapters/ch04-same-wafer-two-answers.html#why-measurement-standards-are-training-data-infrastructure",
+    "title": "4  Same wafer, two answers: measurement methods and AI labels",
+    "section": "4.4 Why measurement standards are training-data infrastructure",
+    "text": "4.4 Why measurement standards are training-data infrastructure\nEngineers usually treat measurement standards as paperwork. For AI they are something more basic. A model can only learn a physical quantity if every label means the same thing. When two labs count defects above different sizes, the model learns the labs.\nThis is why I spent part of the past few years on a SEMI guide for measuring BMD density and denuded zone width by laser scattering tomography. The method itself has been part of my work since 2007, when we had to build a replacement for an instrument that was discontinued. A shared method does not make a number correct. It makes numbers comparable, and comparable numbers are what a model needs.\nI learned this matching laser scattering tomography tools: two instruments looking at the same wafers reported different BMD densities until we aligned what each one counted as the smallest detectable precipitate, so a BMD number only means something together with its detection limit.\nLesson: a model is only as credible as the method behind its data.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Same wafer, two answers: measurement methods and AI labels</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04-same-wafer-two-answers.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch04-same-wafer-two-answers.html#what-this-means-for-an-ai-native-fab",
+    "title": "4  Same wafer, two answers: measurement methods and AI labels",
+    "section": "4.5 What this means for an AI-native fab",
+    "text": "4.5 What this means for an AI-native fab\n\nTreat the measurement method as part of the data, with its detection limit and version, every time.\nKeep reference samples measured by every method in use, and re-measure them when a tool or recipe changes.\nPrefer physical inputs to identifiers. Oxygen level and thermal history carry over to new recipes; recipe names do not.\nTest on what the model has not seen, such as a new anneal or a new ingot position, before trusting it.\nReport uncertainty, not just a number. A BMD prediction should say how sure it is and which method it is expressed in.\n\nLesson: physics tells the model what can change; standards tell it what the numbers mean.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Same wafer, two answers: measurement methods and AI labels</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04-same-wafer-two-answers.html#for-the-classroom",
+    "href": "chapters/ch04-same-wafer-two-answers.html#for-the-classroom",
+    "title": "4  Same wafer, two answers: measurement methods and AI labels",
+    "section": "4.6 For the classroom",
+    "text": "4.6 For the classroom\nExercises\n\nIn the worked example, change the etch/LST ratio from 1.6 to 1.2. How large does the apparent drift become, and would a typical SPC chart flag it?\nReduce the number of reference wafers from 12 to 4. How does the uncertainty of the bridge factor change? How many reference wafers would you keep in practice, and why?\nExplain in your own words why a detection limit makes two methods disagree even when both are “correct”.\nDesign a data record for one BMD measurement that would let a model use it safely: list every field you would store.\n(Discussion) Lee Siang chuah asked on LinkedIn whether physics-informed AI could combine both methods, the precipitation physics and each instrument’s detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.\n\nSources and further reading\n\nR. Falster, “The Engineering of Silicon Wafer Material Properties Through Vacancy Concentration Profile Control and the Achievement of Ideal Oxygen Precipitation Behavior,” MRS Proceedings (1998). https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/engineering-of-silicon-wafer-material-properties-through-vacancy-concentration-profile-control-and-the-achievement-of-ideal-oxygen-precipitation-behavior/8D3B78915ECE2380E8F2A0D99A6836CF\n“Delineation of Microdefects in Silicon Substrates by Chromium-Free Preferential Etching Solutions and Laser Scattering Tomography,” Solid State Phenomena 156–158 (2010). https://www.scientific.net/SSP.156-158.443\nV. Lindroos, M. Tilli, A. Lehto, T. Motooka (eds.), Handbook of Silicon Based MEMS Materials and Technologies (2010), Section 21.2 “Measuring Bulk Microdefects”.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Same wafer, two answers: measurement methods and AI labels</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html",
+    "href": "chapters/ch05-uncertainty.html",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Measurement uncertainty, gauge studies and tool matching, and how uncertainty should travel into AI models. New chapter.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html",
+    "href": "chapters/ch06-missing-link.html",
+    "title": "6  The missing link: from AI models to manufacturing decisions",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Why prediction accuracy alone does not deliver an autonomous fab; an epitaxy workflow example.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>The missing link: from AI models to manufacturing decisions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html",
+    "href": "chapters/ch07-spc-to-adaptive-control.html",
+    "title": "7  From SPC to adaptive process control",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. When AI should close the loop, and what SPC still does better.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html",
+    "href": "chapters/ch08-decision-authority.html",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Earning decision authority one decision type at a time; supervised autonomy.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html",
+    "href": "chapters/ch09-first-decision.html",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. A worked example of earning decision authority in 300 mm wafer metrology.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch10-adaptive-sampling-vm.html",
+    "href": "chapters/ch10-adaptive-sampling-vm.html",
+    "title": "10  Adaptive sampling and virtual metrology in practice",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Why adaptive sampling rarely sticks, and how virtual metrology earns the right to replace a measurement: qualified ranges and machine state.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Adaptive sampling and virtual metrology in practice</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html",
+    "href": "chapters/ch11-will-this-wafer-slip.html",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "",
+    "text": "11.1 The question a fab actually asks\nWhy it matters. Slip lines ruin wafers and are often found only at edge inspection or after a later step. A model trained on temperature logs learns one chamber’s habits; a one-page physics estimate explains most of the risk and transfers to every chamber.\nSlip is plastic deformation: dislocations glide on silicon’s {111} planes when thermal and mechanical stress exceed what the crystal can hold at that temperature. It shows up as straight lines near the wafer edge.\nThe fab does not ask “will this wafer have slip?” in the abstract. It asks: how close to the limit was this wafer, in this chamber, on this recipe, and which knob moves it back?\nLesson: ask for a margin, not a yes/no label.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html#the-physics-in-four-lines",
+    "href": "chapters/ch11-will-this-wafer-slip.html#the-physics-in-four-lines",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "11.2 The physics in four lines",
+    "text": "11.2 The physics in four lines\nThree facts carry the argument.\n\nA radial temperature difference \\(\\Delta T\\) across a wafer creates thermal stress. For a free thin disk with a parabolic temperature profile, the hoop stress at the edge is about \\(\\sigma \\approx \\alpha E \\Delta T / 2\\), where \\(\\alpha\\) is the thermal expansion coefficient and \\(E\\) the Young’s modulus.\nOnly part of that stress pushes along a slip system. The share is the Schmid factor, \\(m = \\cos\\phi\\cos\\lambda\\); for silicon’s {111}&lt;110&gt; slip systems it is at most about 0.41 under the edge hoop stress.\nSlip starts when the resolved shear stress \\(\\tau = m\\,\\sigma\\) reaches the critical resolved shear stress (CRSS) of silicon at that temperature. CRSS falls as temperature rises.\n\nA 1986 study of 150 mm silicon epitaxy put the critical shear stress at about 6 MPa between 1100 and 1250 °C and about 9 MPa at 930 °C.\nLesson: slip risk is a ratio, applied stress over a temperature-dependent limit.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html#a-worked-example",
+    "href": "chapters/ch11-will-this-wafer-slip.html#a-worked-example",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "11.3 A worked example",
+    "text": "11.3 A worked example\nTake a 300 mm wafer at about 1100 °C, with \\(\\alpha \\approx 4\\times10^{-6}\\) K⁻¹ and \\(E \\approx 150\\) GPa, so \\(\\alpha E \\approx 0.6\\) MPa/K.\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nalpha, E = 4e-6, 150e9          # 1/K, Pa\nm = 0.41                        # Schmid factor\ncrss = 6e6                      # Pa, ~1100 °C\nR = 0.15                        # m\n\ndT = np.linspace(0, 80, 200)\nsigma_edge = alpha * E * dT / 2\ntau = m * sigma_edge\nmargin = tau / crss\n\ndT_limit = crss / (m * alpha * E / 2)\ngrad_edge = 2 * dT_limit / (R * 100)   # °C per cm at the edge\n\nfig, ax = plt.subplots(figsize=(6, 3.5))\nax.plot(dT, margin, color=\"#1d6fd8\", lw=2)\nax.axhline(1, color=\"#e08a00\", ls=\"--\", label=\"slip starts (ratio = 1)\")\nax.axvline(dT_limit, color=\"#0e9488\", ls=\":\", label=f\"ideal limit ΔT ≈ {dT_limit:.0f} K\")\nax.set_xlabel(\"Center-to-edge temperature difference ΔT (K)\")\nax.set_ylabel(\"Resolved shear stress / CRSS\")\nax.legend(fontsize=8)\nplt.tight_layout()\nplt.show()\nprint(f\"Edge hoop stress per kelvin: {alpha*E/2/1e6:.2f} MPa/K\")\nprint(f\"Resolved shear stress per kelvin: {m*alpha*E/2/1e6:.3f} MPa/K\")\nprint(f\"Free-wafer limit: ΔT ≈ {dT_limit:.0f} K, edge gradient ≈ {grad_edge:.1f} °C/cm\")\n\n\n\n\n\n\n\n\nFigure 11.1: Slip margin (resolved shear stress divided by CRSS) versus center-to-edge temperature difference, for an ideal free 300 mm wafer at about 1100 °C.\n\n\n\n\n\nEdge hoop stress per kelvin: 0.30 MPa/K\nResolved shear stress per kelvin: 0.123 MPa/K\nFree-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm\n\n\nThe estimate gives an edge hoop stress of about 0.3 MPa per kelvin, a resolved shear stress of about 0.12 MPa per kelvin, and a free-wafer limit of roughly \\(\\Delta T \\approx 50\\) K.\nNow a cross-check. For the same parabolic profile, the steepest gradient sits at the edge and equals \\(2\\Delta T/R\\). With \\(\\Delta T = 50\\) K and \\(R = 15\\) cm, that is about 6.7 °C/cm. The 1986 study reported that slip-free epitaxy needed the maximum radial gradient below 6 to 11 °C/cm. A four-line estimate lands inside the measured window.\n\n\n\n\n\n\nTipNote for engineers\n\n\n\nThese are order-of-magnitude figures. \\(\\alpha\\) and \\(E\\) change with temperature, \\(E\\) depends on crystal direction, and real profiles are not parabolic. The point is the scaling, not the third digit.\n\n\nLesson: a back-of-envelope model tells you which variables matter before any data arrives.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html#where-the-margin-goes",
+    "href": "chapters/ch11-will-this-wafer-slip.html#where-the-margin-goes",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "11.4 Where the margin goes",
+    "text": "11.4 Where the margin goes\nThe 50 K figure is a ceiling for an ideal, free wafer. Production wafers spend their margin in four places:\n\nGravity and contact. A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge.\nEdge condition. Chips and micro-damage at the bevel act as dislocation sources, so slip can start below the bulk CRSS.\nCrystal chemistry. Interstitial oxygen and oxygen precipitates (Chapter 4) pin or release dislocations, so the effective limit varies from one crystal to the next.\nTransients. Ramp-up and cool-down often create steeper gradients than the steady-state step the recipe is tuned for.\n\nIn my experience, most slip we traced back came from support contact, not from the peak-temperature step.\nLesson: the physics gives the ceiling; the residual is where data earns its place.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html#what-this-means-for-the-ai-model",
+    "href": "chapters/ch11-will-this-wafer-slip.html#what-this-means-for-the-ai-model",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "11.5 What this means for the AI model",
+    "text": "11.5 What this means for the AI model\nA classifier trained on zone temperatures and pass/fail slip labels learns one chamber’s habits. Change the support ring, the wafer thickness or the ramp rate, and its thresholds no longer mean anything. A physics-first model is built differently:\n\nCompute a slip margin per wafer and step: resolved shear stress estimated from the measured temperature map, divided by CRSS at that temperature.\nLet machine learning model the residual: edge condition, support wear, incoming oxygen and ramp behavior explain why wafers at the same margin behave differently.\nUse the margin for decisions: low-margin wafers go to edge inspection first; chamber matching targets margin, not only peak temperature.\n\nBecause the margin is expressed in physical units, it transfers across chambers and recipes. A raw temperature threshold rarely does.\nLesson: put physics in the feature, and let data explain what physics leaves out.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html#how-to-validate-it",
+    "href": "chapters/ch11-will-this-wafer-slip.html#how-to-validate-it",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "11.6 How to validate it",
+    "text": "11.6 How to validate it\nSlip labels are sparse and late, so validation needs care:\n\nCheck that slip rate rises with computed margin across at least two chambers, not just within one.\nHold out a recipe change and test whether the margin still ranks risk correctly.\nCompare predicted slip location (edge versus support contact) with inspection maps, not only wafer-level counts.\n\nIf the margin ranks risk correctly on a chamber it never saw, the model has learned physics. If it only works on the training chamber, it has learned the chamber.\nLesson: test transfer, not just accuracy.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html#closing",
+    "href": "chapters/ch11-will-this-wafer-slip.html#closing",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "11.7 Closing",
+    "text": "11.7 Closing\nSlip is an old problem, which makes it a good test for AI-native manufacturing. The physics has been known for decades. The opportunity is to compute it on every wafer and let data handle the part physics cannot see.\n[Add one sentence from your own experience]",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html#for-the-classroom",
+    "href": "chapters/ch11-will-this-wafer-slip.html#for-the-classroom",
+    "title": "11  Will this wafer slip? Thermal stress and AI",
+    "section": "11.8 For the classroom",
+    "text": "11.8 For the classroom\nExercises\n\nRepeat the estimate at 930 °C, using a CRSS of about 9 MPa. What is the new free-wafer limit for \\(\\Delta T\\)?\nHow does the limit change for a 200 mm wafer with the same \\(\\Delta T\\)? Express your answer as an edge gradient in °C/cm.\nSimulate 500 fictional wafers with a slip margin drawn from a distribution, add a hidden “support wear” effect, and show how a residual model can recover it.\nExplain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.\n(Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?\n\nSources and further reading\n\n“Critical Radial Temperature Gradient Inducing Slip Dislocations in Silicon Epitaxy Using Dual Heating of the Two Surfaces of a Wafer,” Japanese Journal of Applied Physics 25, 1619 (1986).\nD. Carlson, “Stress and Defect Generation in Si Epitaxy,” MRS Online Proceedings Library 795, U5.12 (2003).",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Will this wafer slip? Thermal stress and AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch12-flatness-hybrid-bonding.html",
+    "href": "chapters/ch12-flatness-hybrid-bonding.html",
+    "title": "12  Wafer flatness and the hybrid bonding era",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Why silicon wafer flatness and BOW matter for 3D integration and hybrid bonding.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Wafer flatness and the hybrid bonding era</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch13-autonomous-lab.html",
+    "href": "chapters/ch13-autonomous-lab.html",
+    "title": "13  What an autonomous lab taught me about metrology",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Lessons from an autonomous materials laboratory, with a worked example from 300 mm wafer geometry.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>What an autonomous lab taught me about metrology</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html",
+    "href": "chapters/ch14-last-millimeter.html",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Wrong and displaced labels, traceability and zero false accepts at the final packaging step. New chapter.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch15-more-than-an-ai-team.html",
+    "href": "chapters/ch15-more-than-an-ai-team.html",
+    "title": "15  AI-native manufacturing needs more than an AI team",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. Roles, skills and organization for AI-native manufacturing.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>AI-native manufacturing needs more than an AI team</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html",
+    "href": "chapters/ch16-buy-leverage-own.html",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. What to buy, what to leverage and what to own in an AI-native enterprise, and what open-source tools already offer.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html",
+    "href": "chapters/ch17-testing-ai-tools.html",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. A method for evaluating AI tools, built on a hands-on test with a quality workflow.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html",
+    "href": "chapters/ch18-piasm.html",
+    "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
+    "section": "",
+    "text": "Note\n\n\n\nComing soon. The PIASM framework and the road ahead. New chapter.",
+    "crumbs": [
+      "Part V. Outlook",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-glossary.html",
+    "href": "chapters/appendix-glossary.html",
+    "title": "Appendix A — Glossary (English / 中文)",
+    "section": "",
+    "text": "English\n中文\nShort definition\n\n\n\n\nBulk micro defect (BMD)\n体微缺陷\nOxygen precipitate inside the wafer that traps metal contamination\n\n\nDenuded zone\n洁净区\nPrecipitate-free layer near the wafer surface where devices are built\n\n\nEpitaxy (epi)\n外延\nGrowth of a thin single-crystal layer on a wafer\n\n\nHybrid bonding\n混合键合\nDirect copper-to-copper and dielectric bonding of wafers or dies\n\n\nLaser scattering tomography (LST)\n激光散射层析\nNon-destructive method that counts defects inside a wafer by scattered light\n\n\nMetrology\n量测\nMeasurement of wafer and process properties\n\n\nPreferential etching\n择优腐蚀\nChemical etch that makes crystal defects visible as pits\n\n\nSlip\n滑移\nPlastic deformation of the crystal under thermal or mechanical stress\n\n\nCritical resolved shear stress (CRSS)\n临界分切应力\nShear stress at which dislocations start to glide\n\n\nVirtual metrology\n虚拟量测\nPredicting a measurement from process data instead of measuring it\n\n\nWarpage / BOW\n翘曲 / 弯曲度\nOut-of-plane deformation of a wafer or substrate",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Glossary (English / 中文)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-template.html",
+    "href": "chapters/appendix-template.html",
+    "title": "Appendix B — Chapter template",
+    "section": "",
+    "text": "Every chapter follows the same structure:\n\nOpening question and a plain why it matters line.\nThe physics or measurement principle, jargon explained at first use.\nWorked example with fictional data (marked as fictional) and runnable Python.\nWhat this means for an AI-native fab: three to five practical rules.\nLessons: one line each.\nFor the classroom: 3 to 5 exercises, a dataset and further reading.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Chapter template</span>"
+    ]
+  }
+]

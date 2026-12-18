@@ -1,5 +1,0 @@
-# Decision authority: when may AI act on its own? {#sec-decision-authority}
-
-::: {.callout-note}
-**Coming soon.** Earning decision authority one decision type at a time; supervised autonomy.
-:::

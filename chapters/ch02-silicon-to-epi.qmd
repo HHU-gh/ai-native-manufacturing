@@ -1,5 +1,0 @@
-# From silicon to epi: why AI chips start with the wafer {#sec-epi}
-
-::: {.callout-note}
-**Coming soon.** Plain-language primer on wafers and epitaxy, and why AI chips depend on them. Based on the Week 12 edition.
-:::

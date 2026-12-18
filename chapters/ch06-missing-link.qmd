@@ -1,5 +1,0 @@
-# The missing link: from AI models to manufacturing decisions {#sec-missing-link}
-
-::: {.callout-note}
-**Coming soon.** Why prediction accuracy alone does not deliver an autonomous fab; an epitaxy workflow example.
-:::

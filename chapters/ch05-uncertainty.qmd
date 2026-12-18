@@ -1,5 +1,0 @@
-# Uncertainty: what a number really says {#sec-uncertainty}
-
-::: {.callout-note}
-**Coming soon.** Measurement uncertainty, gauge studies and tool matching, and how uncertainty should travel into AI models. New chapter.
-:::
