@@ -1,0 +1,148 @@
+# Same wafer, two answers: measurement methods and AI labels {#sec-two-answers}
+
+> **Opening question.** If two labs measure the same silicon wafer and one finds twice as many defects inside it as the other, which number should your AI model learn from?
+
+**Why it matters.** Tiny oxygen precipitates deep inside every silicon wafer trap metal contamination that would otherwise ruin chips. Get them wrong and yield and reliability suffer, and an AI model trained on inconsistent measurements of them will confidently predict the wrong wafer.
+
+## What sits inside the wafer
+
+Silicon grown by the Czochralski method, the way almost all chip-grade silicon is made, picks up oxygen from the quartz crucible. When the wafer is heated during chipmaking, some of that oxygen clumps into particles a few tens of nanometers across. Engineers call them bulk micro defects, or BMDs.
+
+Deep in the wafer, BMDs are useful: they act as traps (getters) for metal atoms such as iron and copper, and they make the wafer more resistant to slip (@sec-slip). Near the surface, where transistors are built, they are harmful. So a good wafer has two zones: a clean layer at the top, the denuded zone, and a dense layer of BMDs below it.
+
+*Lesson: the goal is not zero defects, but the right defects in the right place.*
+
+## The physics that writes the pattern
+
+Whether oxygen forms BMDs depends on three things:
+
+- **How much oxygen is dissolved.** Silicon holds more oxygen than it "wants" at chipmaking temperatures. The higher that excess, the stronger the drive to precipitate.
+- **How many vacancies there are.** Vacancies, empty sites in the crystal lattice, make it much easier for oxygen clusters to start. Their number depends on how the crystal was grown and cooled, so it changes along the ingot and across the wafer.
+- **The thermal history.** Clusters start (nucleate) at moderate temperatures, roughly 650 to 800 °C, and grow at higher ones. Clusters too small to survive a hot step dissolve again.
+
+Wafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster's "magic denuded zone" work showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.
+
+*Lesson: BMD density is not a fixed property of a wafer. It is a record of its history.*
+
+::: {.callout-tip title="Note for engineers"}
+Nucleation rate rises steeply with oxygen supersaturation and with vacancy concentration, and the critical cluster size grows with temperature. This is why the same wafer can show very different BMD densities after two device processes that reach the same peak temperature.
+:::
+
+## A worked example: the drift that was not there
+
+*The data in this example are fictional, built to show the pattern.*
+
+Imagine a fab that wants an AI model to predict BMD density, so it can flag wafers whose gettering may be too weak before they enter a long process. It has 240 wafers from three positions along several ingots, two anneal recipes, and BMD measurements taken over six months.
+
+The first model looks excellent in testing. Then, from month four, its predictions are suddenly about 40 percent too low. The team suspects a crystal growth change and opens an investigation.
+
+The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities. In our fictional fab, etch reports about 1.6 times the LST value.
+
+```{python}
+#| label: fig-drift
+#| fig-cap: "Fictional data: the apparent drift from month 4 comes from the change of measurement method, not from the crystal."
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+n = 240
+month = np.repeat(np.arange(1, 7), n // 6)
+oxygen = rng.normal(12.0, 1.0, n)          # dissolved oxygen, ppma (fictional)
+position = rng.integers(0, 3, n)           # 0 seed end, 1 middle, 2 tail
+nucleation_h = rng.choice([2.0, 4.0], n)   # hours in the nucleation window
+
+# "True" BMD density in 1e9 cm^-3 (fictional physics-shaped law)
+true_bmd = 0.15 * np.exp(0.25 * (oxygen - 10)) * (1 + 0.3 * (2 - position)) * nucleation_h
+method = np.where(month >= 4, "etch", "LST")
+measured = true_bmd * np.where(method == "etch", 1.6, 1.0) * rng.lognormal(0, 0.12, n)
+
+fig, ax = plt.subplots(figsize=(6, 3.5))
+for m, c in [("LST", "#1d6fd8"), ("etch", "#e08a00")]:
+    k = method == m
+    ax.scatter(month[k] + rng.uniform(-0.25, 0.25, k.sum()), measured[k], s=8, color=c, alpha=0.6, label=f"measured by {m}")
+ax.plot(range(1, 7), [true_bmd[month == m].mean() for m in range(1, 7)], color="#0b1f3a", lw=2, label="true mean (unchanged)")
+ax.set_xlabel("Month")
+ax.set_ylabel("BMD density (10$^9$ cm$^{-3}$)")
+ax.legend(fontsize=8)
+plt.tight_layout()
+plt.show()
+```
+
+Nothing in the crystal changed. The labels did.
+
+The fix takes three steps:
+
+- **Record the method with every number.** Measurement method and detection threshold become inputs, not footnotes.
+- **Build a bridge.** Twelve reference wafers are measured both ways, giving a conversion between methods with its own uncertainty.
+- **Use physics as features.** Dissolved oxygen, ingot position (a stand-in for vacancy level) and time in the nucleation window replace raw recipe IDs.
+
+```{python}
+#| label: tbl-bridge
+#| tbl-cap: "Fictional data: model error before and after recording the method and bridging it with 12 reference wafers."
+# Bridge: 12 reference wafers measured by both methods
+ref = rng.choice(n, 12, replace=False)
+lst_ref = true_bmd[ref] * rng.lognormal(0, 0.08, 12)
+etch_ref = true_bmd[ref] * 1.6 * rng.lognormal(0, 0.08, 12)
+factor = np.exp(np.mean(np.log(etch_ref / lst_ref)))
+factor_sd = np.std(np.log(etch_ref / lst_ref), ddof=1) / np.sqrt(12)
+
+# Convert everything to the LST scale
+harmonized = np.where(method == "etch", measured / factor, measured)
+
+# Simple log-linear model on physical features, trained on months 1-3 (LST only)
+X = np.column_stack([np.ones(n), oxygen, position, np.log(nucleation_h)])
+train = month <= 3
+coef, *_ = np.linalg.lstsq(X[train], np.log(measured[train]), rcond=None)
+pred = np.exp(X @ coef)
+
+test = month >= 4
+err_raw = np.mean(np.abs(pred[test] - measured[test]) / measured[test]) * 100
+err_harm = np.mean(np.abs(pred[test] - harmonized[test]) / harmonized[test]) * 100
+
+import pandas as pd
+pd.DataFrame({
+    "Comparison": ["Model vs raw labels (months 4-6)", "Model vs harmonized labels (months 4-6)"],
+    "Mean error (%)": [round(err_raw, 1), round(err_harm, 1)],
+}).style.hide(axis="index").format(precision=1).set_caption(
+    f"Bridge factor etch/LST = {factor:.2f} ± {factor_sd*factor:.2f}")
+```
+
+In this fictional fab, recording the method and bridging it brings the model's error back to its original level. In the newsletter version of this example, a data-only model trained on recipe names also failed when a new anneal recipe arrived, while the physics-feature model held: it had learned nucleation, not recipe names.
+
+*Lesson: before you blame the process for a drift, check whether the measurement changed.*
+
+## Why measurement standards are training-data infrastructure
+
+Engineers usually treat measurement standards as paperwork. For AI they are something more basic. A model can only learn a physical quantity if every label means the same thing. When two labs count defects above different sizes, the model learns the labs.
+
+This is why I spent part of the past few years on a SEMI guide for measuring BMD density and denuded zone width by laser scattering tomography. The method itself has been part of my work since 2007, when we had to build a replacement for an instrument that was discontinued. A shared method does not make a number correct. It makes numbers comparable, and comparable numbers are what a model needs.
+
+I learned this matching laser scattering tomography tools: two instruments looking at the same wafers reported different BMD densities until we aligned what each one counted as the smallest detectable precipitate, so a BMD number only means something together with its detection limit.
+
+*Lesson: a model is only as credible as the method behind its data.*
+
+## What this means for an AI-native fab
+
+- **Treat the measurement method as part of the data**, with its detection limit and version, every time.
+- **Keep reference samples** measured by every method in use, and re-measure them when a tool or recipe changes.
+- **Prefer physical inputs to identifiers.** Oxygen level and thermal history carry over to new recipes; recipe names do not.
+- **Test on what the model has not seen**, such as a new anneal or a new ingot position, before trusting it.
+- **Report uncertainty, not just a number.** A BMD prediction should say how sure it is and which method it is expressed in.
+
+*Lesson: physics tells the model what can change; standards tell it what the numbers mean.*
+
+## For the classroom
+
+**Exercises**
+
+1. In the worked example, change the etch/LST ratio from 1.6 to 1.2. How large does the apparent drift become, and would a typical SPC chart flag it?
+2. Reduce the number of reference wafers from 12 to 4. How does the uncertainty of the bridge factor change? How many reference wafers would you keep in practice, and why?
+3. Explain in your own words why a detection limit makes two methods disagree even when both are "correct".
+4. Design a data record for one BMD measurement that would let a model use it safely: list every field you would store.
+5. (Discussion) Lee Siang chuah asked on LinkedIn whether physics-informed AI could combine both methods, the precipitation physics and each instrument's detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.
+
+**Sources and further reading**
+
+- R. Falster, "The Engineering of Silicon Wafer Material Properties Through Vacancy Concentration Profile Control and the Achievement of Ideal Oxygen Precipitation Behavior," *MRS Proceedings* (1998). <https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/engineering-of-silicon-wafer-material-properties-through-vacancy-concentration-profile-control-and-the-achievement-of-ideal-oxygen-precipitation-behavior/8D3B78915ECE2380E8F2A0D99A6836CF>
+- "Delineation of Microdefects in Silicon Substrates by Chromium-Free Preferential Etching Solutions and Laser Scattering Tomography," *Solid State Phenomena* 156–158 (2010). <https://www.scientific.net/SSP.156-158.443>
+- V. Lindroos, M. Tilli, A. Lehto, T. Motooka (eds.), *Handbook of Silicon Based MEMS Materials and Technologies* (2010), Section 21.2 "Measuring Bulk Microdefects".
