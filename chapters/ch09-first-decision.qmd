@@ -29,9 +29,13 @@ A fixed schedule is a compromise chosen once and rarely revisited. An adaptive o
 
 ## A worked example: fixed versus adaptive monitoring
 
-*The data in this example are fictional, built to show the pattern; the 24-hour and 4-hour anchors follow the twin results above.*
+::: {.callout-note title="About the numbers"}
+**Values from my own study:** the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study cited in the sources. The drift rate of 9 nm per hour is derived from them.
 
-Over 180 days, a fictional geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin's anchors, until a monitor wafer catches it.
+**Illustrative values:** the maintenance interval, the number of alarms, the share of drifts that start after maintenance (70 percent), the simulation length and the interval rules. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
+
+Over 180 days, a simulated geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin's anchors, until a monitor wafer catches it.
 
 Three policies are compared:
 
@@ -41,13 +45,13 @@ Three policies are compared:
 
 ```{python}
 #| label: tbl-monitor
-#| tbl-cap: "Fictional 180-day simulation: drift size at detection and monitor cost for three monitoring policies."
+#| tbl-cap: "Illustrative 180-day simulation: drift size at detection and monitor cost for three monitoring policies."
 import numpy as np
 import pandas as pd
 
 rng = np.random.default_rng(9)
 hours = 180 * 24
-rate = 9.0                                        # nm per hour of drift growth (fictional)
+rate = 9.0                                        # nm per hour, derived from the twin anchors
 pm_times = np.arange(0, hours, 14 * 24)           # PM every two weeks
 alarm_times = np.sort(rng.choice(hours, 6, replace=False))   # stage-temperature alarms
 risk_events = np.sort(np.concatenate([pm_times, alarm_times]))
@@ -56,7 +60,7 @@ def high_risk(t):
     prev = risk_events[risk_events <= t]
     return prev.size > 0 and t - prev[-1] < 48
 
-# Drift onsets: 70 % within 48 h after a risk event, the rest at random (fictional)
+# Drift onsets: 70 % within 48 h after a risk event, the rest at random (illustrative)
 onsets, near = [], []
 for e in risk_events:
     if rng.random() < 0.7:
