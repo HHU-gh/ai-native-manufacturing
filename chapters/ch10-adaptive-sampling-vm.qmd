@@ -1,5 +1,180 @@
 # Adaptive sampling and virtual metrology in practice {#sec-vm}
 
-::: {.callout-note}
-**Coming soon.** Why adaptive sampling rarely sticks, and how virtual metrology earns the right to replace a measurement: qualified ranges and machine state.
-:::
+> **Opening question.** Adaptive sampling was running in production fabs almost twenty years ago. Why is it still treated as a new idea?
+
+**Why it matters.** Measuring every wafer at every site is expensive; measuring too little lets excursions through. Adaptive sampling and virtual metrology promise both savings and protection. Both also decay quietly when nobody owns them, and then the fab keeps the cheap half and loses the safe half.
+
+## A story from 2007
+
+After I wrote about letting AI choose when to measure (@sec-first-decision), the best reply came from someone who had already done it.
+
+Vladislav Kaplan, then a CD-SEM tool engineer, described what his team built in 2007 at Intel's Fab 18 in Kiryat Gat, Israel. The product was a NOR flash memory transferred from another Intel fab, and its yield was extremely low at the start. Each layer had two measurement plans, a full plan and a short plan. As he recalls, the full plan ran every 48 hours by default, possibly every 24. In between, the short plan ran, and its statistical process control (SPC) charts acted as the sensor. When an out-of-control signal appeared, the system escalated to the full plan.
+
+That is adaptive metrology: measure lightly where the process is stable, and heavily where it is uncertain. It ran in production almost twenty years before anyone called it AI.
+
+Then the fab changed hands. The automation could not support the scheme, and with yield by then in good shape, nobody saw the case for keeping it. Only the short recipes remained.
+
+He told me this from memory, without documents. That is part of the story too.
+
+*Lesson: the logic of adaptive sampling is old; keeping it alive is the hard part.*
+
+## What the 2007 design got right
+
+The design had three qualities I would still want today:
+
+1. **A safe default.** The scheduled full plan always ran, whatever the short plan said. Adaptivity could only add measurement, never remove the baseline.
+2. **A simple, auditable trigger.** Escalation came from SPC rules (modified Western Electric rules), which any engineer could read and challenge.
+3. **Low integration cost.** Rather than change tool software, the team created measurement files with different site populations under similar recipe names, and let the SPC automation choose between them.
+
+One design choice deserves more attention than it usually gets. The SPC ran on wafer-level summary statistics, not per site, because per-site charting cost too much automation effort at the time. That choice decides which drifts are caught early.
+
+## A worked example: what a wafer average hides
+
+*The data in this example are fictional, built to show the pattern.*
+
+A thickness measurement is taken at 49 sites on each wafer: one at the center and four rings at increasing radius, the outer ring of 24 sites near the edge. From wafer 100, a local drift starts in the outer ring only, for example an edge roll-off change or a chuck-related effect, and grows slowly. The center and inner rings are unaffected.
+
+Two charts watch the same wafers, each with limits set from the first 100 wafers:
+
+- **Wafer-level chart:** the mean of all 49 sites.
+- **Zone chart:** the mean of the 24 outer-ring sites alone.
+
+```{python}
+#| label: fig-zone
+#| fig-cap: "Fictional data: a drift confined to the wafer edge. The wafer-level mean dilutes it; a chart of the edge zone alone sees it much earlier."
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(17)
+n_wafers, start = 300, 100
+rings = [1, 8, 8, 8, 24]                       # sites per ring, center to edge (49 sites)
+ring_of_site = np.repeat(np.arange(5), rings)
+edge = ring_of_site == 4
+
+wafer = np.arange(n_wafers)
+drift = np.where(wafer >= start, (wafer - start) * 0.004, 0.0)   # edge-only drift (fictional units)
+site_noise = 0.12
+wafer_offset = rng.normal(0, 0.05, n_wafers)                     # shared wafer-to-wafer variation
+data = (wafer_offset[:, None] + rng.normal(0, site_noise, (n_wafers, 49))
+        + drift[:, None] * edge[None, :])
+
+wafer_mean = data.mean(axis=1)
+edge_mean = data[:, edge].mean(axis=1)
+
+def limits(x):
+    base = x[:start]
+    return base.mean(), base.std(ddof=1)
+
+def first_alarm(x):
+    m, s = limits(x)
+    idx = np.flatnonzero(x[start:] > m + 3 * s)
+    return start + idx[0] if idx.size else None
+
+def false_alarms(x):
+    m, s = limits(x)
+    return int(np.sum(x[:start] > m + 3 * s))
+
+a_wafer, a_edge = first_alarm(wafer_mean), first_alarm(edge_mean)
+
+fig, axes = plt.subplots(2, 1, figsize=(6.5, 4.8), sharex=True)
+for ax, x, name, a, c in [(axes[0], wafer_mean, "Wafer-level mean (49 sites)", a_wafer, "#1f3b63"),
+                          (axes[1], edge_mean, "Edge-zone mean (24 sites)", a_edge, "#0e9488")]:
+    m, s = limits(x)
+    ax.plot(wafer, x, lw=0.9, color=c, label=name)
+    ax.axhline(m + 3 * s, color="#e08a00", ls="--", lw=1, label="upper control limit")
+    ax.axvline(start, color="#888888", lw=0.8)
+    if a is not None:
+        ax.axvline(a, color="#c0392b", lw=1, ls=":", label=f"first alarm: wafer {a}")
+    ax.set_ylabel("Thickness offset (a.u.)")
+    ax.legend(fontsize=7.5, loc="upper left")
+axes[1].set_xlabel("Wafer")
+plt.tight_layout()
+plt.show()
+
+print(f"Wafer-level chart: first alarm {a_wafer - start} wafers after the drift began")
+print(f"Edge-zone chart:   first alarm {a_edge - start} wafers after the drift began")
+print(f"False alarms before the drift: wafer-level {false_alarms(wafer_mean)}, edge zone {false_alarms(edge_mean)}")
+```
+
+The wafer-level mean sees the drift late, because 25 unaffected sites dilute the 24 that changed. The edge-zone chart sees it much sooner. The price of zone charts is more charts to maintain and, across many zones and parameters, more false alarms in total. That is a real cost, and in 2007 it was a good reason to chart the wafer mean. With today's automation, it rarely is.
+
+The choice of statistic should follow the physics of the drifts you expect. Global offsets show up in the mean. Edge, chuck or radial effects need zones, rings or spatial-frequency bands that match their shape.
+
+*Lesson: the statistic you chart is a physics decision, not a reporting detail.*
+
+I have sat in reviews where the wafer-average charts looked perfect while the edge of every wafer was quietly getting worse.
+
+## Why adaptive policies don't survive
+
+Nothing in the 2007 story suggests the policy failed technically. Vladislav gives two reasons it faded: after the change of ownership the automation could not support it, and good yield weakened the case for keeping it. Both are typical. Adaptive policies decay in four ways:
+
+- **The rationale lives in people.** The recipes survive, but the reason for two site populations and the escalation logic leave with the team. A new owner sees complexity with no visible benefit.
+- **The value is invisible.** A good adaptive policy prevents excursions, and prevented excursions leave no record. The cost of the extra logic is visible every day; the benefit is a counterfactual.
+- **Nobody re-validates it.** Products, tools and specifications change. Without a scheduled review, a policy tuned years ago slowly stops matching the fab it runs in, and simplifying it looks like the safe choice.
+- **Ownership changes break the chain.** Mergers, sales and reorganizations reset priorities. The simplest thing that runs is what survives.
+
+The result is predictable: the fab keeps the cheap half of the system, the short recipes, and loses the half that made them safe.
+
+*Lesson: a smart policy without an owner decays back to the simplest thing that runs.*
+
+## Virtual metrology: earning the right to skip a measurement
+
+Virtual metrology (VM) goes one step further than adaptive sampling. Instead of measuring fewer sites, it predicts a measurement from process and equipment data and skips the physical measurement altogether on some wafers.
+
+That is a bigger claim, and it needs a bigger warrant. A VM model earns the right to replace a measurement only:
+
+- **inside a qualified range:** the process conditions, products and tools it was validated on;
+- **in a known machine state:** after a PM, a part change or a recipe change, it has to prove itself again before it is trusted;
+- **with regular real measurements:** a fraction of wafers is always measured, both as a safe default and as the check that the model still holds;
+- **with uncertainty that changes the action:** a prediction near a limit, or outside the qualified range, sends the wafer to real measurement (@sec-missing-link).
+
+Seen this way, VM is not a replacement for metrology. It is a sampling policy with a model inside, and it inherits every way adaptive sampling decays, plus one more: a model is harder for the next owner to read than an SPC rule.
+
+*Lesson: a virtual measurement is a sampling decision; it must earn its range and keep re-earning it.*
+
+## Making AI-driven policies outlive their authors
+
+AI makes the durability problem harder. A policy written as SPC rules can at least be read. A policy embedded in a model, with learned thresholds and features, is opaque to the next owner. If rule-based adaptive sampling decayed after one change of ownership, a model-based one will decay faster unless durability is designed in from the start.
+
+Five things to put in place:
+
+1. **A written policy card.** One page stating the decision the policy makes, the physics it relies on, its envelope, its safe default and its fallback triggers. It ships with the model, the way a recipe ships with its specification.
+2. **A visible value ledger.** Log every escalation and what it found, and every measurement it saved. Then the benefit is a number in the weekly report, not a counterfactual.
+3. **A named owner, plus a deputy.** A role, not a person, with authority to change the envelope and a duty to review it.
+4. **Scheduled re-validation in a digital twin.** Replay a library of known faults, including drift, contamination and excursions, after every major change and at least every quarter. A policy that fails replay drops back to its safe default automatically.
+5. **A safe default that never decays.** Like the 2007 scheduled full plan: the baseline runs whatever the policy says, so simplifying the policy can never remove protection.
+
+The common thread is that the policy's reasoning must live in the system, not in the team that wrote it.
+
+## What this means for an AI-native fab
+
+- **Choose charted statistics to match the physics of expected drifts:** mean for global offsets, zones or bands for local ones.
+- **Keep a baseline measurement that adaptive logic can never remove.**
+- **Treat virtual metrology as a sampling policy** with a qualified range and a re-qualification trigger.
+- **Make the value visible** with a ledger of escalations and savings.
+- **Give every policy an owner role, a policy card and a re-validation schedule.**
+
+## Lessons
+
+- The logic of adaptive sampling is old; keeping it alive is the hard part.
+- The statistic you chart is a physics decision.
+- A smart policy without an owner decays to the simplest thing that runs.
+- A virtual measurement must earn its range and keep re-earning it.
+
+My thanks to Vladislav Kaplan for sharing this piece of practical history.
+
+## For the classroom
+
+**Exercises**
+
+1. In the worked example, make the drift affect only half of the outer ring (12 sites, one side of the wafer). How do the two charts compare now? What statistic would catch it fastest?
+2. Add charts for all five rings and count false alarms over the first 100 wafers. How would you control the total false-alarm rate across many charts?
+3. Write a policy card for a virtual metrology model of your choice: decision, physics, qualified range, safe default, re-qualification triggers, owner.
+4. List three events in a fab that should force a VM model to re-qualify before it is trusted again.
+5. (Discussion) Have you seen a smart sampling or control scheme quietly disappear? What killed it: ownership, tooling, cost or trust?
+
+**Sources and further reading**
+
+- V. Kaplan, personal communication (recollection, without documents), November 2026, quoted with permission.
+- Western Electric Company, *Statistical Quality Control Handbook* (1956): the original run rules for control charts.
+- H. Hu, "Adaptive Sampling Isn't New. So Why Doesn't It Stick?," *AI-Native Manufacturing Notes*, LinkedIn, November 7, 2026.
