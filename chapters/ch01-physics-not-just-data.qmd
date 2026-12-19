@@ -141,7 +141,7 @@ The framework is deliberately simple. It does not replace technical AI methods; 
 
 An AI-native semiconductor enterprise is not a factory with fewer engineers. It needs stronger engineers, better managers and clearer organizational learning. AI changes the engineer's role from data screener to problem definer, model supervisor, exception interpreter and decision architect.
 
-It changes the manager's role too. Technology managers must connect process physics, data science, production reality and business priorities, and build trust between groups that want different things: data scientists want model performance, engineers want physical credibility, production wants stability, and customers want assurance. This echoes Kejia Hu's work at Oxford Saïd Business School on human-algorithm interaction, which frames the challenge as repositioning human roles, redesigning business processes and rethinking business models as algorithms enter organizational decision-making.
+It changes the manager's role too. Technology managers must connect process physics, data science, production reality and business priorities, and build trust between groups that want different things: data scientists want model performance, engineers want physical credibility, production wants stability, and customers want assurance. This echoes Kejia Hu's work at Oxford Saïd Business School on human-algorithm interaction, which frames the challenge as repositioning human roles, redesigning business processes and rethinking business models as algorithms enter organizational decision-making [@oxford_kejiahu].
 
 In my experience, engineers began trusting a model only after it explained one problem they already understood, not when its accuracy number went up.
 
@@ -166,5 +166,6 @@ Industry 4.0 connected the factory. The next challenge is to make it technically
 
 **Further reading**
 
-- Kejia Hu and co-authors' research on human-algorithm interaction in organizations (Oxford Saïd Business School).
-- Introductory texts on statistical process control and design of experiments, for the measurement and process foundations used throughout this book.
+For the statistical process control and design of experiments that this book builds on, see Montgomery [@montgomery2019sqc; @montgomery2017doe].
+
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026physics].
