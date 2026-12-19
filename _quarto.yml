@@ -67,6 +67,10 @@ format:
     number-sections: true
     echo: false
 
+bibliography: references.bib
+csl: ieee.csl
+link-citations: true
+
 execute:
   freeze: auto
   echo: true
