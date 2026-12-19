@@ -20,7 +20,7 @@ Whether oxygen forms BMDs depends on three things:
 - **How many vacancies there are.** Vacancies, empty sites in the crystal lattice, make it much easier for oxygen clusters to start. Their number depends on how the crystal was grown and cooled, so it changes along the ingot and across the wafer.
 - **The thermal history.** Clusters start (nucleate) at moderate temperatures, roughly 650 to 800 °C, and grow at higher ones. Clusters too small to survive a hot step dissolve again.
 
-Wafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster's "magic denuded zone" work showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.
+Wafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster's "magic denuded zone" work [@falster1998mdz] showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.
 
 *Lesson: BMD density is not a fixed property of a wafer. It is a record of its history.*
 
@@ -31,7 +31,7 @@ Nucleation rate rises steeply with oxygen supersaturation and with vacancy conce
 ## A worked example: the drift that was not there
 
 ::: {.callout-note title="About the numbers"}
-**Published values:** that preferential etching has been found to give higher BMD densities than laser scattering tomography on the same Czochralski wafers (the *Solid State Phenomena* comparison listed in the sources); the nucleation temperature range of roughly 650 to 800 °C.
+**Published values:** that preferential etching has been found to give higher BMD densities than laser scattering tomography on the same Czochralski wafers [@pellowska2010etch]; the nucleation temperature range of roughly 650 to 800 °C.
 
 **Illustrative values:** the etch-to-LST ratio of 1.6, the oxygen levels, the BMD law, the number of wafers and reference wafers, and the scatter. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
@@ -40,7 +40,7 @@ Imagine a fab that wants an AI model to predict BMD density, so it can flag wafe
 
 The first model looks excellent in testing. Then, from month four, its predictions are suddenly about 40 percent too low. The team suspects a crystal growth change and opens an investigation.
 
-The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities. In our illustrative fab, etch reports about 1.6 times the LST value.
+The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities [@pellowska2010etch]. In our illustrative fab, etch reports about 1.6 times the LST value.
 
 ```{python}
 #| label: fig-drift
@@ -145,8 +145,8 @@ I learned this matching laser scattering tomography tools: two instruments looki
 4. Design a data record for one BMD measurement that would let a model use it safely: list every field you would store.
 5. (Discussion) A reader asked whether physics-informed AI could combine both methods, the precipitation physics and each instrument's detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.
 
-**Sources and further reading**
+**Further reading**
 
-- R. Falster, "The Engineering of Silicon Wafer Material Properties Through Vacancy Concentration Profile Control and the Achievement of Ideal Oxygen Precipitation Behavior," *MRS Proceedings* (1998). <https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/engineering-of-silicon-wafer-material-properties-through-vacancy-concentration-profile-control-and-the-achievement-of-ideal-oxygen-precipitation-behavior/8D3B78915ECE2380E8F2A0D99A6836CF>
-- "Delineation of Microdefects in Silicon Substrates by Chromium-Free Preferential Etching Solutions and Laser Scattering Tomography," *Solid State Phenomena* 156–158 (2010). <https://www.scientific.net/SSP.156-158.443>
-- V. Lindroos, M. Tilli, A. Lehto, T. Motooka (eds.), *Handbook of Silicon Based MEMS Materials and Technologies* (2010), Section 21.2 "Measuring Bulk Microdefects".
+For measurement methods for bulk microdefects, see the handbook by Lindroos et al. [@lindroos2010mems].
+
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026samewafer].
