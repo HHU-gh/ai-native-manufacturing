@@ -1,5 +1,187 @@
 # The first decision: letting AI choose when to measure {#sec-first-decision}
 
-::: {.callout-note}
-**Coming soon.** A worked example of earning decision authority in 300 mm wafer metrology.
-:::
+> **Opening question.** If an AI agent may make one decision in a fab on its own, which one should it be?
+
+**Why it matters.** The first autonomous decision sets the tone for every one that follows. If it goes wrong in a costly way, trust is lost for years. If it is chosen well, it builds a record that later, harder decisions can stand on.
+
+## Start with the measurement, not the process
+
+@sec-decision-authority argued that decision authority must be earned through validation, not assumed from predictive performance. The obvious follow-up is: earned how, and for which decision first?
+
+My answer is to start with a decision about the measurement, not the process.
+
+A process adjustment changes the wafer. If it is wrong, the cost lands in yield, and it may not show for days. A measurement-policy decision changes only how often we look. If it errs in the safe direction, the cost is tool time. That asymmetry makes it the natural first rung.
+
+So this chapter takes one decision, the monitor-wafer frequency on a double-sided wafer geometry tool, and walks it up the three levels of authority.
+
+## Why monitor frequency is the right first candidate
+
+It has four properties that most process interventions lack:
+
+1. **The physics is understood.** Calibration offset, chuck contamination and light-source degradation are known drift mechanisms, and each leaves a signature.
+2. **The action is reversible within one cycle.** A wrong interval is corrected at the next monitor.
+3. **There is a safe default.** If anything fails, the system reverts to the fixed schedule.
+4. **The value is measurable.** In my digital twin of a wafer geometry line, a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.
+
+A fixed schedule is a compromise chosen once and rarely revisited. An adaptive one can tighten when risk rises, after maintenance, a stage-temperature excursion or a product-mix change, and relax when the tool has been stable.
+
+*Lesson: the best first autonomous decision is one whose wrong answer is cheap, visible and reversible.*
+
+## A worked example: fixed versus adaptive monitoring
+
+*The data in this example are fictional, built to show the pattern; the 24-hour and 4-hour anchors follow the twin results above.*
+
+Over 180 days, a fictional geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin's anchors, until a monitor wafer catches it.
+
+Three policies are compared:
+
+- **Fixed 24 h:** today's schedule.
+- **Fixed 4 h:** the safest schedule, and the most expensive.
+- **Adaptive:** a monitor right after every PM or stage-temperature alarm, then 4 h for the next 48 hours, 24 h otherwise. It never runs longer than 24 h and never shorter than 4 h, so it can never be worse than today's practice.
+
+```{python}
+#| label: tbl-monitor
+#| tbl-cap: "Fictional 180-day simulation: drift size at detection and monitor cost for three monitoring policies."
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(9)
+hours = 180 * 24
+rate = 9.0                                        # nm per hour of drift growth (fictional)
+pm_times = np.arange(0, hours, 14 * 24)           # PM every two weeks
+alarm_times = np.sort(rng.choice(hours, 6, replace=False))   # stage-temperature alarms
+risk_events = np.sort(np.concatenate([pm_times, alarm_times]))
+
+def high_risk(t):
+    prev = risk_events[risk_events <= t]
+    return prev.size > 0 and t - prev[-1] < 48
+
+# Drift onsets: 70 % within 48 h after a risk event, the rest at random (fictional)
+onsets, near = [], []
+for e in risk_events:
+    if rng.random() < 0.7:
+        onsets.append(e + rng.uniform(0, 48)); near.append(True)
+for o in rng.uniform(0, hours, 4):
+    onsets.append(o); near.append(False)
+onsets, near = np.array(onsets), np.array(near)
+
+def schedule(policy):
+    t, times = 0.0, []
+    while t < hours:
+        times.append(t)
+        if policy == "fixed24": t += 24
+        elif policy == "fixed4": t += 4
+        else:
+            step = 4 if high_risk(t) else 24
+            upcoming = risk_events[risk_events > t]          # a PM or alarm always triggers a monitor
+            t = min(t + step, upcoming[0]) if upcoming.size else t + step
+    return np.array(times)
+
+rows = []
+for name, pol in [("Fixed 24 h", "fixed24"), ("Fixed 4 h", "fixed4"), ("Adaptive 4-24 h", "adaptive")]:
+    mons = schedule(pol)
+    sizes = np.array([(mons[mons > o][0] - o) * rate if np.any(mons > o) else np.nan for o in onsets])
+    rows.append({"Policy": name,
+                 "Monitors in 180 days": len(mons),
+                 "Mean drift at detection, after PM or alarm (nm)": round(np.nanmean(sizes[near])),
+                 "Mean drift at detection, at random times (nm)": round(np.nanmean(sizes[~near])),
+                 "Worst drift at detection (nm)": round(np.nanmax(sizes))})
+pd.DataFrame(rows).style.hide(axis="index")
+```
+
+The fixed 4-hour schedule catches every drift small, at six times the monitor cost of today's schedule. The adaptive policy spends extra monitors only where drifts are likely. For drifts that start after maintenance or an alarm, which are most of them, it is as good as the 4-hour schedule, at about a third of its cost. For the rare drift that starts at a random time, it is no better than today, but also no worse, because the 24-hour ceiling still applies.
+
+That last column is the honest limit of the policy: it is only as good as its knowledge of when risk is high. If drifts begin to appear at random times more often, the policy's advantage shrinks, which is exactly what a weekly policy report should reveal (exercise 1).
+
+This is a simple rule, not a learned model, and that is deliberate: at this stage the value comes from deciding *when* risk is high, which the physics and the maintenance log already tell us. A model can refine the risk estimate later, once the rule has earned trust.
+
+*Lesson: spend measurements where the physics says drift is likely, and keep a ceiling so the worst case never gets worse.*
+
+Every fab I know has monitor schedules that were set years ago and never questioned since.
+
+## Level 1, advisory: the agent recommends, engineers decide
+
+The agent proposes the next monitor time and states why, for example: "stage temperature up 0.3 °C since PM; recommend a monitor in 6 h instead of 24 h." Engineers keep the fixed schedule and log whether they would have followed the advice.
+
+Evidence required to move up (all values are illustrative starting points; each fab should calibrate them from its own gauge studies and twin):
+
+- **Physics traceability.** Every recommendation points to a named drift mechanism or equipment signal, never an unexplained score.
+- **Shadow performance.** Over 8 weeks, the recommendations would have caught every real and injected drift at least as early as the fixed schedule, at no more than 10 percent extra monitor time.
+- **Twin replay.** The policy passes the full fault library in the twin (drift, chuck contamination, light-source degradation, upstream polishing excursion), scored against ground truth.
+- **Credible explanations.** Engineers agree with the stated reason in at least 80 percent of reviewed cases.
+
+Nothing is automated yet. What is being built is a track record.
+
+## Level 2, human-supervised: the agent acts, an engineer approves
+
+The recommendation becomes a scheduled action that an engineer approves or rejects with one click. The point of this level is to measure the approval rate and, above all, the reasons for rejection.
+
+Evidence required to move up:
+
+- **Approval rate** above 90 percent over 12 weeks, with every rejection reason classified.
+- **No missed excursion.** No drift is found later, by a fixed monitor, a downstream signal or a customer return, that the adaptive policy should have caught.
+- **Tool-time budget respected.** Total monitor time stays within the agreed envelope.
+- **Rejections close the loop.** Each one either exposes a policy gap, which is fixed and re-tested in the twin, or reflects an engineer's preference, which is recorded.
+
+*Lesson: at level 2, the rejections are worth more than the approvals.*
+
+## Level 3, bounded autonomy: the agent acts within an envelope
+
+The agent now sets the monitor interval on its own, inside hard limits that engineers define:
+
+- **Interval bounds:** never longer than 24 h, never shorter than 4 h.
+- **Tool-time budget:** no more than 5 percent of weekly tool capacity spent on monitors.
+- **Mandatory triggers it cannot override:** a monitor after every PM, alarm recovery or chuck clean.
+- **A deterministic core:** the decision comes from a rule-based risk model. A language model may explain the choice, but it never sees or writes a number.
+
+How authority is withdrawn matters as much as how it is granted. The agent drops back to level 2 automatically if:
+
+- a drift is found that the policy should have caught;
+- the drift model's inputs leave their validated range, such as a new tool type or product mix;
+- the twin and the real fleet disagree on station timings or noise by more than 10 percent.
+
+The engineer's role changes too. It moves from choosing a schedule to owning the envelope and reviewing a weekly policy report.
+
+## The evidence ladder at a glance
+
+| | Level 1: Advisory | Level 2: Supervised | Level 3: Bounded autonomy |
+|---|---|---|---|
+| Who acts | Engineer | Agent, after engineer approval | Agent, within an envelope |
+| Entry evidence | Physics-traceable recommendations | Shadow record and twin replay passed | High approval rate, no missed excursions, budget held |
+| Key metric | Agreement with engineers | Rejection reasons | Detection delay versus tool time |
+| Falls back when | Not applicable | Rejection rate rises | Missed drift, inputs out of range, twin–fleet mismatch |
+
+The same ladder applies to process interventions such as epi recipe offsets or polishing adjustments. The evidence bar rises with the cost and irreversibility of a wrong action, which is exactly why I would not start there.
+
+None of this makes the metrology engineer less important. It moves the work from reacting to alarms to defining envelopes, auditing evidence, and deciding when authority is granted or withdrawn.
+
+## What this means for an AI-native fab
+
+- **Choose the first autonomous decision for its cheap, visible, reversible failure mode,** not for its headline value.
+- **Bound it so it can never be worse than today's practice.**
+- **Write the evidence for each level before starting,** and the triggers that take authority away.
+- **Keep the decision core deterministic and readable;** let language models explain, not decide numbers.
+- **Report the policy weekly:** monitors used, drifts caught, size at detection.
+
+## Lessons
+
+- The best first autonomous decision is cheap, visible and reversible when wrong.
+- Spend measurements where drift is likely; keep a ceiling on the worst case.
+- At level 2, rejections are worth more than approvals.
+- Authority must be withdrawn as automatically as it is granted.
+
+## For the classroom
+
+**Exercises**
+
+1. In the worked example, change the share of drifts that start shortly after a risk event from 70 percent to 30 percent. How much of the adaptive policy's advantage remains, and why?
+2. Add a third interval: 8 hours for the 48 to 96 hours after a PM. Does it improve the trade-off?
+3. Write the one-page "policy card" for the adaptive policy: decision, physics, envelope, safe default, fallback triggers, owner.
+4. Name one other measurement-policy decision in a fab that has the four properties listed in this chapter.
+5. (Discussion) If an agent could change one thing on your metrology tools without asking, would you let it set monitor frequency? If not, what would you trust it with first?
+
+**Sources and further reading**
+
+- H. Hu, "The First Decision I Would Let AI Make on Its Own," *AI-Native Manufacturing Notes*, LinkedIn, October 31, 2026.
+- H. Hu, "What an Autonomous Lab Taught Me About Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 2, 2026: source of the digital-twin results (215 nm and 36 nm). <https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/>
+- NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <https://doi.org/10.6028/NIST.AI.100-1>
