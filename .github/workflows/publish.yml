@@ -22,7 +22,7 @@ jobs:
         with:
           tinytex: true
 
-      - name: Install Chinese fonts (glossary)
+      - name: Install Chinese fonts (glossary and Chinese edition)
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
 
       - uses: actions/setup-python@v5
@@ -42,6 +42,12 @@ jobs:
         run: |
           quarto render --to html
           cp ebooks/* _book/ 2>/dev/null || true
+
+      - name: Render the Chinese edition into /zh/
+        continue-on-error: true
+        run: |
+          cd zh && quarto render && cd ..
+          mkdir -p _book/zh && cp -r zh/_book/. _book/zh/
 
       - name: Publish to GitHub Pages
         uses: quarto-dev/quarto-actions/publish@v2
