@@ -1,5 +1,123 @@
 # Buy, leverage, own: architecture and the open-source shelf {#sec-blo}
 
-::: {.callout-note}
-**Coming soon.** What to buy, what to leverage and what to own in an AI-native enterprise, and what open-source tools already offer.
-:::
+> **Opening question.** Which AI capabilities should a semiconductor manufacturer buy, which should it leverage from open ecosystems, and which must it build and own?
+
+**Why it matters.** Most conversations about AI investment start with servers and models. Those are real decisions, but they are not the strategic ones. Anything a manufacturer can buy, its competitors can buy too. Anything it can download, so can everyone else. What remains, and what compounds over time, is the intelligence a company builds about its own processes. Spending on the wrong layer wastes money; neglecting the right one wastes the advantage.
+
+## Three layers: buy, leverage, own
+
+The goal of an AI-native semiconductor enterprise should go beyond buying AI servers, deploying a language model or adding individual applications. It should be to develop, accumulate and own manufacturing intelligence. A proposed architecture for doing that has three layers.
+
+**Layer 1. AI infrastructure: buy a reliable foundation.** Computing servers, storage, networking, a private AI cloud, edge computing close to the tools, and the resource management that ties them together. This layer must be scalable, secure and dependable, because everything above runs on it. But it is not a source of advantage: a competitor can place the same order with the same supplier. *In practice:* the compute that trains a physics-informed digital twin of a critical process step, and the edge hardware that runs inference next to a metrology or inspection tool.
+
+**Layer 2. Open technology ecosystem: leverage to accelerate.** Foundation models, open-source software, scientific computing frameworks, model and dataset hubs, and development platforms. Global communities maintain these faster than any single manufacturer could, and reinventing them is a poor use of scarce engineers. The right posture is to adopt them deliberately, with licensing, security and long-term support checked, and to keep the option of switching. *In practice:* an open-source time-series library for SPC analytics, a pretrained vision model fine-tuned on defect images, or an open language model running on private servers.
+
+**Layer 3. Proprietary manufacturing intelligence: own the differentiation.** Private manufacturing data, process physics, engineering knowledge and the validated models built from them, delivered as industrial agents, workflows and digital twins. This is the layer a competitor cannot buy or download, because it encodes how one company's processes actually behave. *In practice:* a model linking a tool's maintenance history to a critical quality characteristic, a qualification workflow that encodes the lessons of the last excursion, or an agent that drafts a root-cause analysis from four systems at once.
+
+External capabilities accelerate development; proprietary intelligence reflects the company's accumulated understanding of its own manufacturing. The first two layers should be chosen to serve the third.
+
+*Lesson: infrastructure can be bought and open tools leveraged; manufacturing intelligence must be built, validated and accumulated.*
+
+## What holds the layers together
+
+Three layers stacked on each other are not yet an architecture. Two further elements make them one.
+
+**Enterprise-controlled integration.** Secure interfaces, a model gateway and a knowledge-integration layer sit between the open ecosystem and the proprietary layer, and the enterprise owns them. Their purpose is independence: if one model is replaced by a better one, or one supplier by another, the proprietary layer should not have to be rebuilt. No single vendor or model should become the architecture.
+
+**Cross-layer governance.** Five concerns run through every layer: data sovereignty (where data lives and what may leave the company), cybersecurity, intellectual property, interoperability, and engineering validation, meaning that no model or agent influences a manufacturing decision without evidence that it holds on real process data (@sec-decision-authority). The last concern is what makes manufacturing different from many enterprise AI settings. A wrong answer in a chat tool costs a few minutes; a wrong answer in process control costs yield, and sometimes a customer.
+
+## Hybrid AI: public plus private intelligence
+
+"Hybrid AI" usually means a mix of public and private cloud. That is a useful deployment choice, but not where the strategic value lies. The more important combination is between two kinds of intelligence:
+
+- **public intelligence:** foundation models, scientific literature, open-source tools and general industrial knowledge, broad and available to everyone;
+- **private intelligence:** manufacturing data, process physics, engineering experience and proprietary models, narrow and available only to the company.
+
+Neither is enough alone. A foundation model knows a great deal about semiconductor physics but nothing about why one tool drifted last Tuesday. A manufacturer's own data knows exactly what happened but cannot draw on the wider body of physics by itself. Hybrid AI, in the sense that matters, brings the two together through secure orchestration: knowledge retrieval, model integration, access control and approved data boundaries. Publicly available models can often run inside private infrastructure, subject to their licenses, so a company does not have to send its process data out to benefit from public intelligence.
+
+*Lesson: the valuable hybrid is public knowledge combined with private process intelligence, not only public with private cloud.*
+
+## What is actually on the shelf
+
+The architecture raises an obvious question: what can already be found in each layer? The following is a neutral map of examples, not a ranking or an endorsement, and the figures are those reported by each source at the time.
+
+**Model hubs are no longer one place.** For many engineers, "open model" still means Hugging Face, which hosts more than three million open models [@zhou2026hubs]. China has built its own distribution layer. ModelScope, launched by Alibaba and the China Computer Federation in 2022, reported 170,000 models and 250 million users in March 2026, and OSChina's MoArk (formerly Gitee AI) offers more than 20,000 commonly used models together with fine-tuning, deployment and a private-deployment edition [@zhou2026hubs]. A different route is a private hub installed inside the company's own firewall: the open-source CSGHub platform from OpenCSG manages models, datasets and code on the company's own servers and can run fully offline [@csghub]. The models themselves have shifted too: by mid-2025, more than 113,000 models on Hugging Face used Qwen as their base, against about 27,000 for Llama [@yakefu2026ecosystem].
+
+**Frameworks that understand physics.** General-purpose models do not know that silicon slips above a critical shear stress (@sec-slip). Physics-AI frameworks help close that gap. NVIDIA's open-source PhysicsNeMo (formerly Modulus), built on PyTorch, provides neural operators, graph networks, physics-informed neural networks and distributed training, with applications mainly in fluid dynamics, structural mechanics and weather [@physicsnemo2026]. A fab still has to supply its own thermal, stress and growth physics.
+
+**Commercial platforms are adding agents.** At the commercial end, yield and analytics vendors are adding AI agents on top of their data platforms. One example is Exensio Aurora, announced by PDF Solutions in September 2026: an architecture for very large manufacturing datasets with a natural-language interface, a model lifecycle built on Kubernetes, deployment to edge locations such as test floors, and on-premise options, which the company says is designed to deliver about 25 times faster performance at comparable hardware cost [@pdf2026aurora]. Platforms like this solve the hardest plumbing problem, getting fab, test and assembly data into one place. They sit mostly in the buy layer: they provide the pipes and the tools, not the physics of a particular process.
+
+**The gap nobody sells.** Put the map together and one layer is still empty: validated, physics-based models of a company's own tools and wafers. No hub hosts a fab's slip limits, its epi thickness drift or the reasons its engineers once changed a recipe. That knowledge has to be captured, structured and validated in-house. This is the layer that physics-informed autonomous manufacturing is about (@sec-piasm).
+
+*Lesson: the open ecosystem lowers the cost of everything except the part that makes a company different.*
+
+## A worked example: placing capabilities in their layers
+
+For any AI capability under consideration, three questions usually settle where it belongs:
+
+1. **Would a competitor get the same result by buying the same thing?** If yes, it is infrastructure: buy it, and buy it well. Reliability, support and total cost matter more than novelty.
+2. **Does an open community maintain it better than we could?** If yes, leverage it: check the license, security and long-term support, and wrap it behind the company's own interfaces so it can be replaced.
+3. **Does it encode how our processes behave, or how our engineers decide?** If yes, own it, including the data pipelines, the validated models and the workflows that turn them into decisions.
+
+Applied to ten typical capabilities of a wafer or device fab:
+
+| Capability | Q1: same by buying? | Q2: open community better? | Q3: encodes our process? | Layer |
+|---|---|---|---|---|
+| GPU servers and storage | Yes | | | **Buy** |
+| Private AI cloud and scheduler | Yes | | | **Buy** |
+| Fab-wide data platform and connectors | Mostly | | | **Buy**, with owned interfaces |
+| Foundation language model | | Yes | | **Leverage**, run privately |
+| Time-series and SPC libraries | | Yes | | **Leverage** |
+| Physics-AI framework (neural operators, PINNs) | | Yes | | **Leverage** |
+| Model gateway and knowledge integration | | | Partly | **Own** the interfaces |
+| Slip-margin and BOW models for our wafers | | | Yes | **Own** |
+| Excursion and qualification rules from past incidents | | | Yes | **Own** |
+| Decision records and validation evidence | | | Yes | **Own** |
+
+Three mistakes show up repeatedly:
+
+- **Owning too much.** Building one's own machine-learning framework or GPU scheduler rarely pays; engineering effort belongs in the third layer.
+- **Owning too little.** Handing process data to an external platform and receiving predictions back leaves the company renting its own intelligence.
+- **Skipping validation.** An unvalidated model in the third layer is not an asset; it is a liability that looks like one.
+
+Before adopting any tool from the shelf, five more questions help: **openness** (can we read the code and the weights, and what does the license allow?), **sovereignty** (can it run fully on-premise?), **lock-in** (can we move our models and data out?), **validation** (does it support uncertainty estimates and traceable versions?) and **hardware fit** (does it run on the chips we can actually buy, in every region where we operate?). The last question is new; a few years ago nobody asked it.
+
+*Lesson: decide the layer before the vendor; the three questions are cheaper than the wrong contract.*
+
+In my experience, the hardest part of any AI tool was never the model itself, but connecting it to the data and the people who had to trust it.
+
+## Capability compounding
+
+The payoff of owning the third layer is what I call capability compounding. Every validated investigation, physical model, process improvement and AI application should contribute to the next. A root cause found this month becomes a feature in next month's model. A model validated on one product becomes the starting point for the next. A qualification lesson becomes a rule the system enforces, not a memory someone has to carry.
+
+The opposite is common and expensive. @sec-vm described an adaptive sampling policy that ran successfully in production and disappeared after the fab changed hands, because its reasoning lived in people rather than in the system. Compounding needs three things the architecture is designed to provide: knowledge captured in a form machines can use, validation before anything is trusted, and ownership that survives changes in people and suppliers (@sec-org).
+
+*Lesson: the lasting advantage is not the AI a company buys, but the manufacturing intelligence it creates and keeps.*
+
+## What this means for an AI-native fab
+
+- **Map every AI capability to a layer** using the three questions, before choosing a supplier.
+- **Own the interfaces** between open tools and proprietary models, so components can be replaced.
+- **Run public models inside private infrastructure** where licenses allow.
+- **Put engineering effort into the third layer:** validated, physics-based models and the workflows around them.
+- **Measure compounding:** how often a new model starts from a validated earlier one.
+
+## Lessons
+
+- Infrastructure can be bought and open tools leveraged; manufacturing intelligence must be built.
+- The valuable hybrid is public knowledge combined with private process intelligence.
+- The open ecosystem lowers the cost of everything except the part that makes a company different.
+- Decide the layer before the vendor.
+- The lasting advantage is the intelligence a company creates and keeps.
+
+## For the classroom
+
+**Exercises**
+
+1. Take five AI tools or platforms you know. Place each in a layer using the three questions, and explain any that do not fit cleanly.
+2. Score one open-source tool against the five adoption questions. Which question was hardest to answer from public information?
+3. Describe a case where "owning too little" would expose a manufacturer to risk. What would it take to bring that capability in-house?
+4. Explain why a model gateway owned by the company protects the third layer when a foundation model is replaced.
+5. (Discussion) Which layer is your organization investing in most today, and which will decide its advantage in five years?
+
+*This chapter expands two editions of* AI-Native Manufacturing Notes [@hu2026blo1; @hu2026blo2].
