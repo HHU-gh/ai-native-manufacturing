@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -349,8 +369,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#three-layers-buy-leverage-own" id="toc-three-layers-buy-leverage-own" class="nav-link active" data-scroll-target="#three-layers-buy-leverage-own"><span class="header-section-number">16.1</span> Three layers: buy, leverage, own</a></li>
+  <li><a href="#what-holds-the-layers-together" id="toc-what-holds-the-layers-together" class="nav-link" data-scroll-target="#what-holds-the-layers-together"><span class="header-section-number">16.2</span> What holds the layers together</a></li>
+  <li><a href="#hybrid-ai-public-plus-private-intelligence" id="toc-hybrid-ai-public-plus-private-intelligence" class="nav-link" data-scroll-target="#hybrid-ai-public-plus-private-intelligence"><span class="header-section-number">16.3</span> Hybrid AI: public plus private intelligence</a></li>
+  <li><a href="#what-is-actually-on-the-shelf" id="toc-what-is-actually-on-the-shelf" class="nav-link" data-scroll-target="#what-is-actually-on-the-shelf"><span class="header-section-number">16.4</span> What is actually on the shelf</a></li>
+  <li><a href="#a-worked-example-placing-capabilities-in-their-layers" id="toc-a-worked-example-placing-capabilities-in-their-layers" class="nav-link" data-scroll-target="#a-worked-example-placing-capabilities-in-their-layers"><span class="header-section-number">16.5</span> A worked example: placing capabilities in their layers</a></li>
+  <li><a href="#capability-compounding" id="toc-capability-compounding" class="nav-link" data-scroll-target="#capability-compounding"><span class="header-section-number">16.6</span> Capability compounding</a></li>
+  <li><a href="#what-this-means-for-an-ai-native-fab" id="toc-what-this-means-for-an-ai-native-fab" class="nav-link" data-scroll-target="#what-this-means-for-an-ai-native-fab"><span class="header-section-number">16.7</span> What this means for an AI-native fab</a></li>
+  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons"><span class="header-section-number">16.8</span> Lessons</a></li>
+  <li><a href="#for-the-classroom" id="toc-for-the-classroom" class="nav-link" data-scroll-target="#for-the-classroom"><span class="header-section-number">16.9</span> For the classroom</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -374,23 +408,218 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Coming soon.</strong> What to buy, what to leverage and what to own in an AI-native enterprise, and what open-source tools already offer.</p>
-</div>
-</div>
+<blockquote class="blockquote">
+<p><strong>Opening question.</strong> Which AI capabilities should a semiconductor manufacturer buy, which should it leverage from open ecosystems, and which must it build and own?</p>
+</blockquote>
+<p><strong>Why it matters.</strong> Most conversations about AI investment start with servers and models. Those are real decisions, but they are not the strategic ones. Anything a manufacturer can buy, its competitors can buy too. Anything it can download, so can everyone else. What remains, and what compounds over time, is the intelligence a company builds about its own processes. Spending on the wrong layer wastes money; neglecting the right one wastes the advantage.</p>
+<section id="three-layers-buy-leverage-own" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="three-layers-buy-leverage-own"><span class="header-section-number">16.1</span> Three layers: buy, leverage, own</h2>
+<p>The goal of an AI-native semiconductor enterprise should go beyond buying AI servers, deploying a language model or adding individual applications. It should be to develop, accumulate and own manufacturing intelligence. A proposed architecture for doing that has three layers.</p>
+<p><strong>Layer 1. AI infrastructure: buy a reliable foundation.</strong> Computing servers, storage, networking, a private AI cloud, edge computing close to the tools, and the resource management that ties them together. This layer must be scalable, secure and dependable, because everything above runs on it. But it is not a source of advantage: a competitor can place the same order with the same supplier. <em>In practice:</em> the compute that trains a physics-informed digital twin of a critical process step, and the edge hardware that runs inference next to a metrology or inspection tool.</p>
+<p><strong>Layer 2. Open technology ecosystem: leverage to accelerate.</strong> Foundation models, open-source software, scientific computing frameworks, model and dataset hubs, and development platforms. Global communities maintain these faster than any single manufacturer could, and reinventing them is a poor use of scarce engineers. The right posture is to adopt them deliberately, with licensing, security and long-term support checked, and to keep the option of switching. <em>In practice:</em> an open-source time-series library for SPC analytics, a pretrained vision model fine-tuned on defect images, or an open language model running on private servers.</p>
+<p><strong>Layer 3. Proprietary manufacturing intelligence: own the differentiation.</strong> Private manufacturing data, process physics, engineering knowledge and the validated models built from them, delivered as industrial agents, workflows and digital twins. This is the layer a competitor cannot buy or download, because it encodes how one company’s processes actually behave. <em>In practice:</em> a model linking a tool’s maintenance history to a critical quality characteristic, a qualification workflow that encodes the lessons of the last excursion, or an agent that drafts a root-cause analysis from four systems at once.</p>
+<p>External capabilities accelerate development; proprietary intelligence reflects the company’s accumulated understanding of its own manufacturing. The first two layers should be chosen to serve the third.</p>
+<p><em>Lesson: infrastructure can be bought and open tools leveraged; manufacturing intelligence must be built, validated and accumulated.</em></p>
+</section>
+<section id="what-holds-the-layers-together" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="what-holds-the-layers-together"><span class="header-section-number">16.2</span> What holds the layers together</h2>
+<p>Three layers stacked on each other are not yet an architecture. Two further elements make them one.</p>
+<p><strong>Enterprise-controlled integration.</strong> Secure interfaces, a model gateway and a knowledge-integration layer sit between the open ecosystem and the proprietary layer, and the enterprise owns them. Their purpose is independence: if one model is replaced by a better one, or one supplier by another, the proprietary layer should not have to be rebuilt. No single vendor or model should become the architecture.</p>
+<p><strong>Cross-layer governance.</strong> Five concerns run through every layer: data sovereignty (where data lives and what may leave the company), cybersecurity, intellectual property, interoperability, and engineering validation, meaning that no model or agent influences a manufacturing decision without evidence that it holds on real process data (<a href="ch08-decision-authority.html" class="quarto-xref"><span>Chapter 8</span></a>). The last concern is what makes manufacturing different from many enterprise AI settings. A wrong answer in a chat tool costs a few minutes; a wrong answer in process control costs yield, and sometimes a customer.</p>
+</section>
+<section id="hybrid-ai-public-plus-private-intelligence" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="hybrid-ai-public-plus-private-intelligence"><span class="header-section-number">16.3</span> Hybrid AI: public plus private intelligence</h2>
+<p>“Hybrid AI” usually means a mix of public and private cloud. That is a useful deployment choice, but not where the strategic value lies. The more important combination is between two kinds of intelligence:</p>
+<ul>
+<li><strong>public intelligence:</strong> foundation models, scientific literature, open-source tools and general industrial knowledge, broad and available to everyone;</li>
+<li><strong>private intelligence:</strong> manufacturing data, process physics, engineering experience and proprietary models, narrow and available only to the company.</li>
+</ul>
+<p>Neither is enough alone. A foundation model knows a great deal about semiconductor physics but nothing about why one tool drifted last Tuesday. A manufacturer’s own data knows exactly what happened but cannot draw on the wider body of physics by itself. Hybrid AI, in the sense that matters, brings the two together through secure orchestration: knowledge retrieval, model integration, access control and approved data boundaries. Publicly available models can often run inside private infrastructure, subject to their licenses, so a company does not have to send its process data out to benefit from public intelligence.</p>
+<p><em>Lesson: the valuable hybrid is public knowledge combined with private process intelligence, not only public with private cloud.</em></p>
+</section>
+<section id="what-is-actually-on-the-shelf" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="what-is-actually-on-the-shelf"><span class="header-section-number">16.4</span> What is actually on the shelf</h2>
+<p>The architecture raises an obvious question: what can already be found in each layer? The following is a neutral map of examples, not a ranking or an endorsement, and the figures are those reported by each source at the time.</p>
+<p><strong>Model hubs are no longer one place.</strong> For many engineers, “open model” still means Hugging Face, which hosts more than three million open models <span class="citation" data-cites="zhou2026hubs"><a href="#ref-zhou2026hubs" role="doc-biblioref">[1]</a></span>. China has built its own distribution layer. ModelScope, launched by Alibaba and the China Computer Federation in 2022, reported 170,000 models and 250 million users in March 2026, and OSChina’s MoArk (formerly Gitee AI) offers more than 20,000 commonly used models together with fine-tuning, deployment and a private-deployment edition <span class="citation" data-cites="zhou2026hubs"><a href="#ref-zhou2026hubs" role="doc-biblioref">[1]</a></span>. A different route is a private hub installed inside the company’s own firewall: the open-source CSGHub platform from OpenCSG manages models, datasets and code on the company’s own servers and can run fully offline <span class="citation" data-cites="csghub"><a href="#ref-csghub" role="doc-biblioref">[2]</a></span>. The models themselves have shifted too: by mid-2025, more than 113,000 models on Hugging Face used Qwen as their base, against about 27,000 for Llama <span class="citation" data-cites="yakefu2026ecosystem"><a href="#ref-yakefu2026ecosystem" role="doc-biblioref">[3]</a></span>.</p>
+<p><strong>Frameworks that understand physics.</strong> General-purpose models do not know that silicon slips above a critical shear stress (<a href="ch11-will-this-wafer-slip.html" class="quarto-xref"><span>Chapter 11</span></a>). Physics-AI frameworks help close that gap. NVIDIA’s open-source PhysicsNeMo (formerly Modulus), built on PyTorch, provides neural operators, graph networks, physics-informed neural networks and distributed training, with applications mainly in fluid dynamics, structural mechanics and weather <span class="citation" data-cites="physicsnemo2026"><a href="#ref-physicsnemo2026" role="doc-biblioref">[4]</a></span>. A fab still has to supply its own thermal, stress and growth physics.</p>
+<p><strong>Commercial platforms are adding agents.</strong> At the commercial end, yield and analytics vendors are adding AI agents on top of their data platforms. One example is Exensio Aurora, announced by PDF Solutions in September 2026: an architecture for very large manufacturing datasets with a natural-language interface, a model lifecycle built on Kubernetes, deployment to edge locations such as test floors, and on-premise options, which the company says is designed to deliver about 25 times faster performance at comparable hardware cost <span class="citation" data-cites="pdf2026aurora"><a href="#ref-pdf2026aurora" role="doc-biblioref">[5]</a></span>. Platforms like this solve the hardest plumbing problem, getting fab, test and assembly data into one place. They sit mostly in the buy layer: they provide the pipes and the tools, not the physics of a particular process.</p>
+<p><strong>The gap nobody sells.</strong> Put the map together and one layer is still empty: validated, physics-based models of a company’s own tools and wafers. No hub hosts a fab’s slip limits, its epi thickness drift or the reasons its engineers once changed a recipe. That knowledge has to be captured, structured and validated in-house. This is the layer that physics-informed autonomous manufacturing is about (<a href="ch18-piasm.html" class="quarto-xref"><span>Chapter 18</span></a>).</p>
+<p><em>Lesson: the open ecosystem lowers the cost of everything except the part that makes a company different.</em></p>
+</section>
+<section id="a-worked-example-placing-capabilities-in-their-layers" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="a-worked-example-placing-capabilities-in-their-layers"><span class="header-section-number">16.5</span> A worked example: placing capabilities in their layers</h2>
+<p>For any AI capability under consideration, three questions usually settle where it belongs:</p>
+<ol type="1">
+<li><strong>Would a competitor get the same result by buying the same thing?</strong> If yes, it is infrastructure: buy it, and buy it well. Reliability, support and total cost matter more than novelty.</li>
+<li><strong>Does an open community maintain it better than we could?</strong> If yes, leverage it: check the license, security and long-term support, and wrap it behind the company’s own interfaces so it can be replaced.</li>
+<li><strong>Does it encode how our processes behave, or how our engineers decide?</strong> If yes, own it, including the data pipelines, the validated models and the workflows that turn them into decisions.</li>
+</ol>
+<p>Applied to ten typical capabilities of a wafer or device fab:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Q1: same by buying?</th>
+<th>Q2: open community better?</th>
+<th>Q3: encodes our process?</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GPU servers and storage</td>
+<td>Yes</td>
+<td></td>
+<td></td>
+<td><strong>Buy</strong></td>
+</tr>
+<tr class="even">
+<td>Private AI cloud and scheduler</td>
+<td>Yes</td>
+<td></td>
+<td></td>
+<td><strong>Buy</strong></td>
+</tr>
+<tr class="odd">
+<td>Fab-wide data platform and connectors</td>
+<td>Mostly</td>
+<td></td>
+<td></td>
+<td><strong>Buy</strong>, with owned interfaces</td>
+</tr>
+<tr class="even">
+<td>Foundation language model</td>
+<td></td>
+<td>Yes</td>
+<td></td>
+<td><strong>Leverage</strong>, run privately</td>
+</tr>
+<tr class="odd">
+<td>Time-series and SPC libraries</td>
+<td></td>
+<td>Yes</td>
+<td></td>
+<td><strong>Leverage</strong></td>
+</tr>
+<tr class="even">
+<td>Physics-AI framework (neural operators, PINNs)</td>
+<td></td>
+<td>Yes</td>
+<td></td>
+<td><strong>Leverage</strong></td>
+</tr>
+<tr class="odd">
+<td>Model gateway and knowledge integration</td>
+<td></td>
+<td></td>
+<td>Partly</td>
+<td><strong>Own</strong> the interfaces</td>
+</tr>
+<tr class="even">
+<td>Slip-margin and BOW models for our wafers</td>
+<td></td>
+<td></td>
+<td>Yes</td>
+<td><strong>Own</strong></td>
+</tr>
+<tr class="odd">
+<td>Excursion and qualification rules from past incidents</td>
+<td></td>
+<td></td>
+<td>Yes</td>
+<td><strong>Own</strong></td>
+</tr>
+<tr class="even">
+<td>Decision records and validation evidence</td>
+<td></td>
+<td></td>
+<td>Yes</td>
+<td><strong>Own</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three mistakes show up repeatedly:</p>
+<ul>
+<li><strong>Owning too much.</strong> Building one’s own machine-learning framework or GPU scheduler rarely pays; engineering effort belongs in the third layer.</li>
+<li><strong>Owning too little.</strong> Handing process data to an external platform and receiving predictions back leaves the company renting its own intelligence.</li>
+<li><strong>Skipping validation.</strong> An unvalidated model in the third layer is not an asset; it is a liability that looks like one.</li>
+</ul>
+<p>Before adopting any tool from the shelf, five more questions help: <strong>openness</strong> (can we read the code and the weights, and what does the license allow?), <strong>sovereignty</strong> (can it run fully on-premise?), <strong>lock-in</strong> (can we move our models and data out?), <strong>validation</strong> (does it support uncertainty estimates and traceable versions?) and <strong>hardware fit</strong> (does it run on the chips we can actually buy, in every region where we operate?). The last question is new; a few years ago nobody asked it.</p>
+<p><em>Lesson: decide the layer before the vendor; the three questions are cheaper than the wrong contract.</em></p>
+<p>In my experience, the hardest part of any AI tool was never the model itself, but connecting it to the data and the people who had to trust it.</p>
+</section>
+<section id="capability-compounding" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="capability-compounding"><span class="header-section-number">16.6</span> Capability compounding</h2>
+<p>The payoff of owning the third layer is what I call capability compounding. Every validated investigation, physical model, process improvement and AI application should contribute to the next. A root cause found this month becomes a feature in next month’s model. A model validated on one product becomes the starting point for the next. A qualification lesson becomes a rule the system enforces, not a memory someone has to carry.</p>
+<p>The opposite is common and expensive. <a href="ch10-adaptive-sampling-vm.html" class="quarto-xref"><span>Chapter 10</span></a> described an adaptive sampling policy that ran successfully in production and disappeared after the fab changed hands, because its reasoning lived in people rather than in the system. Compounding needs three things the architecture is designed to provide: knowledge captured in a form machines can use, validation before anything is trusted, and ownership that survives changes in people and suppliers (<a href="ch15-more-than-an-ai-team.html" class="quarto-xref"><span>Chapter 15</span></a>).</p>
+<p><em>Lesson: the lasting advantage is not the AI a company buys, but the manufacturing intelligence it creates and keeps.</em></p>
+</section>
+<section id="what-this-means-for-an-ai-native-fab" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="what-this-means-for-an-ai-native-fab"><span class="header-section-number">16.7</span> What this means for an AI-native fab</h2>
+<ul>
+<li><strong>Map every AI capability to a layer</strong> using the three questions, before choosing a supplier.</li>
+<li><strong>Own the interfaces</strong> between open tools and proprietary models, so components can be replaced.</li>
+<li><strong>Run public models inside private infrastructure</strong> where licenses allow.</li>
+<li><strong>Put engineering effort into the third layer:</strong> validated, physics-based models and the workflows around them.</li>
+<li><strong>Measure compounding:</strong> how often a new model starts from a validated earlier one.</li>
+</ul>
+</section>
+<section id="lessons" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="lessons"><span class="header-section-number">16.8</span> Lessons</h2>
+<ul>
+<li>Infrastructure can be bought and open tools leveraged; manufacturing intelligence must be built.</li>
+<li>The valuable hybrid is public knowledge combined with private process intelligence.</li>
+<li>The open ecosystem lowers the cost of everything except the part that makes a company different.</li>
+<li>Decide the layer before the vendor.</li>
+<li>The lasting advantage is the intelligence a company creates and keeps.</li>
+</ul>
+</section>
+<section id="for-the-classroom" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="for-the-classroom"><span class="header-section-number">16.9</span> For the classroom</h2>
+<p><strong>Exercises</strong></p>
+<ol type="1">
+<li>Take five AI tools or platforms you know. Place each in a layer using the three questions, and explain any that do not fit cleanly.</li>
+<li>Score one open-source tool against the five adoption questions. Which question was hardest to answer from public information?</li>
+<li>Describe a case where “owning too little” would expose a manufacturer to risk. What would it take to bring that capability in-house?</li>
+<li>Explain why a model gateway owned by the company protects the third layer when a foundation model is replaced.</li>
+<li>(Discussion) Which layer is your organization investing in most today, and which will decide its advantage in five years?</li>
+</ol>
+<p><em>This chapter expands two editions of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026blo1 hu2026blo2"><a href="#ref-hu2026blo1" role="doc-biblioref">[6]</a>, <a href="#ref-hu2026blo2" role="doc-biblioref">[7]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-zhou2026hubs" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">V. Zhou, <span>“The open-source <span>AI</span> platforms vying to become <span class="nocase">China’s</span> <span>Hugging Face</span>,”</span> Rest of World. Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://restofworld.org/2026/china-open-source-ai-hugging-face-modelscope-moark/">https://restofworld.org/2026/china-open-source-ai-hugging-face-modelscope-moark/</a></div>
+</div>
+<div id="ref-csghub" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">OpenCSG, <span>“<span>CSGHub</span>: An open-source platform for managing models, datasets and code.”</span> Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.github.com/OpenCSGs/CSGHub/blob/main/docs/readme_en.md">https://www.github.com/OpenCSGs/CSGHub/blob/main/docs/readme_en.md</a></div>
+</div>
+<div id="ref-yakefu2026ecosystem" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Yakefu and I. Solaiman, <span>“The future of the global open-source <span>AI</span> ecosystem: From <span>DeepSeek</span> to <span>AI+</span>,”</span> Hugging Face Blog. Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment-blog-3">https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment-blog-3</a></div>
+</div>
+<div id="ref-physicsnemo2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">NVIDIA, <span>“<span>PhysicsNeMo</span> 26.08 overview.”</span> Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://docs.nvidia.com/physicsnemo/26.08/overview.html">https://docs.nvidia.com/physicsnemo/26.08/overview.html</a></div>
+</div>
+<div id="ref-pdf2026aurora" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">PDF Solutions, <span>“Introducing <span>Exensio</span> <span>Aurora</span>: <span>PDF</span> <span>Solutions</span> unveils highly-scalable architecture for <span>Exensio</span> analytics.”</span> Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.pdf.com/resources/introducing-exensio-aurora-pdf-solutions-unveils-highly-scalable-architecture-for-exensio-analytics/">https://www.pdf.com/resources/introducing-exensio-aurora-pdf-solutions-unveils-highly-scalable-architecture-for-exensio-analytics/</a></div>
+</div>
+<div id="ref-hu2026blo1" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">H. Hu, <span>“Building an <span>AI</span>-native semiconductor enterprise: What should we buy, leverage and own?”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Nov. 2026.</div>
+</div>
+<div id="ref-hu2026blo2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">H. Hu, <span>“Buy, leverage, own, part 2: What’s actually on the shelf?”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Nov. 2026.</div>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -934,13 +1163,131 @@ Note
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Buy, leverage, own: architecture and the open-source shelf {#sec-blo}</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>**Coming soon.** What to buy, what to leverage and what to own in an AI-native enterprise, and what open-source tools already offer.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Opening question.** Which AI capabilities should a semiconductor manufacturer buy, which should it leverage from open ecosystems, and which must it build and own?</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>**Why it matters.** Most conversations about AI investment start with servers and models. Those are real decisions, but they are not the strategic ones. Anything a manufacturer can buy, its competitors can buy too. Anything it can download, so can everyone else. What remains, and what compounds over time, is the intelligence a company builds about its own processes. Spending on the wrong layer wastes money; neglecting the right one wastes the advantage.</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three layers: buy, leverage, own</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>The goal of an AI-native semiconductor enterprise should go beyond buying AI servers, deploying a language model or adding individual applications. It should be to develop, accumulate and own manufacturing intelligence. A proposed architecture for doing that has three layers.</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>**Layer 1. AI infrastructure: buy a reliable foundation.** Computing servers, storage, networking, a private AI cloud, edge computing close to the tools, and the resource management that ties them together. This layer must be scalable, secure and dependable, because everything above runs on it. But it is not a source of advantage: a competitor can place the same order with the same supplier. *In practice:* the compute that trains a physics-informed digital twin of a critical process step, and the edge hardware that runs inference next to a metrology or inspection tool.</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>**Layer 2. Open technology ecosystem: leverage to accelerate.** Foundation models, open-source software, scientific computing frameworks, model and dataset hubs, and development platforms. Global communities maintain these faster than any single manufacturer could, and reinventing them is a poor use of scarce engineers. The right posture is to adopt them deliberately, with licensing, security and long-term support checked, and to keep the option of switching. *In practice:* an open-source time-series library for SPC analytics, a pretrained vision model fine-tuned on defect images, or an open language model running on private servers.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>**Layer 3. Proprietary manufacturing intelligence: own the differentiation.** Private manufacturing data, process physics, engineering knowledge and the validated models built from them, delivered as industrial agents, workflows and digital twins. This is the layer a competitor cannot buy or download, because it encodes how one company's processes actually behave. *In practice:* a model linking a tool's maintenance history to a critical quality characteristic, a qualification workflow that encodes the lessons of the last excursion, or an agent that drafts a root-cause analysis from four systems at once.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>External capabilities accelerate development; proprietary intelligence reflects the company's accumulated understanding of its own manufacturing. The first two layers should be chosen to serve the third.</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>*Lesson: infrastructure can be bought and open tools leveraged; manufacturing intelligence must be built, validated and accumulated.*</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## What holds the layers together</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>Three layers stacked on each other are not yet an architecture. Two further elements make them one.</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>**Enterprise-controlled integration.** Secure interfaces, a model gateway and a knowledge-integration layer sit between the open ecosystem and the proprietary layer, and the enterprise owns them. Their purpose is independence: if one model is replaced by a better one, or one supplier by another, the proprietary layer should not have to be rebuilt. No single vendor or model should become the architecture.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>**Cross-layer governance.** Five concerns run through every layer: data sovereignty (where data lives and what may leave the company), cybersecurity, intellectual property, interoperability, and engineering validation, meaning that no model or agent influences a manufacturing decision without evidence that it holds on real process data (@sec-decision-authority). The last concern is what makes manufacturing different from many enterprise AI settings. A wrong answer in a chat tool costs a few minutes; a wrong answer in process control costs yield, and sometimes a customer.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hybrid AI: public plus private intelligence</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>"Hybrid AI" usually means a mix of public and private cloud. That is a useful deployment choice, but not where the strategic value lies. The more important combination is between two kinds of intelligence:</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**public intelligence:** foundation models, scientific literature, open-source tools and general industrial knowledge, broad and available to everyone;</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**private intelligence:** manufacturing data, process physics, engineering experience and proprietary models, narrow and available only to the company.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>Neither is enough alone. A foundation model knows a great deal about semiconductor physics but nothing about why one tool drifted last Tuesday. A manufacturer's own data knows exactly what happened but cannot draw on the wider body of physics by itself. Hybrid AI, in the sense that matters, brings the two together through secure orchestration: knowledge retrieval, model integration, access control and approved data boundaries. Publicly available models can often run inside private infrastructure, subject to their licenses, so a company does not have to send its process data out to benefit from public intelligence.</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>*Lesson: the valuable hybrid is public knowledge combined with private process intelligence, not only public with private cloud.*</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## What is actually on the shelf</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>The architecture raises an obvious question: what can already be found in each layer? The following is a neutral map of examples, not a ranking or an endorsement, and the figures are those reported by each source at the time.</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>**Model hubs are no longer one place.** For many engineers, "open model" still means Hugging Face, which hosts more than three million open models <span class="co">[</span><span class="ot">@zhou2026hubs</span><span class="co">]</span>. China has built its own distribution layer. ModelScope, launched by Alibaba and the China Computer Federation in 2022, reported 170,000 models and 250 million users in March 2026, and OSChina's MoArk (formerly Gitee AI) offers more than 20,000 commonly used models together with fine-tuning, deployment and a private-deployment edition <span class="co">[</span><span class="ot">@zhou2026hubs</span><span class="co">]</span>. A different route is a private hub installed inside the company's own firewall: the open-source CSGHub platform from OpenCSG manages models, datasets and code on the company's own servers and can run fully offline <span class="co">[</span><span class="ot">@csghub</span><span class="co">]</span>. The models themselves have shifted too: by mid-2025, more than 113,000 models on Hugging Face used Qwen as their base, against about 27,000 for Llama <span class="co">[</span><span class="ot">@yakefu2026ecosystem</span><span class="co">]</span>.</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>**Frameworks that understand physics.** General-purpose models do not know that silicon slips above a critical shear stress (@sec-slip). Physics-AI frameworks help close that gap. NVIDIA's open-source PhysicsNeMo (formerly Modulus), built on PyTorch, provides neural operators, graph networks, physics-informed neural networks and distributed training, with applications mainly in fluid dynamics, structural mechanics and weather <span class="co">[</span><span class="ot">@physicsnemo2026</span><span class="co">]</span>. A fab still has to supply its own thermal, stress and growth physics.</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>**Commercial platforms are adding agents.** At the commercial end, yield and analytics vendors are adding AI agents on top of their data platforms. One example is Exensio Aurora, announced by PDF Solutions in September 2026: an architecture for very large manufacturing datasets with a natural-language interface, a model lifecycle built on Kubernetes, deployment to edge locations such as test floors, and on-premise options, which the company says is designed to deliver about 25 times faster performance at comparable hardware cost <span class="co">[</span><span class="ot">@pdf2026aurora</span><span class="co">]</span>. Platforms like this solve the hardest plumbing problem, getting fab, test and assembly data into one place. They sit mostly in the buy layer: they provide the pipes and the tools, not the physics of a particular process.</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>**The gap nobody sells.** Put the map together and one layer is still empty: validated, physics-based models of a company's own tools and wafers. No hub hosts a fab's slip limits, its epi thickness drift or the reasons its engineers once changed a recipe. That knowledge has to be captured, structured and validated in-house. This is the layer that physics-informed autonomous manufacturing is about (@sec-piasm).</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>*Lesson: the open ecosystem lowers the cost of everything except the part that makes a company different.*</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: placing capabilities in their layers</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>For any AI capability under consideration, three questions usually settle where it belongs:</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Would a competitor get the same result by buying the same thing?** If yes, it is infrastructure: buy it, and buy it well. Reliability, support and total cost matter more than novelty.</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Does an open community maintain it better than we could?** If yes, leverage it: check the license, security and long-term support, and wrap it behind the company's own interfaces so it can be replaced.</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Does it encode how our processes behave, or how our engineers decide?** If yes, own it, including the data pipelines, the validated models and the workflows that turn them into decisions.</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>Applied to ten typical capabilities of a wafer or device fab:</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Capability <span class="pp">|</span> Q1: same by buying? <span class="pp">|</span> Q2: open community better? <span class="pp">|</span> Q3: encodes our process? <span class="pp">|</span> Layer <span class="pp">|</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> GPU servers and storage <span class="pp">|</span> Yes <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> **Buy** <span class="pp">|</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Private AI cloud and scheduler <span class="pp">|</span> Yes <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> **Buy** <span class="pp">|</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fab-wide data platform and connectors <span class="pp">|</span> Mostly <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> **Buy**, with owned interfaces <span class="pp">|</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Foundation language model <span class="pp">|</span> <span class="pp">|</span> Yes <span class="pp">|</span> <span class="pp">|</span> **Leverage**, run privately <span class="pp">|</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Time-series and SPC libraries <span class="pp">|</span> <span class="pp">|</span> Yes <span class="pp">|</span> <span class="pp">|</span> **Leverage** <span class="pp">|</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Physics-AI framework (neural operators, PINNs) <span class="pp">|</span> <span class="pp">|</span> Yes <span class="pp">|</span> <span class="pp">|</span> **Leverage** <span class="pp">|</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model gateway and knowledge integration <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> Partly <span class="pp">|</span> **Own** the interfaces <span class="pp">|</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Slip-margin and BOW models for our wafers <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> Yes <span class="pp">|</span> **Own** <span class="pp">|</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Excursion and qualification rules from past incidents <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> Yes <span class="pp">|</span> **Own** <span class="pp">|</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decision records and validation evidence <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> Yes <span class="pp">|</span> **Own** <span class="pp">|</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>Three mistakes show up repeatedly:</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Owning too much.** Building one's own machine-learning framework or GPU scheduler rarely pays; engineering effort belongs in the third layer.</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Owning too little.** Handing process data to an external platform and receiving predictions back leaves the company renting its own intelligence.</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Skipping validation.** An unvalidated model in the third layer is not an asset; it is a liability that looks like one.</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>Before adopting any tool from the shelf, five more questions help: **openness** (can we read the code and the weights, and what does the license allow?), **sovereignty** (can it run fully on-premise?), **lock-in** (can we move our models and data out?), **validation** (does it support uncertainty estimates and traceable versions?) and **hardware fit** (does it run on the chips we can actually buy, in every region where we operate?). The last question is new; a few years ago nobody asked it.</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>*Lesson: decide the layer before the vendor; the three questions are cheaper than the wrong contract.*</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>In my experience, the hardest part of any AI tool was never the model itself, but connecting it to the data and the people who had to trust it.</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## Capability compounding</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>The payoff of owning the third layer is what I call capability compounding. Every validated investigation, physical model, process improvement and AI application should contribute to the next. A root cause found this month becomes a feature in next month's model. A model validated on one product becomes the starting point for the next. A qualification lesson becomes a rule the system enforces, not a memory someone has to carry.</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>The opposite is common and expensive. @sec-vm described an adaptive sampling policy that ran successfully in production and disappeared after the fab changed hands, because its reasoning lived in people rather than in the system. Compounding needs three things the architecture is designed to provide: knowledge captured in a form machines can use, validation before anything is trusted, and ownership that survives changes in people and suppliers (@sec-org).</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>*Lesson: the lasting advantage is not the AI a company buys, but the manufacturing intelligence it creates and keeps.*</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Map every AI capability to a layer** using the three questions, before choosing a supplier.</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Own the interfaces** between open tools and proprietary models, so components can be replaced.</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Run public models inside private infrastructure** where licenses allow.</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Put engineering effort into the third layer:** validated, physics-based models and the workflows around them.</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Measure compounding:** how often a new model starts from a validated earlier one.</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Infrastructure can be bought and open tools leveraged; manufacturing intelligence must be built.</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The valuable hybrid is public knowledge combined with private process intelligence.</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The open ecosystem lowers the cost of everything except the part that makes a company different.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Decide the layer before the vendor.</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The lasting advantage is the intelligence a company creates and keeps.</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Take five AI tools or platforms you know. Place each in a layer using the three questions, and explain any that do not fit cleanly.</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Score one open-source tool against the five adoption questions. Which question was hardest to answer from public information?</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Describe a case where "owning too little" would expose a manufacturer to risk. What would it take to bring that capability in-house?</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain why a model gateway owned by the company protects the third layer when a foundation model is replaced.</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Which layer is your organization investing in most today, and which will decide its advantage in five years?</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>*This chapter expands two editions of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026blo1; @hu2026blo2</span><span class="co">]</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

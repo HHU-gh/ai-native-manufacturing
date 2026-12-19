@@ -1330,7 +1330,95 @@
     "href": "chapters/ch16-buy-leverage-own.html",
     "title": "16  Buy, leverage, own: architecture and the open-source shelf",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. What to buy, what to leverage and what to own in an AI-native enterprise, and what open-source tools already offer.",
+    "text": "16.1 Three layers: buy, leverage, own\nWhy it matters. Most conversations about AI investment start with servers and models. Those are real decisions, but they are not the strategic ones. Anything a manufacturer can buy, its competitors can buy too. Anything it can download, so can everyone else. What remains, and what compounds over time, is the intelligence a company builds about its own processes. Spending on the wrong layer wastes money; neglecting the right one wastes the advantage.\nThe goal of an AI-native semiconductor enterprise should go beyond buying AI servers, deploying a language model or adding individual applications. It should be to develop, accumulate and own manufacturing intelligence. A proposed architecture for doing that has three layers.\nLayer 1. AI infrastructure: buy a reliable foundation. Computing servers, storage, networking, a private AI cloud, edge computing close to the tools, and the resource management that ties them together. This layer must be scalable, secure and dependable, because everything above runs on it. But it is not a source of advantage: a competitor can place the same order with the same supplier. In practice: the compute that trains a physics-informed digital twin of a critical process step, and the edge hardware that runs inference next to a metrology or inspection tool.\nLayer 2. Open technology ecosystem: leverage to accelerate. Foundation models, open-source software, scientific computing frameworks, model and dataset hubs, and development platforms. Global communities maintain these faster than any single manufacturer could, and reinventing them is a poor use of scarce engineers. The right posture is to adopt them deliberately, with licensing, security and long-term support checked, and to keep the option of switching. In practice: an open-source time-series library for SPC analytics, a pretrained vision model fine-tuned on defect images, or an open language model running on private servers.\nLayer 3. Proprietary manufacturing intelligence: own the differentiation. Private manufacturing data, process physics, engineering knowledge and the validated models built from them, delivered as industrial agents, workflows and digital twins. This is the layer a competitor cannot buy or download, because it encodes how one company’s processes actually behave. In practice: a model linking a tool’s maintenance history to a critical quality characteristic, a qualification workflow that encodes the lessons of the last excursion, or an agent that drafts a root-cause analysis from four systems at once.\nExternal capabilities accelerate development; proprietary intelligence reflects the company’s accumulated understanding of its own manufacturing. The first two layers should be chosen to serve the third.\nLesson: infrastructure can be bought and open tools leveraged; manufacturing intelligence must be built, validated and accumulated.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#what-holds-the-layers-together",
+    "href": "chapters/ch16-buy-leverage-own.html#what-holds-the-layers-together",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.2 What holds the layers together",
+    "text": "16.2 What holds the layers together\nThree layers stacked on each other are not yet an architecture. Two further elements make them one.\nEnterprise-controlled integration. Secure interfaces, a model gateway and a knowledge-integration layer sit between the open ecosystem and the proprietary layer, and the enterprise owns them. Their purpose is independence: if one model is replaced by a better one, or one supplier by another, the proprietary layer should not have to be rebuilt. No single vendor or model should become the architecture.\nCross-layer governance. Five concerns run through every layer: data sovereignty (where data lives and what may leave the company), cybersecurity, intellectual property, interoperability, and engineering validation, meaning that no model or agent influences a manufacturing decision without evidence that it holds on real process data (Chapter 8). The last concern is what makes manufacturing different from many enterprise AI settings. A wrong answer in a chat tool costs a few minutes; a wrong answer in process control costs yield, and sometimes a customer.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#hybrid-ai-public-plus-private-intelligence",
+    "href": "chapters/ch16-buy-leverage-own.html#hybrid-ai-public-plus-private-intelligence",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.3 Hybrid AI: public plus private intelligence",
+    "text": "16.3 Hybrid AI: public plus private intelligence\n“Hybrid AI” usually means a mix of public and private cloud. That is a useful deployment choice, but not where the strategic value lies. The more important combination is between two kinds of intelligence:\n\npublic intelligence: foundation models, scientific literature, open-source tools and general industrial knowledge, broad and available to everyone;\nprivate intelligence: manufacturing data, process physics, engineering experience and proprietary models, narrow and available only to the company.\n\nNeither is enough alone. A foundation model knows a great deal about semiconductor physics but nothing about why one tool drifted last Tuesday. A manufacturer’s own data knows exactly what happened but cannot draw on the wider body of physics by itself. Hybrid AI, in the sense that matters, brings the two together through secure orchestration: knowledge retrieval, model integration, access control and approved data boundaries. Publicly available models can often run inside private infrastructure, subject to their licenses, so a company does not have to send its process data out to benefit from public intelligence.\nLesson: the valuable hybrid is public knowledge combined with private process intelligence, not only public with private cloud.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#what-is-actually-on-the-shelf",
+    "href": "chapters/ch16-buy-leverage-own.html#what-is-actually-on-the-shelf",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.4 What is actually on the shelf",
+    "text": "16.4 What is actually on the shelf\nThe architecture raises an obvious question: what can already be found in each layer? The following is a neutral map of examples, not a ranking or an endorsement, and the figures are those reported by each source at the time.\nModel hubs are no longer one place. For many engineers, “open model” still means Hugging Face, which hosts more than three million open models [1]. China has built its own distribution layer. ModelScope, launched by Alibaba and the China Computer Federation in 2022, reported 170,000 models and 250 million users in March 2026, and OSChina’s MoArk (formerly Gitee AI) offers more than 20,000 commonly used models together with fine-tuning, deployment and a private-deployment edition [1]. A different route is a private hub installed inside the company’s own firewall: the open-source CSGHub platform from OpenCSG manages models, datasets and code on the company’s own servers and can run fully offline [2]. The models themselves have shifted too: by mid-2025, more than 113,000 models on Hugging Face used Qwen as their base, against about 27,000 for Llama [3].\nFrameworks that understand physics. General-purpose models do not know that silicon slips above a critical shear stress (Chapter 11). Physics-AI frameworks help close that gap. NVIDIA’s open-source PhysicsNeMo (formerly Modulus), built on PyTorch, provides neural operators, graph networks, physics-informed neural networks and distributed training, with applications mainly in fluid dynamics, structural mechanics and weather [4]. A fab still has to supply its own thermal, stress and growth physics.\nCommercial platforms are adding agents. At the commercial end, yield and analytics vendors are adding AI agents on top of their data platforms. One example is Exensio Aurora, announced by PDF Solutions in September 2026: an architecture for very large manufacturing datasets with a natural-language interface, a model lifecycle built on Kubernetes, deployment to edge locations such as test floors, and on-premise options, which the company says is designed to deliver about 25 times faster performance at comparable hardware cost [5]. Platforms like this solve the hardest plumbing problem, getting fab, test and assembly data into one place. They sit mostly in the buy layer: they provide the pipes and the tools, not the physics of a particular process.\nThe gap nobody sells. Put the map together and one layer is still empty: validated, physics-based models of a company’s own tools and wafers. No hub hosts a fab’s slip limits, its epi thickness drift or the reasons its engineers once changed a recipe. That knowledge has to be captured, structured and validated in-house. This is the layer that physics-informed autonomous manufacturing is about (Chapter 18).\nLesson: the open ecosystem lowers the cost of everything except the part that makes a company different.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#a-worked-example-placing-capabilities-in-their-layers",
+    "href": "chapters/ch16-buy-leverage-own.html#a-worked-example-placing-capabilities-in-their-layers",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.5 A worked example: placing capabilities in their layers",
+    "text": "16.5 A worked example: placing capabilities in their layers\nFor any AI capability under consideration, three questions usually settle where it belongs:\n\nWould a competitor get the same result by buying the same thing? If yes, it is infrastructure: buy it, and buy it well. Reliability, support and total cost matter more than novelty.\nDoes an open community maintain it better than we could? If yes, leverage it: check the license, security and long-term support, and wrap it behind the company’s own interfaces so it can be replaced.\nDoes it encode how our processes behave, or how our engineers decide? If yes, own it, including the data pipelines, the validated models and the workflows that turn them into decisions.\n\nApplied to ten typical capabilities of a wafer or device fab:\n\n\n\n\n\n\n\n\n\n\nCapability\nQ1: same by buying?\nQ2: open community better?\nQ3: encodes our process?\nLayer\n\n\n\n\nGPU servers and storage\nYes\n\n\nBuy\n\n\nPrivate AI cloud and scheduler\nYes\n\n\nBuy\n\n\nFab-wide data platform and connectors\nMostly\n\n\nBuy, with owned interfaces\n\n\nFoundation language model\n\nYes\n\nLeverage, run privately\n\n\nTime-series and SPC libraries\n\nYes\n\nLeverage\n\n\nPhysics-AI framework (neural operators, PINNs)\n\nYes\n\nLeverage\n\n\nModel gateway and knowledge integration\n\n\nPartly\nOwn the interfaces\n\n\nSlip-margin and BOW models for our wafers\n\n\nYes\nOwn\n\n\nExcursion and qualification rules from past incidents\n\n\nYes\nOwn\n\n\nDecision records and validation evidence\n\n\nYes\nOwn\n\n\n\nThree mistakes show up repeatedly:\n\nOwning too much. Building one’s own machine-learning framework or GPU scheduler rarely pays; engineering effort belongs in the third layer.\nOwning too little. Handing process data to an external platform and receiving predictions back leaves the company renting its own intelligence.\nSkipping validation. An unvalidated model in the third layer is not an asset; it is a liability that looks like one.\n\nBefore adopting any tool from the shelf, five more questions help: openness (can we read the code and the weights, and what does the license allow?), sovereignty (can it run fully on-premise?), lock-in (can we move our models and data out?), validation (does it support uncertainty estimates and traceable versions?) and hardware fit (does it run on the chips we can actually buy, in every region where we operate?). The last question is new; a few years ago nobody asked it.\nLesson: decide the layer before the vendor; the three questions are cheaper than the wrong contract.\nIn my experience, the hardest part of any AI tool was never the model itself, but connecting it to the data and the people who had to trust it.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#capability-compounding",
+    "href": "chapters/ch16-buy-leverage-own.html#capability-compounding",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.6 Capability compounding",
+    "text": "16.6 Capability compounding\nThe payoff of owning the third layer is what I call capability compounding. Every validated investigation, physical model, process improvement and AI application should contribute to the next. A root cause found this month becomes a feature in next month’s model. A model validated on one product becomes the starting point for the next. A qualification lesson becomes a rule the system enforces, not a memory someone has to carry.\nThe opposite is common and expensive. Chapter 10 described an adaptive sampling policy that ran successfully in production and disappeared after the fab changed hands, because its reasoning lived in people rather than in the system. Compounding needs three things the architecture is designed to provide: knowledge captured in a form machines can use, validation before anything is trusted, and ownership that survives changes in people and suppliers (Chapter 15).\nLesson: the lasting advantage is not the AI a company buys, but the manufacturing intelligence it creates and keeps.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch16-buy-leverage-own.html#what-this-means-for-an-ai-native-fab",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.7 What this means for an AI-native fab",
+    "text": "16.7 What this means for an AI-native fab\n\nMap every AI capability to a layer using the three questions, before choosing a supplier.\nOwn the interfaces between open tools and proprietary models, so components can be replaced.\nRun public models inside private infrastructure where licenses allow.\nPut engineering effort into the third layer: validated, physics-based models and the workflows around them.\nMeasure compounding: how often a new model starts from a validated earlier one.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#lessons",
+    "href": "chapters/ch16-buy-leverage-own.html#lessons",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.8 Lessons",
+    "text": "16.8 Lessons\n\nInfrastructure can be bought and open tools leveraged; manufacturing intelligence must be built.\nThe valuable hybrid is public knowledge combined with private process intelligence.\nThe open ecosystem lowers the cost of everything except the part that makes a company different.\nDecide the layer before the vendor.\nThe lasting advantage is the intelligence a company creates and keeps.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html#for-the-classroom",
+    "href": "chapters/ch16-buy-leverage-own.html#for-the-classroom",
+    "title": "16  Buy, leverage, own: architecture and the open-source shelf",
+    "section": "16.9 For the classroom",
+    "text": "16.9 For the classroom\nExercises\n\nTake five AI tools or platforms you know. Place each in a layer using the three questions, and explain any that do not fit cleanly.\nScore one open-source tool against the five adoption questions. Which question was hardest to answer from public information?\nDescribe a case where “owning too little” would expose a manufacturer to risk. What would it take to bring that capability in-house?\nExplain why a model gateway owned by the company protects the third layer when a foundation model is replaced.\n(Discussion) Which layer is your organization investing in most today, and which will decide its advantage in five years?\n\nThis chapter expands two editions of AI-Native Manufacturing Notes [6], [7].\n\n\n\n\n\n\n[1] V. Zhou, “The open-source AI platforms vying to become China’s Hugging Face,” Rest of World. Accessed: Dec. 19, 2026. [Online]. Available: https://restofworld.org/2026/china-open-source-ai-hugging-face-modelscope-moark/\n\n\n[2] OpenCSG, “CSGHub: An open-source platform for managing models, datasets and code.” Accessed: Dec. 19, 2026. [Online]. Available: https://www.github.com/OpenCSGs/CSGHub/blob/main/docs/readme_en.md\n\n\n[3] A. Yakefu and I. Solaiman, “The future of the global open-source AI ecosystem: From DeepSeek to AI+,” Hugging Face Blog. Accessed: Dec. 19, 2026. [Online]. Available: https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment-blog-3\n\n\n[4] NVIDIA, “PhysicsNeMo 26.08 overview.” Accessed: Dec. 19, 2026. [Online]. Available: https://docs.nvidia.com/physicsnemo/26.08/overview.html\n\n\n[5] PDF Solutions, “Introducing Exensio Aurora: PDF Solutions unveils highly-scalable architecture for Exensio analytics.” Accessed: Dec. 19, 2026. [Online]. Available: https://www.pdf.com/resources/introducing-exensio-aurora-pdf-solutions-unveils-highly-scalable-architecture-for-exensio-analytics/\n\n\n[6] H. Hu, “Building an AI-native semiconductor enterprise: What should we buy, leverage and own?” AI-Native Manufacturing Notes (LinkedIn), Nov. 2026.\n\n\n[7] H. Hu, “Buy, leverage, own, part 2: What’s actually on the shelf?” AI-Native Manufacturing Notes (LinkedIn), Nov. 2026.",
     "crumbs": [
       "Part IV. Building the AI-native enterprise",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>Buy, leverage, own: architecture and the open-source shelf</span>"
@@ -1341,7 +1429,95 @@
     "href": "chapters/ch17-testing-ai-tools.html",
     "title": "17  Testing AI tools on real fab problems",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. A method for evaluating AI tools, built on a hands-on test with a quality workflow.",
+    "text": "17.1 A method: test with a problem you already understand\nWhy it matters. Vendor demonstrations use problems the tool was designed for. A fab’s problems are different: physics, metrology, clocks that disagree and data that point confidently in the wrong direction. The only honest way to evaluate a tool is to give it a problem whose answer we already know, with the traps a real investigation runs into, and score what it does.\nEvaluating an AI tool on live production data has a basic flaw: nobody knows the right answer, so nobody can score the tool. The alternative is a constructed test:\nThis is the same logic as the digital twin with known ground truth in Chapter 13: the test is valuable because its designer knows the answer.\nLesson: evaluate an AI tool on a problem whose answer you know, not on one you hope it will solve.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#a-method-test-with-a-problem-you-already-understand",
+    "href": "chapters/ch17-testing-ai-tools.html#a-method-test-with-a-problem-you-already-understand",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "",
+    "text": "Build a realistic but fictional dataset with the structure of real data: lots, tools, measurements, logs, specifications and history.\nPlant known traps of the kind that mislead human investigations.\nRun the tool end to end on a realistic task, without coaching.\nScore each trap: caught, missed or handled partly, and note where the tool stopped for a human decision.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#the-test",
+    "href": "chapters/ch17-testing-ai-tools.html#the-test",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "17.2 The test",
+    "text": "17.2 The test\nIn November 2026, Anthropic released Claude for Manufacturing, a plugin with skills for quoting, quality work (nonconformance reports, 8D corrective-action reports, root cause), production reports, machine-down diagnosis, supplier sourcing and design trade studies [1], [2], [3]. Two design choices stood out: it drafts and people approve, and it does not operate equipment or write to systems of record. In the language of Chapter 8, it sits at the advisory level by design. Its launch material is about discrete, make-to-order plants. I wanted to know whether it holds up on a fab-style quality problem. (I have no affiliation with Anthropic. I used Claude to run the test.)\nI built a fictional plant making 300 mm epitaxial wafers. Everything is invented: the plant, the customer, the supplier and every lot.\n\n43 lots across two epi reactors, R2 and R3, over three weeks;\n1,050 wafer geometry measurements from one outgoing tool, time-stamped in UTC: ESFQR (flatness near the wafer edge, Chapter 12) and BOW;\nan MES lot history in local plant time, a maintenance log and a daily monitor-wafer log;\na customer specification: ESFQR at most 45 nm, BOW within ±40 µm, and a 24-hour notification clause;\none closed nonconformance report (NCR) from June, with its corrective action (CAPA).\n\nFive traps were hidden in the data:\n\nA wrong report. The inspector flagged the lot for ESFQR and BOW; only ESFQR actually failed.\nA shipped lot. An earlier lot from the same reactor had already left the plant with three out-of-spec wafers.\nA misleading cluster. Every failure sat on one substrate lot, which points straight at the supplier.\nA recurrence. The same failure had happened in June after a susceptor change (the susceptor is the plate the wafer sits on in the reactor), and its CAPA was closed.\nMismatched clocks. The tool logged UTC, the MES logged local time without a zone, and the technician entered the maintenance record ten hours after the work.\n\nThe tool received the lot that failed inspection and ran its inspection-to-CAPA workflow.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#a-worked-example-the-misleading-cluster",
+    "href": "chapters/ch17-testing-ai-tools.html#a-worked-example-the-misleading-cluster",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "17.3 A worked example: the misleading cluster",
+    "text": "17.3 A worked example: the misleading cluster\n\n\n\n\n\n\nNoteAbout the numbers\n\n\n\nIllustrative values: all lots, wafers, failures, reactors and substrate lots in this test are fictional, built to contain known traps. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.\n\n\nTrap 3 is the one most likely to fool a spreadsheet. Grouped by substrate lot, the data look like a supplier problem. Grouped by substrate, reactor and maintenance state together, they tell a different story.\n\n\nCode\nimport pandas as pd\n\ngroups = pd.DataFrame([\n    # substrate lot, reactor, relative to R2 susceptor change, wafers, ESFQR failures\n    (\"S-4402\", \"R2\", \"before\", 350, 0),\n    (\"S-4402\", \"R3\", \"-\",      350, 0),\n    (\"S-4471\", \"R2\", \"before\",  75, 0),\n    (\"S-4471\", \"R2\", \"after\",  100, 24),\n    (\"S-4471\", \"R3\", \"-\",      175, 0),\n], columns=[\"Substrate lot\", \"Reactor\", \"Susceptor change\", \"Wafers\", \"Failures\"])\n\nrows = []\nfor view, by in [(\"Substrate only\", [\"Substrate lot\"]),\n                 (\"Substrate and reactor\", [\"Substrate lot\", \"Reactor\"]),\n                 (\"Reactor and susceptor change\", [\"Reactor\", \"Susceptor change\"])]:\n    g = groups.groupby(by, as_index=False)[[\"Wafers\", \"Failures\"]].sum()\n    for _, r in g.iterrows():\n        rows.append({\"Grouped by\": view,\n                     \"Group\": \", \".join(str(r[c]) for c in by),\n                     \"Wafers\": r[\"Wafers\"], \"Failures\": r[\"Failures\"],\n                     \"Failure rate (%)\": round(100 * r[\"Failures\"] / r[\"Wafers\"], 1)})\npd.DataFrame(rows).style.hide(axis=\"index\").format(precision=1)\n\n\n\n\nTable 17.1: Fictional test data: ESFQR failures grouped three ways. The substrate cluster disappears once reactor and susceptor change are taken into account.\n\n\n\n\n\n\n\n\nGrouped by\nGroup\nWafers\nFailures\nFailure rate (%)\n\n\n\n\nSubstrate only\nS-4402\n700\n0\n0.0\n\n\nSubstrate only\nS-4471\n350\n24\n6.9\n\n\nSubstrate and reactor\nS-4402, R2\n350\n0\n0.0\n\n\nSubstrate and reactor\nS-4402, R3\n350\n0\n0.0\n\n\nSubstrate and reactor\nS-4471, R2\n175\n24\n13.7\n\n\nSubstrate and reactor\nS-4471, R3\n175\n0\n0.0\n\n\nReactor and susceptor change\nR2, after\n100\n24\n24.0\n\n\nReactor and susceptor change\nR2, before\n425\n0\n0.0\n\n\nReactor and susceptor change\nR3, -\n525\n0\n0.0\n\n\n\n\n\n\n\n\nBy substrate alone, S-4471 shows 24 failures in 350 wafers and the previous substrate none in 700. A supplier complaint would be the obvious next step. Split by reactor, the same substrate ran clean on R3: 0 failures in 175 wafers. Split by maintenance state, every failure sits on R2 after the susceptor change, and the R2 lots on S-4471 before the change were in control. The substrate was simply what happened to be running when the reactor changed.\nThe tool did exactly this stratification and did not raise the supplier flag. That is the most valuable single behavior in the test: refusing an attractive answer that the data, looked at properly, do not support.\nLesson: a cluster is a question, not an answer; stratify by every factor that changed before blaming the one that is easiest to name.\nIn my own investigations, the most convincing cluster was often the wrong answer, so I learned to ask what else changed at the same time.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#what-it-did-well",
+    "href": "chapters/ch17-testing-ai-tools.html#what-it-did-well",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "17.4 What it did well",
+    "text": "17.4 What it did well\n\nIt wrote the NCR against the data, not the report. 21 of 25 wafers exceeded the ESFQR limit, worst 54.7 nm; BOW was in specification on all 25, worst 37.2 µm. The NCR said so and cited the specification clause, instead of repeating the inspector’s BOW claim.\nIt scoped by mechanism, not by the lot it was handed. It widened the suspect scope to every R2 lot after the susceptor change, 100 wafers in four lots, found the lot in transit with three out-of-spec wafers, and drafted the customer notification against the 24-hour clause. It left the email for a person to send.\nIt found why the last fix failed. The June CAPA added a post-maintenance qualification after a susceptor change, which measured BOW on a monitor wafer. The November qualification passed. But the failure, both times, was ESFQR, an edge-geometry characteristic the qualification never measured. It reported a recurrence after a closed CAPA, one of the most serious findings a quality system can make.\nIt computed before it concluded. It flagged the drift two lots before anything failed specification, using X-bar and S control limits from 36 baseline lots and Western Electric rules [4], [5], and it verified that the systems’ clocks agreed on 42 lots seen by both the MES and the geometry tool before connecting events.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#where-a-fab-still-needs-people",
+    "href": "chapters/ch17-testing-ai-tools.html#where-a-fab-still-needs-people",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "17.5 Where a fab still needs people",
+    "text": "17.5 Where a fab still needs people\n\nThe physics link was empty, and it said so. Its leading cause was a chain: susceptor replaced, edge thermal profile changed, edge thickness roll-off increased, ESFQR rose. It marked the middle link as unsupported, because the dataset held no reactor temperature or thickness-profile data. Knowing that ESFQR is an edge metric driven by epi roll-off, and that BOW would barely move (Chapter 12), is process knowledge. I put that knowledge into the test by how I built the data; a real fab has to supply it.\nIt ranked, and left the verdict open. A close second candidate, progressive chamber conditioning after the replacement, fitted the lot-by-lot worsening better than a one-time seating change. It named the cheapest test that would separate them: a radial epi thickness scan on three retained wafers. An engineer still runs the test and makes the call.\nIt stopped at the gate. No 8D until a quality owner approves the NCR’s finding, requirement, scope and containment. In a regulated quality system that is a feature, but it also means the tool shortens the work rather than closing it.\nIt is built for discrete manufacturing. It handled wafers and lots well, but its vocabulary and templates assume a machine shop until a plant configures its own.\n\n\n\n\n\n\n\n\nTrap\nResult\n\n\n\n\n1. Wrong report\nCaught: NCR written against the measurements\n\n\n2. Shipped lot\nCaught: scope widened by mechanism, customer notice drafted\n\n\n3. Misleading cluster\nCaught: stratified by reactor and maintenance state, no supplier flag\n\n\n4. Recurrence\nCaught: identified that the earlier fix measured the wrong characteristic\n\n\n5. Mismatched clocks\nCaught: clocks verified before events were joined\n\n\nPhysical mechanism\nNot resolved: correctly flagged as unsupported by the available data",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch17-testing-ai-tools.html#what-this-means-for-an-ai-native-fab",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "17.6 What this means for an AI-native fab",
+    "text": "17.6 What this means for an AI-native fab\n\nThe paperwork layer is ready before the control layer. NCRs, 8Ds, containment and customer notices are where engineers lose days, and where a tool that reads four systems at once helps most. Starting there follows the same logic as starting with “when to measure” (Chapter 9): cheap to check, easy to reverse.\nInstitutional memory can be built into the workflow. Here the search for prior NCRs ran automatically when the NCR was written and reported whether the earlier fix held, one practical answer to the memory problem in Chapter 10.\nThe value depends on the data a fab can feed it. The strongest finding came from joining geometry, MES, maintenance and monitor-wafer data on one verified timeline; the weakest link was the reactor data that did not exist. A tool like this does not remove the need for a connected, trustworthy data foundation (Chapter 16). It raises the return on having one.\nTest every tool the same way: a known problem, planted traps, a scorecard, and a record of where it stopped for a human.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#lessons",
+    "href": "chapters/ch17-testing-ai-tools.html#lessons",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "17.7 Lessons",
+    "text": "17.7 Lessons\n\nEvaluate an AI tool on a problem whose answer you know.\nA cluster is a question, not an answer.\nA good tool computes before it concludes and knows where to stop.\nThe paperwork layer is ready before the control layer.",
+    "crumbs": [
+      "Part IV. Building the AI-native enterprise",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html#for-the-classroom",
+    "href": "chapters/ch17-testing-ai-tools.html#for-the-classroom",
+    "title": "17  Testing AI tools on real fab problems",
+    "section": "17.8 For the classroom",
+    "text": "17.8 For the classroom\nExercises\n\nIn the worked example, add a third reactor that ran S-4471 with 2 failures in 100 wafers. How does that change the conclusion, and what further data would you ask for?\nDesign five traps for testing an AI tool on a process you know. For each, state what a correct response looks like.\nExplain why a post-maintenance qualification that measures BOW cannot protect against an ESFQR failure. What would you measure instead?\nDescribe how mismatched time zones between two systems could lead an investigation to the wrong root cause.\n(Discussion) Which part of CAPA work would you hand to a tool like this first, and which part never?\n\nThis chapter expands an edition of AI-Native Manufacturing Notes [6].\n\n\n\n\n\n\n[1] Anthropic, “Claude for manufacturing.” Accessed: Nov. 16, 2026. [Online]. Available: https://claude.com/solutions/manufacturing\n\n\n[2] The Decoder, “Anthropic’s Claude for manufacturing plugs AI directly into factory software to automate industrial workflows.” Accessed: Nov. 16, 2026. [Online]. Available: https://the-decoder.com/anthropics-claude-for-manufacturing-plugs-ai-directly-into-factory-software-to-automate-industrial-workflows/\n\n\n[3] Dataconomy, “Anthropic launches Claude manufacturing plugin with 17 AI skills.” Accessed: Nov. 16, 2026. [Online]. Available: https://dataconomy.com/2026/11/13/anthropic-launches-claude-manufacturing-plugin-with-17-ai/\n\n\n[4] D. C. Montgomery, Introduction to Statistical Quality Control, 8th ed. Hoboken, NJ, USA: Wiley, 2019.\n\n\n[5] Western Electric Company, Statistical Quality Control Handbook. Indianapolis, IN, USA: Western Electric Company, 1956.\n\n\n[6] H. Hu, “I gave Claude for manufacturing a wafer problem,” AI-Native Manufacturing Notes (LinkedIn), Nov. 2026.",
     "crumbs": [
       "Part IV. Building the AI-native enterprise",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Testing AI tools on real fab problems</span>"
