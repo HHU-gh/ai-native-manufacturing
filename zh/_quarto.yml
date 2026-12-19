@@ -9,7 +9,7 @@ language: _language-zh.yml
 book:
   title: "AI 原生制造"
   subtitle: "半导体工厂中的物理、量测与决策"
-  author: "Hiroshi (Hao) Hu"
+  author: "胡浩（Hiroshi Hu）"
   date: "2026"
   description: "以物理为先，让 AI 在半导体制造中值得信赖。免费在线版（中文）。"
   repo-url: https://github.com/HHU-gh/ai-native-manufacturing
