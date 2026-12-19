@@ -1,5 +1,134 @@
 # Decision authority: when may AI act on its own? {#sec-decision-authority}
 
-::: {.callout-note}
-**Coming soon.** Earning decision authority one decision type at a time; supervised autonomy.
-:::
+> **Opening question.** An AI model spots an emerging process excursion and recommends a correction. When should it be allowed to make that correction itself?
+
+**Why it matters.** A wrong prediction costs an engineer's time. A wrong action costs product, sometimes a whole crystal or a whole lot, and it can stay hidden until the wafers reach a customer. The question of decision authority is the question of who pays when the model is wrong.
+
+## Accuracy is not authority
+
+As AI moves from predictive analytics toward autonomous industrial agents, a fundamental question emerges: when should an AI system be authorized to intervene in a manufacturing process?
+
+High predictive accuracy alone does not justify execution. A credible recommendation must also account for process physics, equipment constraints, measurement uncertainty and the effect on every other critical quality attribute.
+
+Take Czochralski crystal growth, the method used to grow almost all silicon for chips. Adjusting the heater power or the pulling speed changes the shape of the solid-liquid interface, the formation of intrinsic point defects, the incorporation of oxygen and the thermal stress in the crystal. An intervention that improves one predicted quality parameter may damage another.
+
+The challenge is therefore not only to predict process behavior, but to establish whether a proposed intervention is physically feasible, operationally safe and validated well enough.
+
+*Lesson: a model can be confident and still be wrong about what its action will do.*
+
+## Three levels of decision authority
+
+| Level | What the AI does | What the level requires |
+|---|---|---|
+| **1. Advisory intelligence** | Detects anomalies, estimates states that cannot be measured directly, suggests mechanisms, recommends investigations | Traceable reasoning, physical plausibility, a record of recommendations |
+| **2. Human-supervised execution** | Evaluates candidate actions against physical and operational constraints; an authorized engineer approves | Constraint checks, stated uncertainty, a decision record, a simple approval path |
+| **3. Bounded autonomous control** | Acts within a validated operating envelope | Hard limits, independent monitoring, fallback logic, change control, model-validity checks |
+
+These levels represent different engineering requirements, not merely increasing algorithmic sophistication. Moving up a level needs integration with process control, equipment interlocks, metrology feedback, monitoring of whether the model is still valid, and traceable records of every decision.
+
+*Lesson: each level of authority is an engineering system, not a smarter model.*
+
+## A worked example: a confident recommendation that breaks the physics
+
+*The data in this example are fictional, built to show the pattern.*
+
+During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.
+
+The difficulty is that $G$ is not uniform: in this fictional puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different $v/G$ at every radius.
+
+Suppose a model trained to improve throughput recommends raising the pulling speed by 6 percent, and its throughput prediction is excellent. A level-2 system does not stop at the prediction. It checks the recommendation against the physical constraint across the radius.
+
+```{python}
+#| label: fig-voronkov
+#| fig-cap: "Fictional puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check."
+import numpy as np
+import matplotlib.pyplot as plt
+
+xi_t = 0.13                                  # mm^2/(min K), approximate critical value
+window = (0.95 * xi_t, 1.05 * xi_t)          # defect-free window (fictional width)
+r = np.linspace(0, 1, 100)                   # normalized radius
+G = 2.50 * (1 + 0.08 * r**2)                 # K/mm, fictional gradient profile
+
+candidates = {"current speed": 0.335, "AI recommendation (+6 %)": 0.355, "engineer's alternative (+1.5 %)": 0.340}
+colors = ["#1f3b63", "#c0392b", "#0e9488"]
+
+fig, ax = plt.subplots(figsize=(6.2, 3.6))
+ax.axhspan(*window, color="#0e9488", alpha=0.12, label="defect-free window (fictional)")
+ax.axhline(xi_t, color="#888888", lw=0.8, ls="--")
+for (name, v), c in zip(candidates.items(), colors):
+    ratio = v / G
+    ok = np.all((ratio >= window[0]) & (ratio <= window[1]))
+    ax.plot(r, ratio, color=c, lw=2, label=f"{name}: v = {v:.3f} mm/min, {'passes' if ok else 'fails'}")
+ax.set_xlabel("Normalized radius (center = 0, edge = 1)")
+ax.set_ylabel("v / G  (mm²/(min·K))")
+ax.set_ylim(0.115, 0.145)
+ax.legend(fontsize=7.5, loc="lower left")
+plt.tight_layout()
+plt.show()
+
+for name, v in candidates.items():
+    ratio = v / G
+    inside = np.mean((ratio >= window[0]) & (ratio <= window[1])) * 100
+    print(f"{name:30s} v/G from {ratio.min():.4f} to {ratio.max():.4f}; inside window over {inside:3.0f} % of the radius")
+```
+
+The model's recommendation would raise throughput, as it predicted. It would also push most of the crystal, from the center outward, out of the window into the vacancy-rich regime, a quality change that the throughput model never saw and that would only show up much later, in defect measurements on finished wafers. The smaller change proposed by the engineer, 1.5 percent, keeps the whole radius inside the window and still gains some speed.
+
+Nothing in the model's confidence warned about this. The warning came from a physical constraint that the decision system checked before acting.
+
+*Lesson: before any action runs, check it against every physical constraint it touches, not only the target it was optimized for.*
+
+In crystal growth I learned early that every gain in one parameter is paid for somewhere else; the only question is whether you find out before or after the wafers are sliced.
+
+## Model confidence is not engineering assurance
+
+A statistically confident prediction does not establish causal validity, and it does not guarantee that an intervention will be safe when manufacturing conditions change. Confidence intervals describe how well the model fits the data it has seen; they say nothing about what happens to a quality attribute the model was never trained on.
+
+Engineering assurance comes from other evidence:
+
+- **Physics:** the action is consistent with known mechanisms and constraints.
+- **Experiment:** the effect of the action has been tested, for example in a designed experiment, not only inferred from history.
+- **Operating envelope:** the action stays inside the range where it was validated.
+- **Monitoring:** independent signals would show quickly if the action went wrong.
+- **Fallback:** there is a defined way back to a qualified state.
+
+*Lesson: confidence is a property of the model; assurance is a property of the whole system around it.*
+
+## Earned, not assumed
+
+For semiconductor manufacturing, the next frontier of industrial AI is not unrestricted autonomy. It is physics-informed, risk-bounded autonomy, where decision authority is earned through validation, not assumed from predictive performance.
+
+Earning authority works one decision type at a time. A decision whose wrong answer is cheap, visible and reversible should go first; a decision that changes a crystal or a recipe should come much later, with a higher bar of evidence. @sec-first-decision walks one such decision up all three levels.
+
+## What this means for an AI-native fab
+
+- **Classify every AI use by level of authority,** and write down what each level requires.
+- **Check every proposed action against all the constraints it touches,** not only its target.
+- **Separate the model that predicts from the logic that approves.** The approval logic should be simple, readable and testable.
+- **Keep decision records:** what was recommended, what evidence supported it, who approved it, what happened.
+- **Define how authority is withdrawn,** automatically, when the evidence no longer holds.
+
+## Lessons
+
+- A model can be confident and still be wrong about what its action will do.
+- Each level of authority is an engineering system, not a smarter model.
+- Check every action against every constraint it touches.
+- Confidence belongs to the model; assurance belongs to the system.
+- Authority is earned through validation, one decision at a time.
+
+## For the classroom
+
+**Exercises**
+
+1. In the worked example, find the largest increase in pulling speed that still passes the physics check. How does the answer change if the gradient profile becomes flatter (replace 0.08 with 0.04)?
+2. Explain in your own words why a model trained only on throughput data cannot detect the problem in its own recommendation.
+3. For one process you know, list one decision for each of the three levels of authority. What would have to be true before moving each up a level?
+4. Design a decision record for a level-2 action: list the fields you would store, and explain who would read them and when.
+5. (Discussion) What evidence would you require before allowing an AI agent to change a manufacturing process without direct human approval?
+
+**Sources and further reading**
+
+- V. V. Voronkov, "The mechanism of swirl defects formation in silicon," *Journal of Crystal Growth* 59, 625–643 (1982).
+- V. V. Voronkov and R. Falster, "Vacancy-type microdefect formation in Czochralski silicon," *Journal of Crystal Growth* 194, 76–88 (1998).
+- NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <https://doi.org/10.6028/NIST.AI.100-1>
+- H. Hu, "Industrial AI: From Predictive Intelligence to Decision Authority," *AI-Native Manufacturing Notes*, LinkedIn, October 30, 2026. <https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/>
