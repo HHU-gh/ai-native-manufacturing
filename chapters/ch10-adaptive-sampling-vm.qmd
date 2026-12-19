@@ -8,7 +8,7 @@
 
 After I wrote about letting AI choose when to measure (@sec-first-decision), the best reply came from someone who had already done it.
 
-Vladislav Kaplan, then a CD-SEM tool engineer, described what his team built in 2007 at Intel's Fab 18 in Kiryat Gat, Israel. The product was a NOR flash memory transferred from another Intel fab, and its yield was extremely low at the start. Each layer had two measurement plans, a full plan and a short plan. As he recalls, the full plan ran every 48 hours by default, possibly every 24. In between, the short plan ran, and its statistical process control (SPC) charts acted as the sensor. When an out-of-control signal appeared, the system escalated to the full plan.
+A former CD-SEM tool engineer described what his team built in 2007 at a high-volume memory fab. The product had been transferred from a sister fab, and its yield was extremely low at the start. Each layer had two measurement plans, a full plan and a short plan. As he recalls, the full plan ran every 48 hours by default, possibly every 24. In between, the short plan ran, and its statistical process control (SPC) charts acted as the sensor. When an out-of-control signal appeared, the system escalated to the full plan.
 
 That is adaptive metrology: measure lightly where the process is stable, and heavily where it is uncertain. It ran in production almost twenty years before anyone called it AI.
 
@@ -106,7 +106,7 @@ I have sat in reviews where the wafer-average charts looked perfect while the ed
 
 ## Why adaptive policies don't survive
 
-Nothing in the 2007 story suggests the policy failed technically. Vladislav gives two reasons it faded: after the change of ownership the automation could not support it, and good yield weakened the case for keeping it. Both are typical. Adaptive policies decay in four ways:
+Nothing in the 2007 story suggests the policy failed technically. He gives two reasons it faded: after the change of ownership the automation could not support it, and good yield weakened the case for keeping it. Both are typical. Adaptive policies decay in four ways:
 
 - **The rationale lives in people.** The recipes survive, but the reason for two site populations and the escalation logic leave with the team. A new owner sees complexity with no visible benefit.
 - **The value is invisible.** A good adaptive policy prevents excursions, and prevented excursions leave no record. The cost of the extra logic is visible every day; the benefit is a counterfactual.
@@ -161,8 +161,6 @@ The common thread is that the policy's reasoning must live in the system, not in
 - A smart policy without an owner decays to the simplest thing that runs.
 - A virtual measurement must earn its range and keep re-earning it.
 
-My thanks to Vladislav Kaplan for sharing this piece of practical history.
-
 ## For the classroom
 
 **Exercises**
@@ -175,6 +173,6 @@ My thanks to Vladislav Kaplan for sharing this piece of practical history.
 
 **Sources and further reading**
 
-- V. Kaplan, personal communication (recollection, without documents), November 2026, quoted with permission.
+- Personal communication from a former fab engineer (recollection, without documents), November 2026, used with permission.
 - Western Electric Company, *Statistical Quality Control Handbook* (1956): the original run rules for control charts.
 - H. Hu, "Adaptive Sampling Isn't New. So Why Doesn't It Stick?," *AI-Native Manufacturing Notes*, LinkedIn, November 7, 2026.
