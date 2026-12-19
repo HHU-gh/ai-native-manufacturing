@@ -413,19 +413,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="a-worked-example-what-a-wafer-average-hides" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="a-worked-example-what-a-wafer-average-hides"><span class="header-section-number">10.3</span> A worked example: what a wafer average hides</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>About the numbers
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Illustrative values:</strong> the 49-site layout, the noise levels and the edge drift rate, in arbitrary units. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
-</div>
-</div>
+<p><em>The data in this example are fictional, built to show the pattern.</em></p>
 <p>A thickness measurement is taken at 49 sites on each wafer: one at the center and four rings at increasing radius, the outer ring of 24 sites near the edge. From wafer 100, a local drift starts in the outer ring only, for example an edge roll-off change or a chuck-related effect, and grows slowly. The center and inner rings are unaffected.</p>
 <p>Two charts watch the same wafers, each with limits set from the first 100 wafers:</p>
 <ul>
@@ -445,7 +433,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>edge <span class="op">=</span> ring_of_site <span class="op">==</span> <span class="dv">4</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>wafer <span class="op">=</span> np.arange(n_wafers)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>drift <span class="op">=</span> np.where(wafer <span class="op">&gt;=</span> start, (wafer <span class="op">-</span> start) <span class="op">*</span> <span class="fl">0.004</span>, <span class="fl">0.0</span>)   <span class="co"># edge-only drift (illustrative units)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>drift <span class="op">=</span> np.where(wafer <span class="op">&gt;=</span> start, (wafer <span class="op">-</span> start) <span class="op">*</span> <span class="fl">0.004</span>, <span class="fl">0.0</span>)   <span class="co"># edge-only drift (fictional units)</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>site_noise <span class="op">=</span> <span class="fl">0.12</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>wafer_offset <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, n_wafers)                     <span class="co"># shared wafer-to-wafer variation</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> (wafer_offset[:, <span class="va">None</span>] <span class="op">+</span> rng.normal(<span class="dv">0</span>, site_noise, (n_wafers, <span class="dv">49</span>))</span>
@@ -495,7 +483,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <img src="ch10-adaptive-sampling-vm_files/figure-html/fig-zone-output-1.png" width="616" height="451" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10.1: Illustrative data: a drift confined to the wafer edge. The wafer-level mean dilutes it; a chart of the edge zone alone sees it much earlier.
+Figure&nbsp;10.1: Fictional data: a drift confined to the wafer edge. The wafer-level mean dilutes it; a chart of the edge zone alone sees it much earlier.
 </figcaption>
 </figure>
 </div>
@@ -1162,154 +1150,152 @@ False alarms before the drift: wafer-level 0, edge zone 0</code></pre>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: what a wafer average hides</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the 49-site layout, the noise levels and the edge drift rate, in arbitrary units. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>*The data in this example are fictional, built to show the pattern.*</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>A thickness measurement is taken at 49 sites on each wafer: one at the center and four rings at increasing radius, the outer ring of 24 sites near the edge. From wafer 100, a local drift starts in the outer ring only, for example an edge roll-off change or a chuck-related effect, and grows slowly. The center and inner rings are unaffected.</span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>A thickness measurement is taken at 49 sites on each wafer: one at the center and four rings at increasing radius, the outer ring of 24 sites near the edge. From wafer 100, a local drift starts in the outer ring only, for example an edge roll-off change or a chuck-related effect, and grows slowly. The center and inner rings are unaffected.</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>Two charts watch the same wafers, each with limits set from the first 100 wafers:</span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>Two charts watch the same wafers, each with limits set from the first 100 wafers:</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Wafer-level chart:** the mean of all 49 sites.</span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Zone chart:** the mean of the 24 outer-ring sites alone.</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-zone</span></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative data: a drift confined to the wafer edge. The wafer-level mean dilutes it; a chart of the edge zone alone sees it much earlier."</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">17</span>)</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>n_wafers, start <span class="op">=</span> <span class="dv">300</span>, <span class="dv">100</span></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>rings <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">24</span>]                       <span class="co"># sites per ring, center to edge (49 sites)</span></span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>ring_of_site <span class="op">=</span> np.repeat(np.arange(<span class="dv">5</span>), rings)</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>edge <span class="op">=</span> ring_of_site <span class="op">==</span> <span class="dv">4</span></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>wafer <span class="op">=</span> np.arange(n_wafers)</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>drift <span class="op">=</span> np.where(wafer <span class="op">&gt;=</span> start, (wafer <span class="op">-</span> start) <span class="op">*</span> <span class="fl">0.004</span>, <span class="fl">0.0</span>)   <span class="co"># edge-only drift (illustrative units)</span></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>site_noise <span class="op">=</span> <span class="fl">0.12</span></span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>wafer_offset <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, n_wafers)                     <span class="co"># shared wafer-to-wafer variation</span></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> (wafer_offset[:, <span class="va">None</span>] <span class="op">+</span> rng.normal(<span class="dv">0</span>, site_noise, (n_wafers, <span class="dv">49</span>))</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> drift[:, <span class="va">None</span>] <span class="op">*</span> edge[<span class="va">None</span>, :])</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>wafer_mean <span class="op">=</span> data.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>edge_mean <span class="op">=</span> data[:, edge].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> limits(x):</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> x[:start]</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> base.mean(), base.std(ddof<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> first_alarm(x):</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    m, s <span class="op">=</span> limits(x)</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>    idx <span class="op">=</span> np.flatnonzero(x[start:] <span class="op">&gt;</span> m <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> s)</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> start <span class="op">+</span> idx[<span class="dv">0</span>] <span class="cf">if</span> idx.size <span class="cf">else</span> <span class="va">None</span></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> false_alarms(x):</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    m, s <span class="op">=</span> limits(x)</span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">int</span>(np.<span class="bu">sum</span>(x[:start] <span class="op">&gt;</span> m <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> s))</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Wafer-level chart:** the mean of all 49 sites.</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Zone chart:** the mean of the 24 outer-ring sites alone.</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-zone</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Fictional data: a drift confined to the wafer edge. The wafer-level mean dilutes it; a chart of the edge zone alone sees it much earlier."</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">17</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>n_wafers, start <span class="op">=</span> <span class="dv">300</span>, <span class="dv">100</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>rings <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">24</span>]                       <span class="co"># sites per ring, center to edge (49 sites)</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>ring_of_site <span class="op">=</span> np.repeat(np.arange(<span class="dv">5</span>), rings)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>edge <span class="op">=</span> ring_of_site <span class="op">==</span> <span class="dv">4</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>wafer <span class="op">=</span> np.arange(n_wafers)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>drift <span class="op">=</span> np.where(wafer <span class="op">&gt;=</span> start, (wafer <span class="op">-</span> start) <span class="op">*</span> <span class="fl">0.004</span>, <span class="fl">0.0</span>)   <span class="co"># edge-only drift (fictional units)</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>site_noise <span class="op">=</span> <span class="fl">0.12</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>wafer_offset <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.05</span>, n_wafers)                     <span class="co"># shared wafer-to-wafer variation</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> (wafer_offset[:, <span class="va">None</span>] <span class="op">+</span> rng.normal(<span class="dv">0</span>, site_noise, (n_wafers, <span class="dv">49</span>))</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> drift[:, <span class="va">None</span>] <span class="op">*</span> edge[<span class="va">None</span>, :])</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>wafer_mean <span class="op">=</span> data.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>edge_mean <span class="op">=</span> data[:, edge].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> limits(x):</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> x[:start]</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> base.mean(), base.std(ddof<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> first_alarm(x):</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    m, s <span class="op">=</span> limits(x)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    idx <span class="op">=</span> np.flatnonzero(x[start:] <span class="op">&gt;</span> m <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> s)</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> start <span class="op">+</span> idx[<span class="dv">0</span>] <span class="cf">if</span> idx.size <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> false_alarms(x):</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>    m, s <span class="op">=</span> limits(x)</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">int</span>(np.<span class="bu">sum</span>(x[:start] <span class="op">&gt;</span> m <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> s))</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>a_wafer, a_edge <span class="op">=</span> first_alarm(wafer_mean), first_alarm(edge_mean)</span>
 <span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>a_wafer, a_edge <span class="op">=</span> first_alarm(wafer_mean), first_alarm(edge_mean)</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">4.8</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, x, name, a, c <span class="kw">in</span> [(axes[<span class="dv">0</span>], wafer_mean, <span class="st">"Wafer-level mean (49 sites)"</span>, a_wafer, <span class="st">"#1f3b63"</span>),</span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>                          (axes[<span class="dv">1</span>], edge_mean, <span class="st">"Edge-zone mean (24 sites)"</span>, a_edge, <span class="st">"#0e9488"</span>)]:</span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    m, s <span class="op">=</span> limits(x)</span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    ax.plot(wafer, x, lw<span class="op">=</span><span class="fl">0.9</span>, color<span class="op">=</span>c, label<span class="op">=</span>name)</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    ax.axhline(m <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> s, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"upper control limit"</span>)</span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    ax.axvline(start, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>        ax.axvline(a, color<span class="op">=</span><span class="st">"#c0392b"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">":"</span>, label<span class="op">=</span><span class="ss">f"first alarm: wafer </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Thickness offset (a.u.)"</span>)</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Wafer"</span>)</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Wafer-level chart: first alarm </span><span class="sc">{</span>a_wafer <span class="op">-</span> start<span class="sc">}</span><span class="ss"> wafers after the drift began"</span>)</span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Edge-zone chart:   first alarm </span><span class="sc">{</span>a_edge <span class="op">-</span> start<span class="sc">}</span><span class="ss"> wafers after the drift began"</span>)</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"False alarms before the drift: wafer-level </span><span class="sc">{</span>false_alarms(wafer_mean)<span class="sc">}</span><span class="ss">, edge zone </span><span class="sc">{</span>false_alarms(edge_mean)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">4.8</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, x, name, a, c <span class="kw">in</span> [(axes[<span class="dv">0</span>], wafer_mean, <span class="st">"Wafer-level mean (49 sites)"</span>, a_wafer, <span class="st">"#1f3b63"</span>),</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>                          (axes[<span class="dv">1</span>], edge_mean, <span class="st">"Edge-zone mean (24 sites)"</span>, a_edge, <span class="st">"#0e9488"</span>)]:</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    m, s <span class="op">=</span> limits(x)</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    ax.plot(wafer, x, lw<span class="op">=</span><span class="fl">0.9</span>, color<span class="op">=</span>c, label<span class="op">=</span>name)</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    ax.axhline(m <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> s, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"upper control limit"</span>)</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    ax.axvline(start, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>        ax.axvline(a, color<span class="op">=</span><span class="st">"#c0392b"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">":"</span>, label<span class="op">=</span><span class="ss">f"first alarm: wafer </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Thickness offset (a.u.)"</span>)</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Wafer"</span>)</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Wafer-level chart: first alarm </span><span class="sc">{</span>a_wafer <span class="op">-</span> start<span class="sc">}</span><span class="ss"> wafers after the drift began"</span>)</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Edge-zone chart:   first alarm </span><span class="sc">{</span>a_edge <span class="op">-</span> start<span class="sc">}</span><span class="ss"> wafers after the drift began"</span>)</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"False alarms before the drift: wafer-level </span><span class="sc">{</span>false_alarms(wafer_mean)<span class="sc">}</span><span class="ss">, edge zone </span><span class="sc">{</span>false_alarms(edge_mean)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>The wafer-level mean sees the drift late, because 25 unaffected sites dilute the 24 that changed. The edge-zone chart sees it much sooner. The price of zone charts is more charts to maintain and, across many zones and parameters, more false alarms in total. That is a real cost, and in 2007 it was a good reason to chart the wafer mean. With today's automation, it rarely is.</span>
 <span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>The wafer-level mean sees the drift late, because 25 unaffected sites dilute the 24 that changed. The edge-zone chart sees it much sooner. The price of zone charts is more charts to maintain and, across many zones and parameters, more false alarms in total. That is a real cost, and in 2007 it was a good reason to chart the wafer mean. With today's automation, it rarely is.</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>The choice of statistic should follow the physics of the drifts you expect. Global offsets show up in the mean. Edge, chuck or radial effects need zones, rings or spatial-frequency bands that match their shape.</span>
 <span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>The choice of statistic should follow the physics of the drifts you expect. Global offsets show up in the mean. Edge, chuck or radial effects need zones, rings or spatial-frequency bands that match their shape.</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>*Lesson: the statistic you chart is a physics decision, not a reporting detail.*</span>
 <span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>*Lesson: the statistic you chart is a physics decision, not a reporting detail.*</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>I have sat in reviews where the wafer-average charts looked perfect while the edge of every wafer was quietly getting worse.</span>
 <span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>I have sat in reviews where the wafer-average charts looked perfect while the edge of every wafer was quietly getting worse.</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why adaptive policies don't survive</span></span>
 <span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why adaptive policies don't survive</span></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>Nothing in the 2007 story suggests the policy failed technically. He gives two reasons it faded: after the change of ownership the automation could not support it, and good yield weakened the case for keeping it. Both are typical. Adaptive policies decay in four ways:</span>
 <span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>Nothing in the 2007 story suggests the policy failed technically. He gives two reasons it faded: after the change of ownership the automation could not support it, and good yield weakened the case for keeping it. Both are typical. Adaptive policies decay in four ways:</span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The rationale lives in people.** The recipes survive, but the reason for two site populations and the escalation logic leave with the team. A new owner sees complexity with no visible benefit.</span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The value is invisible.** A good adaptive policy prevents excursions, and prevented excursions leave no record. The cost of the extra logic is visible every day; the benefit is a counterfactual.</span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Nobody re-validates it.** Products, tools and specifications change. Without a scheduled review, a policy tuned years ago slowly stops matching the fab it runs in, and simplifying it looks like the safe choice.</span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Ownership changes break the chain.** Mergers, sales and reorganizations reset priorities. The simplest thing that runs is what survives.</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The rationale lives in people.** The recipes survive, but the reason for two site populations and the escalation logic leave with the team. A new owner sees complexity with no visible benefit.</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The value is invisible.** A good adaptive policy prevents excursions, and prevented excursions leave no record. The cost of the extra logic is visible every day; the benefit is a counterfactual.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Nobody re-validates it.** Products, tools and specifications change. Without a scheduled review, a policy tuned years ago slowly stops matching the fab it runs in, and simplifying it looks like the safe choice.</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Ownership changes break the chain.** Mergers, sales and reorganizations reset priorities. The simplest thing that runs is what survives.</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>The result is predictable: the fab keeps the cheap half of the system, the short recipes, and loses the half that made them safe.</span>
 <span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>The result is predictable: the fab keeps the cheap half of the system, the short recipes, and loses the half that made them safe.</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>*Lesson: a smart policy without an owner decays back to the simplest thing that runs.*</span>
 <span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>*Lesson: a smart policy without an owner decays back to the simplest thing that runs.*</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a><span class="fu">## Virtual metrology: earning the right to skip a measurement</span></span>
 <span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Virtual metrology: earning the right to skip a measurement</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>Virtual metrology (VM) goes one step further than adaptive sampling. Instead of measuring fewer sites, it predicts a measurement from process and equipment data and skips the physical measurement altogether on some wafers.</span>
 <span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>Virtual metrology (VM) goes one step further than adaptive sampling. Instead of measuring fewer sites, it predicts a measurement from process and equipment data and skips the physical measurement altogether on some wafers.</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>That is a bigger claim, and it needs a bigger warrant. A VM model earns the right to replace a measurement only:</span>
 <span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>That is a bigger claim, and it needs a bigger warrant. A VM model earns the right to replace a measurement only:</span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**inside a qualified range:** the process conditions, products and tools it was validated on;</span>
-<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**in a known machine state:** after a PM, a part change or a recipe change, it has to prove itself again before it is trusted;</span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**with regular real measurements:** a fraction of wafers is always measured, both as a safe default and as the check that the model still holds;</span>
-<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**with uncertainty that changes the action:** a prediction near a limit, or outside the qualified range, sends the wafer to real measurement (@sec-missing-link).</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**inside a qualified range:** the process conditions, products and tools it was validated on;</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**in a known machine state:** after a PM, a part change or a recipe change, it has to prove itself again before it is trusted;</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**with regular real measurements:** a fraction of wafers is always measured, both as a safe default and as the check that the model still holds;</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**with uncertainty that changes the action:** a prediction near a limit, or outside the qualified range, sends the wafer to real measurement (@sec-missing-link).</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>Seen this way, VM is not a replacement for metrology. It is a sampling policy with a model inside, and it inherits every way adaptive sampling decays, plus one more: a model is harder for the next owner to read than an SPC rule.</span>
 <span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>Seen this way, VM is not a replacement for metrology. It is a sampling policy with a model inside, and it inherits every way adaptive sampling decays, plus one more: a model is harder for the next owner to read than an SPC rule.</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>*Lesson: a virtual measurement is a sampling decision; it must earn its range and keep re-earning it.*</span>
 <span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>*Lesson: a virtual measurement is a sampling decision; it must earn its range and keep re-earning it.*</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="fu">## Making AI-driven policies outlive their authors</span></span>
 <span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## Making AI-driven policies outlive their authors</span></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>AI makes the durability problem harder. A policy written as SPC rules can at least be read. A policy embedded in a model, with learned thresholds and features, is opaque to the next owner. If rule-based adaptive sampling decayed after one change of ownership, a model-based one will decay faster unless durability is designed in from the start.</span>
 <span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>AI makes the durability problem harder. A policy written as SPC rules can at least be read. A policy embedded in a model, with learned thresholds and features, is opaque to the next owner. If rule-based adaptive sampling decayed after one change of ownership, a model-based one will decay faster unless durability is designed in from the start.</span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>Five things to put in place:</span>
 <span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>Five things to put in place:</span>
-<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**A written policy card.** One page stating the decision the policy makes, the physics it relies on, its envelope, its safe default and its fallback triggers. It ships with the model, the way a recipe ships with its specification.</span>
-<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**A visible value ledger.** Log every escalation and what it found, and every measurement it saved. Then the benefit is a number in the weekly report, not a counterfactual.</span>
-<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**A named owner, plus a deputy.** A role, not a person, with authority to change the envelope and a duty to review it.</span>
-<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Scheduled re-validation in a digital twin.** Replay a library of known faults, including drift, contamination and excursions, after every major change and at least every quarter. A policy that fails replay drops back to its safe default automatically.</span>
-<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**A safe default that never decays.** Like the 2007 scheduled full plan: the baseline runs whatever the policy says, so simplifying the policy can never remove protection.</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**A written policy card.** One page stating the decision the policy makes, the physics it relies on, its envelope, its safe default and its fallback triggers. It ships with the model, the way a recipe ships with its specification.</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**A visible value ledger.** Log every escalation and what it found, and every measurement it saved. Then the benefit is a number in the weekly report, not a counterfactual.</span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**A named owner, plus a deputy.** A role, not a person, with authority to change the envelope and a duty to review it.</span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Scheduled re-validation in a digital twin.** Replay a library of known faults, including drift, contamination and excursions, after every major change and at least every quarter. A policy that fails replay drops back to its safe default automatically.</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**A safe default that never decays.** Like the 2007 scheduled full plan: the baseline runs whatever the policy says, so simplifying the policy can never remove protection.</span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>The common thread is that the policy's reasoning must live in the system, not in the team that wrote it.</span>
 <span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>The common thread is that the policy's reasoning must live in the system, not in the team that wrote it.</span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
 <span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
-<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Choose charted statistics to match the physics of expected drifts:** mean for global offsets, zones or bands for local ones.</span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep a baseline measurement that adaptive logic can never remove.**</span>
-<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Treat virtual metrology as a sampling policy** with a qualified range and a re-qualification trigger.</span>
-<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Make the value visible** with a ledger of escalations and savings.</span>
-<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Give every policy an owner role, a policy card and a re-validation schedule.**</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Choose charted statistics to match the physics of expected drifts:** mean for global offsets, zones or bands for local ones.</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep a baseline measurement that adaptive logic can never remove.**</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Treat virtual metrology as a sampling policy** with a qualified range and a re-qualification trigger.</span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Make the value visible** with a ledger of escalations and savings.</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Give every policy an owner role, a policy card and a re-validation schedule.**</span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
 <span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
-<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The logic of adaptive sampling is old; keeping it alive is the hard part.</span>
-<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The statistic you chart is a physics decision.</span>
-<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A smart policy without an owner decays to the simplest thing that runs.</span>
-<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A virtual measurement must earn its range and keep re-earning it.</span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The logic of adaptive sampling is old; keeping it alive is the hard part.</span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The statistic you chart is a physics decision.</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A smart policy without an owner decays to the simplest thing that runs.</span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A virtual measurement must earn its range and keep re-earning it.</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
 <span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
 <span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
-<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, make the drift affect only half of the outer ring (12 sites, one side of the wafer). How do the two charts compare now? What statistic would catch it fastest?</span>
-<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Add charts for all five rings and count false alarms over the first 100 wafers. How would you control the total false-alarm rate across many charts?</span>
-<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Write a policy card for a virtual metrology model of your choice: decision, physics, qualified range, safe default, re-qualification triggers, owner.</span>
-<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>List three events in a fab that should force a VM model to re-qualify before it is trusted again.</span>
-<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Have you seen a smart sampling or control scheme quietly disappear? What killed it: ownership, tooling, cost or trust?</span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, make the drift affect only half of the outer ring (12 sites, one side of the wafer). How do the two charts compare now? What statistic would catch it fastest?</span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Add charts for all five rings and count false alarms over the first 100 wafers. How would you control the total false-alarm rate across many charts?</span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Write a policy card for a virtual metrology model of your choice: decision, physics, qualified range, safe default, re-qualification triggers, owner.</span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>List three events in a fab that should force a VM model to re-qualify before it is trusted again.</span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Have you seen a smart sampling or control scheme quietly disappear? What killed it: ownership, tooling, cost or trust?</span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
 <span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Personal communication from a former fab engineer (recollection, without documents), November 2026, used with permission.</span>
-<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Western Electric Company, *Statistical Quality Control Handbook* (1956): the original run rules for control charts.</span>
-<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "Adaptive Sampling Isn't New. So Why Doesn't It Stick?," *AI-Native Manufacturing Notes*, LinkedIn, November 7, 2026.</span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Personal communication from a former fab engineer (recollection, without documents), November 2026, used with permission.</span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Western Electric Company, *Statistical Quality Control Handbook* (1956): the original run rules for control charts.</span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "Adaptive Sampling Isn't New. So Why Doesn't It Stick?," *AI-Native Manufacturing Notes*, LinkedIn, November 7, 2026.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

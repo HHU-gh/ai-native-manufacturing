@@ -417,21 +417,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="a-worked-example-fixed-versus-adaptive-monitoring" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="a-worked-example-fixed-versus-adaptive-monitoring"><span class="header-section-number">9.3</span> A worked example: fixed versus adaptive monitoring</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>About the numbers
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Values from my own study:</strong> the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study cited in the sources. The drift rate of 9 nm per hour is derived from them.</p>
-<p><strong>Illustrative values:</strong> the maintenance interval, the number of alarms, the share of drifts that start after maintenance (70 percent), the simulation length and the interval rules. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
-</div>
-</div>
-<p>Over 180 days, a simulated geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin’s anchors, until a monitor wafer catches it.</p>
+<p><em>The data in this example are fictional, built to show the pattern; the 24-hour and 4-hour anchors follow the twin results above.</em></p>
+<p>Over 180 days, a fictional geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin’s anchors, until a monitor wafer catches it.</p>
 <p>Three policies are compared:</p>
 <ul>
 <li><strong>Fixed 24 h:</strong> today’s schedule.</li>
@@ -446,7 +433,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">9</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>hours <span class="op">=</span> <span class="dv">180</span> <span class="op">*</span> <span class="dv">24</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">9.0</span>                                        <span class="co"># nm per hour, derived from the twin anchors</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">9.0</span>                                        <span class="co"># nm per hour of drift growth (fictional)</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>pm_times <span class="op">=</span> np.arange(<span class="dv">0</span>, hours, <span class="dv">14</span> <span class="op">*</span> <span class="dv">24</span>)           <span class="co"># PM every two weeks</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>alarm_times <span class="op">=</span> np.sort(rng.choice(hours, <span class="dv">6</span>, replace<span class="op">=</span><span class="va">False</span>))   <span class="co"># stage-temperature alarms</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>risk_events <span class="op">=</span> np.sort(np.concatenate([pm_times, alarm_times]))</span>
@@ -455,7 +442,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    prev <span class="op">=</span> risk_events[risk_events <span class="op">&lt;=</span> t]</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prev.size <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> t <span class="op">-</span> prev[<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;</span> <span class="dv">48</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Drift onsets: 70 % within 48 h after a risk event, the rest at random (illustrative)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Drift onsets: 70 % within 48 h after a risk event, the rest at random (fictional)</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>onsets, near <span class="op">=</span> [], []</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> e <span class="kw">in</span> risk_events:</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.7</span>:</span>
@@ -490,44 +477,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="tbl-monitor" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-monitor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9.1: Illustrative 180-day simulation: drift size at detection and monitor cost for three monitoring policies.
+Table&nbsp;9.1: Fictional 180-day simulation: drift size at detection and monitor cost for three monitoring policies.
 </figcaption>
 <div aria-describedby="tbl-monitor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <style type="text/css">
 </style>
 
-<table id="T_09d53" class="cell caption-top table table-sm table-striped small">
+<table id="T_3fb2c" class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_09d53_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Policy</th>
-<th id="T_09d53_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Monitors in 180 days</th>
-<th id="T_09d53_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Mean drift at detection, after PM or alarm (nm)</th>
-<th id="T_09d53_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Mean drift at detection, at random times (nm)</th>
-<th id="T_09d53_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Worst drift at detection (nm)</th>
+<th id="T_3fb2c_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Policy</th>
+<th id="T_3fb2c_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Monitors in 180 days</th>
+<th id="T_3fb2c_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Mean drift at detection, after PM or alarm (nm)</th>
+<th id="T_3fb2c_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Mean drift at detection, at random times (nm)</th>
+<th id="T_3fb2c_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Worst drift at detection (nm)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_09d53_row0_col0" class="data row0 col0">Fixed 24 h</td>
-<td id="T_09d53_row0_col1" class="data row0 col1">180</td>
-<td id="T_09d53_row0_col2" class="data row0 col2">110</td>
-<td id="T_09d53_row0_col3" class="data row0 col3">141</td>
-<td id="T_09d53_row0_col4" class="data row0 col4">191</td>
+<td id="T_3fb2c_row0_col0" class="data row0 col0">Fixed 24 h</td>
+<td id="T_3fb2c_row0_col1" class="data row0 col1">180</td>
+<td id="T_3fb2c_row0_col2" class="data row0 col2">110</td>
+<td id="T_3fb2c_row0_col3" class="data row0 col3">141</td>
+<td id="T_3fb2c_row0_col4" class="data row0 col4">191</td>
 </tr>
 <tr class="even">
-<td id="T_09d53_row1_col0" class="data row1 col0">Fixed 4 h</td>
-<td id="T_09d53_row1_col1" class="data row1 col1">1080</td>
-<td id="T_09d53_row1_col2" class="data row1 col2">18</td>
-<td id="T_09d53_row1_col3" class="data row1 col3">15</td>
-<td id="T_09d53_row1_col4" class="data row1 col4">33</td>
+<td id="T_3fb2c_row1_col0" class="data row1 col0">Fixed 4 h</td>
+<td id="T_3fb2c_row1_col1" class="data row1 col1">1080</td>
+<td id="T_3fb2c_row1_col2" class="data row1 col2">18</td>
+<td id="T_3fb2c_row1_col3" class="data row1 col3">15</td>
+<td id="T_3fb2c_row1_col4" class="data row1 col4">33</td>
 </tr>
 <tr class="odd">
-<td id="T_09d53_row2_col0" class="data row2 col0">Adaptive 4-24 h</td>
-<td id="T_09d53_row2_col1" class="data row2 col1">376</td>
-<td id="T_09d53_row2_col2" class="data row2 col2">16</td>
-<td id="T_09d53_row2_col3" class="data row2 col3">134</td>
-<td id="T_09d53_row2_col4" class="data row2 col4">191</td>
+<td id="T_3fb2c_row2_col0" class="data row2 col0">Adaptive 4-24 h</td>
+<td id="T_3fb2c_row2_col1" class="data row2 col1">376</td>
+<td id="T_3fb2c_row2_col2" class="data row2 col2">16</td>
+<td id="T_3fb2c_row2_col3" class="data row2 col3">134</td>
+<td id="T_3fb2c_row2_col4" class="data row2 col4">191</td>
 </tr>
 </tbody>
 </table>
@@ -1242,166 +1229,162 @@ Table&nbsp;9.1: Illustrative 180-day simulation: drift size at detection and mon
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: fixed versus adaptive monitoring</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>**Values from my own study:** the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study cited in the sources. The drift rate of 9 nm per hour is derived from them.</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the maintenance interval, the number of alarms, the share of drifts that start after maintenance (70 percent), the simulation length and the interval rules. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>*The data in this example are fictional, built to show the pattern; the 24-hour and 4-hour anchors follow the twin results above.*</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>Over 180 days, a fictional geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin's anchors, until a monitor wafer catches it.</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>Three policies are compared:</span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>Over 180 days, a simulated geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin's anchors, until a monitor wafer catches it.</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>Three policies are compared:</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fixed 24 h:** today's schedule.</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fixed 4 h:** the safest schedule, and the most expensive.</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Adaptive:** a monitor right after every PM or stage-temperature alarm, then 4 h for the next 48 hours, 24 h otherwise. It never runs longer than 24 h and never shorter than 4 h, so it can never be worse than today's practice.</span>
 <span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fixed 24 h:** today's schedule.</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fixed 4 h:** the safest schedule, and the most expensive.</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Adaptive:** a monitor right after every PM or stage-temperature alarm, then 4 h for the next 48 hours, 24 h otherwise. It never runs longer than 24 h and never shorter than 4 h, so it can never be worse than today's practice.</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-monitor</span></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Illustrative 180-day simulation: drift size at detection and monitor cost for three monitoring policies."</span></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">9</span>)</span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>hours <span class="op">=</span> <span class="dv">180</span> <span class="op">*</span> <span class="dv">24</span></span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">9.0</span>                                        <span class="co"># nm per hour, derived from the twin anchors</span></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>pm_times <span class="op">=</span> np.arange(<span class="dv">0</span>, hours, <span class="dv">14</span> <span class="op">*</span> <span class="dv">24</span>)           <span class="co"># PM every two weeks</span></span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>alarm_times <span class="op">=</span> np.sort(rng.choice(hours, <span class="dv">6</span>, replace<span class="op">=</span><span class="va">False</span>))   <span class="co"># stage-temperature alarms</span></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>risk_events <span class="op">=</span> np.sort(np.concatenate([pm_times, alarm_times]))</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-monitor</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Fictional 180-day simulation: drift size at detection and monitor cost for three monitoring policies."</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">9</span>)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>hours <span class="op">=</span> <span class="dv">180</span> <span class="op">*</span> <span class="dv">24</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">9.0</span>                                        <span class="co"># nm per hour of drift growth (fictional)</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>pm_times <span class="op">=</span> np.arange(<span class="dv">0</span>, hours, <span class="dv">14</span> <span class="op">*</span> <span class="dv">24</span>)           <span class="co"># PM every two weeks</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>alarm_times <span class="op">=</span> np.sort(rng.choice(hours, <span class="dv">6</span>, replace<span class="op">=</span><span class="va">False</span>))   <span class="co"># stage-temperature alarms</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>risk_events <span class="op">=</span> np.sort(np.concatenate([pm_times, alarm_times]))</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> high_risk(t):</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    prev <span class="op">=</span> risk_events[risk_events <span class="op">&lt;=</span> t]</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prev.size <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> t <span class="op">-</span> prev[<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;</span> <span class="dv">48</span></span>
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> high_risk(t):</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    prev <span class="op">=</span> risk_events[risk_events <span class="op">&lt;=</span> t]</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prev.size <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> t <span class="op">-</span> prev[<span class="op">-</span><span class="dv">1</span>] <span class="op">&lt;</span> <span class="dv">48</span></span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="co"># Drift onsets: 70 % within 48 h after a risk event, the rest at random (illustrative)</span></span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>onsets, near <span class="op">=</span> [], []</span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> e <span class="kw">in</span> risk_events:</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.7</span>:</span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>        onsets.append(e <span class="op">+</span> rng.uniform(<span class="dv">0</span>, <span class="dv">48</span>))<span class="op">;</span> near.append(<span class="va">True</span>)</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> o <span class="kw">in</span> rng.uniform(<span class="dv">0</span>, hours, <span class="dv">4</span>):</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>    onsets.append(o)<span class="op">;</span> near.append(<span class="va">False</span>)</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>onsets, near <span class="op">=</span> np.array(onsets), np.array(near)</span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> schedule(policy):</span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>    t, times <span class="op">=</span> <span class="fl">0.0</span>, []</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> t <span class="op">&lt;</span> hours:</span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>        times.append(t)</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> policy <span class="op">==</span> <span class="st">"fixed24"</span>: t <span class="op">+=</span> <span class="dv">24</span></span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> policy <span class="op">==</span> <span class="st">"fixed4"</span>: t <span class="op">+=</span> <span class="dv">4</span></span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>            step <span class="op">=</span> <span class="dv">4</span> <span class="cf">if</span> high_risk(t) <span class="cf">else</span> <span class="dv">24</span></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>            upcoming <span class="op">=</span> risk_events[risk_events <span class="op">&gt;</span> t]          <span class="co"># a PM or alarm always triggers a monitor</span></span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>            t <span class="op">=</span> <span class="bu">min</span>(t <span class="op">+</span> step, upcoming[<span class="dv">0</span>]) <span class="cf">if</span> upcoming.size <span class="cf">else</span> t <span class="op">+</span> step</span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(times)</span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, pol <span class="kw">in</span> [(<span class="st">"Fixed 24 h"</span>, <span class="st">"fixed24"</span>), (<span class="st">"Fixed 4 h"</span>, <span class="st">"fixed4"</span>), (<span class="st">"Adaptive 4-24 h"</span>, <span class="st">"adaptive"</span>)]:</span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>    mons <span class="op">=</span> schedule(pol)</span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>    sizes <span class="op">=</span> np.array([(mons[mons <span class="op">&gt;</span> o][<span class="dv">0</span>] <span class="op">-</span> o) <span class="op">*</span> rate <span class="cf">if</span> np.<span class="bu">any</span>(mons <span class="op">&gt;</span> o) <span class="cf">else</span> np.nan <span class="cf">for</span> o <span class="kw">in</span> onsets])</span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Policy"</span>: name,</span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Monitors in 180 days"</span>: <span class="bu">len</span>(mons),</span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Mean drift at detection, after PM or alarm (nm)"</span>: <span class="bu">round</span>(np.nanmean(sizes[near])),</span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Mean drift at detection, at random times (nm)"</span>: <span class="bu">round</span>(np.nanmean(sizes[<span class="op">~</span>near])),</span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Worst drift at detection (nm)"</span>: <span class="bu">round</span>(np.nanmax(sizes))})</span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).style.hide(axis<span class="op">=</span><span class="st">"index"</span>)</span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Drift onsets: 70 % within 48 h after a risk event, the rest at random (fictional)</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>onsets, near <span class="op">=</span> [], []</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> e <span class="kw">in</span> risk_events:</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.7</span>:</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>        onsets.append(e <span class="op">+</span> rng.uniform(<span class="dv">0</span>, <span class="dv">48</span>))<span class="op">;</span> near.append(<span class="va">True</span>)</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> o <span class="kw">in</span> rng.uniform(<span class="dv">0</span>, hours, <span class="dv">4</span>):</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    onsets.append(o)<span class="op">;</span> near.append(<span class="va">False</span>)</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>onsets, near <span class="op">=</span> np.array(onsets), np.array(near)</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> schedule(policy):</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>    t, times <span class="op">=</span> <span class="fl">0.0</span>, []</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> t <span class="op">&lt;</span> hours:</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>        times.append(t)</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> policy <span class="op">==</span> <span class="st">"fixed24"</span>: t <span class="op">+=</span> <span class="dv">24</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> policy <span class="op">==</span> <span class="st">"fixed4"</span>: t <span class="op">+=</span> <span class="dv">4</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>            step <span class="op">=</span> <span class="dv">4</span> <span class="cf">if</span> high_risk(t) <span class="cf">else</span> <span class="dv">24</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>            upcoming <span class="op">=</span> risk_events[risk_events <span class="op">&gt;</span> t]          <span class="co"># a PM or alarm always triggers a monitor</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>            t <span class="op">=</span> <span class="bu">min</span>(t <span class="op">+</span> step, upcoming[<span class="dv">0</span>]) <span class="cf">if</span> upcoming.size <span class="cf">else</span> t <span class="op">+</span> step</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(times)</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, pol <span class="kw">in</span> [(<span class="st">"Fixed 24 h"</span>, <span class="st">"fixed24"</span>), (<span class="st">"Fixed 4 h"</span>, <span class="st">"fixed4"</span>), (<span class="st">"Adaptive 4-24 h"</span>, <span class="st">"adaptive"</span>)]:</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>    mons <span class="op">=</span> schedule(pol)</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>    sizes <span class="op">=</span> np.array([(mons[mons <span class="op">&gt;</span> o][<span class="dv">0</span>] <span class="op">-</span> o) <span class="op">*</span> rate <span class="cf">if</span> np.<span class="bu">any</span>(mons <span class="op">&gt;</span> o) <span class="cf">else</span> np.nan <span class="cf">for</span> o <span class="kw">in</span> onsets])</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Policy"</span>: name,</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Monitors in 180 days"</span>: <span class="bu">len</span>(mons),</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Mean drift at detection, after PM or alarm (nm)"</span>: <span class="bu">round</span>(np.nanmean(sizes[near])),</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Mean drift at detection, at random times (nm)"</span>: <span class="bu">round</span>(np.nanmean(sizes[<span class="op">~</span>near])),</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Worst drift at detection (nm)"</span>: <span class="bu">round</span>(np.nanmax(sizes))})</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).style.hide(axis<span class="op">=</span><span class="st">"index"</span>)</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>The fixed 4-hour schedule catches every drift small, at six times the monitor cost of today's schedule. The adaptive policy spends extra monitors only where drifts are likely. For drifts that start after maintenance or an alarm, which are most of them, it is as good as the 4-hour schedule, at about a third of its cost. For the rare drift that starts at a random time, it is no better than today, but also no worse, because the 24-hour ceiling still applies.</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>That last column is the honest limit of the policy: it is only as good as its knowledge of when risk is high. If drifts begin to appear at random times more often, the policy's advantage shrinks, which is exactly what a weekly policy report should reveal (exercise 1).</span>
 <span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>The fixed 4-hour schedule catches every drift small, at six times the monitor cost of today's schedule. The adaptive policy spends extra monitors only where drifts are likely. For drifts that start after maintenance or an alarm, which are most of them, it is as good as the 4-hour schedule, at about a third of its cost. For the rare drift that starts at a random time, it is no better than today, but also no worse, because the 24-hour ceiling still applies.</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>This is a simple rule, not a learned model, and that is deliberate: at this stage the value comes from deciding *when* risk is high, which the physics and the maintenance log already tell us. A model can refine the risk estimate later, once the rule has earned trust.</span>
 <span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>That last column is the honest limit of the policy: it is only as good as its knowledge of when risk is high. If drifts begin to appear at random times more often, the policy's advantage shrinks, which is exactly what a weekly policy report should reveal (exercise 1).</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>*Lesson: spend measurements where the physics says drift is likely, and keep a ceiling so the worst case never gets worse.*</span>
 <span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>This is a simple rule, not a learned model, and that is deliberate: at this stage the value comes from deciding *when* risk is high, which the physics and the maintenance log already tell us. A model can refine the risk estimate later, once the rule has earned trust.</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>Every fab I know has monitor schedules that were set years ago and never questioned since.</span>
 <span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>*Lesson: spend measurements where the physics says drift is likely, and keep a ceiling so the worst case never gets worse.*</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Level 1, advisory: the agent recommends, engineers decide</span></span>
 <span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>Every fab I know has monitor schedules that were set years ago and never questioned since.</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>The agent proposes the next monitor time and states why, for example: "stage temperature up 0.3 °C since PM; recommend a monitor in 6 h instead of 24 h." Engineers keep the fixed schedule and log whether they would have followed the advice.</span>
 <span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="fu">## Level 1, advisory: the agent recommends, engineers decide</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>Evidence required to move up (all values are illustrative starting points; each fab should calibrate them from its own gauge studies and twin):</span>
 <span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>The agent proposes the next monitor time and states why, for example: "stage temperature up 0.3 °C since PM; recommend a monitor in 6 h instead of 24 h." Engineers keep the fixed schedule and log whether they would have followed the advice.</span>
-<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>Evidence required to move up (all values are illustrative starting points; each fab should calibrate them from its own gauge studies and twin):</span>
-<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics traceability.** Every recommendation points to a named drift mechanism or equipment signal, never an unexplained score.</span>
-<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Shadow performance.** Over 8 weeks, the recommendations would have caught every real and injected drift at least as early as the fixed schedule, at no more than 10 percent extra monitor time.</span>
-<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Twin replay.** The policy passes the full fault library in the twin (drift, chuck contamination, light-source degradation, upstream polishing excursion), scored against ground truth.</span>
-<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Credible explanations.** Engineers agree with the stated reason in at least 80 percent of reviewed cases.</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics traceability.** Every recommendation points to a named drift mechanism or equipment signal, never an unexplained score.</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Shadow performance.** Over 8 weeks, the recommendations would have caught every real and injected drift at least as early as the fixed schedule, at no more than 10 percent extra monitor time.</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Twin replay.** The policy passes the full fault library in the twin (drift, chuck contamination, light-source degradation, upstream polishing excursion), scored against ground truth.</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Credible explanations.** Engineers agree with the stated reason in at least 80 percent of reviewed cases.</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>Nothing is automated yet. What is being built is a track record.</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Level 2, human-supervised: the agent acts, an engineer approves</span></span>
 <span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>Nothing is automated yet. What is being built is a track record.</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>The recommendation becomes a scheduled action that an engineer approves or rejects with one click. The point of this level is to measure the approval rate and, above all, the reasons for rejection.</span>
 <span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## Level 2, human-supervised: the agent acts, an engineer approves</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>Evidence required to move up:</span>
 <span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>The recommendation becomes a scheduled action that an engineer approves or rejects with one click. The point of this level is to measure the approval rate and, above all, the reasons for rejection.</span>
-<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>Evidence required to move up:</span>
-<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Approval rate** above 90 percent over 12 weeks, with every rejection reason classified.</span>
-<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No missed excursion.** No drift is found later, by a fixed monitor, a downstream signal or a customer return, that the adaptive policy should have caught.</span>
-<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Tool-time budget respected.** Total monitor time stays within the agreed envelope.</span>
-<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Rejections close the loop.** Each one either exposes a policy gap, which is fixed and re-tested in the twin, or reflects an engineer's preference, which is recorded.</span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Approval rate** above 90 percent over 12 weeks, with every rejection reason classified.</span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No missed excursion.** No drift is found later, by a fixed monitor, a downstream signal or a customer return, that the adaptive policy should have caught.</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Tool-time budget respected.** Total monitor time stays within the agreed envelope.</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Rejections close the loop.** Each one either exposes a policy gap, which is fixed and re-tested in the twin, or reflects an engineer's preference, which is recorded.</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>*Lesson: at level 2, the rejections are worth more than the approvals.*</span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Level 3, bounded autonomy: the agent acts within an envelope</span></span>
 <span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>*Lesson: at level 2, the rejections are worth more than the approvals.*</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>The agent now sets the monitor interval on its own, inside hard limits that engineers define:</span>
 <span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Level 3, bounded autonomy: the agent acts within an envelope</span></span>
-<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>The agent now sets the monitor interval on its own, inside hard limits that engineers define:</span>
-<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Interval bounds:** never longer than 24 h, never shorter than 4 h.</span>
-<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Tool-time budget:** no more than 5 percent of weekly tool capacity spent on monitors.</span>
-<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mandatory triggers it cannot override:** a monitor after every PM, alarm recovery or chuck clean.</span>
-<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A deterministic core:** the decision comes from a rule-based risk model. A language model may explain the choice, but it never sees or writes a number.</span>
-<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>How authority is withdrawn matters as much as how it is granted. The agent drops back to level 2 automatically if:</span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Interval bounds:** never longer than 24 h, never shorter than 4 h.</span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Tool-time budget:** no more than 5 percent of weekly tool capacity spent on monitors.</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mandatory triggers it cannot override:** a monitor after every PM, alarm recovery or chuck clean.</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A deterministic core:** the decision comes from a rule-based risk model. A language model may explain the choice, but it never sees or writes a number.</span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>How authority is withdrawn matters as much as how it is granted. The agent drops back to level 2 automatically if:</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a drift is found that the policy should have caught;</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the drift model's inputs leave their validated range, such as a new tool type or product mix;</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the twin and the real fleet disagree on station timings or noise by more than 10 percent.</span>
 <span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a drift is found that the policy should have caught;</span>
-<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the drift model's inputs leave their validated range, such as a new tool type or product mix;</span>
-<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the twin and the real fleet disagree on station timings or noise by more than 10 percent.</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>The engineer's role changes too. It moves from choosing a schedule to owning the envelope and reviewing a weekly policy report.</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## The evidence ladder at a glance</span></span>
 <span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>The engineer's role changes too. It moves from choosing a schedule to owning the envelope and reviewing a weekly policy report.</span>
-<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="fu">## The evidence ladder at a glance</span></span>
-<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> Level 1: Advisory <span class="pp">|</span> Level 2: Supervised <span class="pp">|</span> Level 3: Bounded autonomy <span class="pp">|</span></span>
-<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
-<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Who acts <span class="pp">|</span> Engineer <span class="pp">|</span> Agent, after engineer approval <span class="pp">|</span> Agent, within an envelope <span class="pp">|</span></span>
-<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Entry evidence <span class="pp">|</span> Physics-traceable recommendations <span class="pp">|</span> Shadow record and twin replay passed <span class="pp">|</span> High approval rate, no missed excursions, budget held <span class="pp">|</span></span>
-<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Key metric <span class="pp">|</span> Agreement with engineers <span class="pp">|</span> Rejection reasons <span class="pp">|</span> Detection delay versus tool time <span class="pp">|</span></span>
-<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Falls back when <span class="pp">|</span> Not applicable <span class="pp">|</span> Rejection rate rises <span class="pp">|</span> Missed drift, inputs out of range, twin–fleet mismatch <span class="pp">|</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> Level 1: Advisory <span class="pp">|</span> Level 2: Supervised <span class="pp">|</span> Level 3: Bounded autonomy <span class="pp">|</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Who acts <span class="pp">|</span> Engineer <span class="pp">|</span> Agent, after engineer approval <span class="pp">|</span> Agent, within an envelope <span class="pp">|</span></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Entry evidence <span class="pp">|</span> Physics-traceable recommendations <span class="pp">|</span> Shadow record and twin replay passed <span class="pp">|</span> High approval rate, no missed excursions, budget held <span class="pp">|</span></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Key metric <span class="pp">|</span> Agreement with engineers <span class="pp">|</span> Rejection reasons <span class="pp">|</span> Detection delay versus tool time <span class="pp">|</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Falls back when <span class="pp">|</span> Not applicable <span class="pp">|</span> Rejection rate rises <span class="pp">|</span> Missed drift, inputs out of range, twin–fleet mismatch <span class="pp">|</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>The same ladder applies to process interventions such as epi recipe offsets or polishing adjustments. The evidence bar rises with the cost and irreversibility of a wrong action, which is exactly why I would not start there.</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a>None of this makes the metrology engineer less important. It moves the work from reacting to alarms to defining envelopes, auditing evidence, and deciding when authority is granted or withdrawn.</span>
 <span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a>The same ladder applies to process interventions such as epi recipe offsets or polishing adjustments. The evidence bar rises with the cost and irreversibility of a wrong action, which is exactly why I would not start there.</span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
 <span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a>None of this makes the metrology engineer less important. It moves the work from reacting to alarms to defining envelopes, auditing evidence, and deciding when authority is granted or withdrawn.</span>
-<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
-<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Choose the first autonomous decision for its cheap, visible, reversible failure mode,** not for its headline value.</span>
-<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bound it so it can never be worse than today's practice.**</span>
-<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Write the evidence for each level before starting,** and the triggers that take authority away.</span>
-<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep the decision core deterministic and readable;** let language models explain, not decide numbers.</span>
-<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Report the policy weekly:** monitors used, drifts caught, size at detection.</span>
-<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
-<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The best first autonomous decision is cheap, visible and reversible when wrong.</span>
-<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Spend measurements where drift is likely; keep a ceiling on the worst case.</span>
-<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At level 2, rejections are worth more than approvals.</span>
-<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Authority must be withdrawn as automatically as it is granted.</span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Choose the first autonomous decision for its cheap, visible, reversible failure mode,** not for its headline value.</span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bound it so it can never be worse than today's practice.**</span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Write the evidence for each level before starting,** and the triggers that take authority away.</span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep the decision core deterministic and readable;** let language models explain, not decide numbers.</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Report the policy weekly:** monitors used, drifts caught, size at detection.</span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The best first autonomous decision is cheap, visible and reversible when wrong.</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Spend measurements where drift is likely; keep a ceiling on the worst case.</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At level 2, rejections are worth more than approvals.</span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Authority must be withdrawn as automatically as it is granted.</span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
 <span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
-<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
-<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, change the share of drifts that start shortly after a risk event from 70 percent to 30 percent. How much of the adaptive policy's advantage remains, and why?</span>
-<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Add a third interval: 8 hours for the 48 to 96 hours after a PM. Does it improve the trade-off?</span>
-<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Write the one-page "policy card" for the adaptive policy: decision, physics, envelope, safe default, fallback triggers, owner.</span>
-<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Name one other measurement-policy decision in a fab that has the four properties listed in this chapter.</span>
-<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) If an agent could change one thing on your metrology tools without asking, would you let it set monitor frequency? If not, what would you trust it with first?</span>
-<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "The First Decision I Would Let AI Make on Its Own," *AI-Native Manufacturing Notes*, LinkedIn, October 31, 2026.</span>
-<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "What an Autonomous Lab Taught Me About Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 2, 2026: source of the digital-twin results (215 nm and 36 nm). <span class="ot">&lt;https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/&gt;</span></span>
-<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, change the share of drifts that start shortly after a risk event from 70 percent to 30 percent. How much of the adaptive policy's advantage remains, and why?</span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Add a third interval: 8 hours for the 48 to 96 hours after a PM. Does it improve the trade-off?</span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Write the one-page "policy card" for the adaptive policy: decision, physics, envelope, safe default, fallback triggers, owner.</span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Name one other measurement-policy decision in a fab that has the four properties listed in this chapter.</span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) If an agent could change one thing on your metrology tools without asking, would you let it set monitor frequency? If not, what would you trust it with first?</span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "The First Decision I Would Let AI Make on Its Own," *AI-Native Manufacturing Notes*, LinkedIn, October 31, 2026.</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "What an Autonomous Lab Taught Me About Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 2, 2026: source of the digital-twin results (215 nm and 36 nm). <span class="ot">&lt;https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/&gt;</span></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
