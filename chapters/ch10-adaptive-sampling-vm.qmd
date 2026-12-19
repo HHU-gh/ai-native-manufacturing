@@ -30,7 +30,9 @@ One design choice deserves more attention than it usually gets. The SPC ran on w
 
 ## A worked example: what a wafer average hides
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Illustrative values:** the 49-site layout, the noise levels and the edge drift rate, in arbitrary units. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 A thickness measurement is taken at 49 sites on each wafer: one at the center and four rings at increasing radius, the outer ring of 24 sites near the edge. From wafer 100, a local drift starts in the outer ring only, for example an edge roll-off change or a chuck-related effect, and grows slowly. The center and inner rings are unaffected.
 
@@ -41,7 +43,7 @@ Two charts watch the same wafers, each with limits set from the first 100 wafers
 
 ```{python}
 #| label: fig-zone
-#| fig-cap: "Fictional data: a drift confined to the wafer edge. The wafer-level mean dilutes it; a chart of the edge zone alone sees it much earlier."
+#| fig-cap: "Illustrative data: a drift confined to the wafer edge. The wafer-level mean dilutes it; a chart of the edge zone alone sees it much earlier."
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -52,7 +54,7 @@ ring_of_site = np.repeat(np.arange(5), rings)
 edge = ring_of_site == 4
 
 wafer = np.arange(n_wafers)
-drift = np.where(wafer >= start, (wafer - start) * 0.004, 0.0)   # edge-only drift (fictional units)
+drift = np.where(wafer >= start, (wafer - start) * 0.004, 0.0)   # edge-only drift (illustrative units)
 site_noise = 0.12
 wafer_offset = rng.normal(0, 0.05, n_wafers)                     # shared wafer-to-wafer variation
 data = (wafer_offset[:, None] + rng.normal(0, site_noise, (n_wafers, 49))
