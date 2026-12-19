@@ -21,7 +21,7 @@ It has four properties that most process interventions lack:
 1. **The physics is understood.** Calibration offset, chuck contamination and light-source degradation are known drift mechanisms, and each leaves a signature.
 2. **The action is reversible within one cycle.** A wrong interval is corrected at the next monitor.
 3. **There is a safe default.** If anything fails, the system reverts to the fixed schedule.
-4. **The value is measurable.** In my digital twin of a wafer geometry line, a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.
+4. **The value is measurable.** In my digital twin of a wafer geometry line [@hu2026lab], a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.
 
 A fixed schedule is a compromise chosen once and rarely revisited. An adaptive one can tighten when risk rises, after maintenance, a stage-temperature excursion or a product-mix change, and relax when the tool has been stable.
 
@@ -30,7 +30,7 @@ A fixed schedule is a compromise chosen once and rarely revisited. An adaptive o
 ## A worked example: fixed versus adaptive monitoring
 
 ::: {.callout-note title="About the numbers"}
-**Values from my own study:** the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study cited in the sources. The drift rate of 9 nm per hour is derived from them.
+**Values from my own study:** the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study [@hu2026lab]. The drift rate of 9 nm per hour is derived from them.
 
 **Illustrative values:** the maintenance interval, the number of alarms, the share of drifts that start after maintenance (70 percent), the simulation length and the interval rules. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
@@ -184,8 +184,4 @@ None of this makes the metrology engineer less important. It moves the work from
 4. Name one other measurement-policy decision in a fab that has the four properties listed in this chapter.
 5. (Discussion) If an agent could change one thing on your metrology tools without asking, would you let it set monitor frequency? If not, what would you trust it with first?
 
-**Sources and further reading**
-
-- H. Hu, "The First Decision I Would Let AI Make on Its Own," *AI-Native Manufacturing Notes*, LinkedIn, October 31, 2026.
-- H. Hu, "What an Autonomous Lab Taught Me About Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 2, 2026: source of the digital-twin results (215 nm and 36 nm). <https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/>
-- NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <https://doi.org/10.6028/NIST.AI.100-1>
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026firstdecision].
