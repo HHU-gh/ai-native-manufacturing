@@ -1099,7 +1099,7 @@
     "href": "chapters/appendix-template.html",
     "title": "Appendix B — Chapter template",
     "section": "",
-    "text": "Every chapter follows the same structure:\n\nOpening question and a plain why it matters line.\nThe physics or measurement principle, jargon explained at first use.\nWorked example with fictional data (marked as fictional) and runnable Python.\nWhat this means for an AI-native fab: three to five practical rules.\nLessons: one line each.\nFor the classroom: 3 to 5 exercises, a dataset and further reading.",
+    "text": "Every chapter follows the same structure:\n\nOpening question and a plain why it matters line.\nThe physics or measurement principle, jargon explained at first use.\nWorked example with published values cited and illustrative values marked in an “About the numbers” box, and runnable Python.\nWhat this means for an AI-native fab: three to five practical rules.\nLessons: one line each.\nFor the classroom: 3 to 5 exercises, a dataset and further reading.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Chapter template</span>"
