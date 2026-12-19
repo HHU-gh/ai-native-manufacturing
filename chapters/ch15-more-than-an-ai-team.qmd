@@ -1,5 +1,99 @@
 # AI-native manufacturing needs more than an AI team {#sec-org}
 
-::: {.callout-note}
-**Coming soon.** Roles, skills and organization for AI-native manufacturing.
-:::
+> **Opening question.** If an AI model makes a better prediction, does the manufacturing company become smarter?
+
+**Why it matters.** Many manufacturers have set up AI teams, launched pilots and built agents. Far fewer have changed how decisions are made and how knowledge moves between people, tools and factories. Without that change, each good model stays a local success, and the same problem is solved again, at full cost, somewhere else.
+
+## A better prediction is not a smarter company
+
+Consider a semiconductor example. An AI model detects an abnormal wafer defect signature, identifies a possible root cause and recommends a corrective action. Three questions follow at once:
+
+- Who validates the physical reasoning behind the recommendation?
+- Who decides whether it is safe to implement?
+- Who makes sure that what was learned improves future decisions across equipment, processes and factories?
+
+These are not AI engineering questions. They are organizational questions. Studies of companies that scale AI make the same point: the barriers are rarely the technology, and the companies that succeed redesign roles, decision rights and ways of working around it [@fountaine2019aiorg; @davenport2018realworld].
+
+*Lesson: models improve predictions; organizations decide whether predictions improve the company.*
+
+## Three complementary responsibilities
+
+An AI-native manufacturing enterprise needs three responsibilities that work together:
+
+| Responsibility | Role | What it owns |
+|---|---|---|
+| **AI leadership** | Define the direction | Priorities, resources, risk governance and the rules for decision authority (@sec-decision-authority) |
+| **AI center of excellence** | Build the capability | Shared data foundations, physical models, engineering knowledge and industrial AI agents, made reusable across sites |
+| **Business and process owners** | Deliver the value | Validating recommendations, owning operational decisions, turning capabilities into measured improvements |
+
+A similar split appears in the management literature as a "hub-and-spoke" model: a central hub builds common capability and standards, while the business units that own the outcomes do the deployment [@fountaine2019aiorg].
+
+The aim is not to centralize every AI project. It is to build an organization in which knowledge, models, decisions and feedback continuously reinforce one another.
+
+*Lesson: centralize the capability, not the decisions.*
+
+## A worked example: who does what when the model raises an alarm
+
+Return to the defect signature. The table assigns each step of the response to the three responsibilities, using four common roles: **R**esponsible (does the work), **A**ccountable (owns the outcome and signs off), **C**onsulted and **I**nformed.
+
+| Step | AI leadership | AI center of excellence | Process owner | Metrology and quality |
+|---|---|---|---|---|
+| Model detects the signature and proposes a cause | I | R | I | C |
+| Check the physical reasoning and the data behind it | | C | A | R |
+| Decide whether to hold lots or change the process | I | C | **A, R** | C |
+| Carry out and verify the corrective action | | I | A, R | R |
+| Record the decision, the evidence and the outcome | | R | A | C |
+| Update the model and share the lesson with other sites | I | **A, R** | C | C |
+| Review whether this decision type may get more autonomy | **A** | R | C | C |
+
+Three things stand out:
+
+- **The process owner is accountable for the operational decision,** however good the model is. The AI team never owns a hold or a recipe change.
+- **The center of excellence is accountable for learning across sites.** Without that line, the lesson stays in one fab.
+- **AI leadership owns the question of autonomy:** whether a decision type moves up a level, as described in @sec-first-decision.
+
+Many organizations fill in the first four rows and leave the last three blank. Those are the rows that turn a local fix into company knowledge.
+
+*Lesson: write down who owns each step before the first alarm, including the steps after the fix.*
+
+In my experience, AI projects gained real traction only when a process owner, not the AI team, signed the decision.
+
+## How organizations learn
+
+The real transformation is not only in technology. It is in how the organization learns. Four habits make the difference:
+
+- **Every AI-supported decision leaves a record:** what was recommended, by which model version, on what evidence, who decided and what happened (@sec-missing-link).
+- **Outcomes flow back to the models.** A recommendation that was rejected, or that failed, is the most valuable training signal there is.
+- **Physical knowledge is shared, not only data.** A mechanism understood in one fab, such as a drift signature or a slip condition (@sec-slip), is written down in a form other sites can use.
+- **Roles change on purpose.** Engineers move from screening data to defining problems, supervising models and interpreting exceptions; managers connect process physics, data science, production and customers (@sec-physics).
+
+This is where AI-enabled manufacturing begins to become AI-native manufacturing.
+
+*Lesson: the measure of an AI-native company is how fast a lesson in one place changes decisions everywhere.*
+
+## What this means for an AI-native fab
+
+- **Separate the three responsibilities** and name a person for each.
+- **Keep operational accountability with process owners;** make the AI team accountable for capability and cross-site learning.
+- **Fill in the whole decision table,** including recording, sharing and reviewing autonomy.
+- **Fund the center of excellence for reuse,** not only for new pilots.
+- **Measure learning:** how long until a lesson from one site is in use at another.
+
+## Lessons
+
+- Models improve predictions; organizations decide whether predictions improve the company.
+- Centralize the capability, not the decisions.
+- Write down who owns each step before the first alarm.
+- The measure of an AI-native company is how fast a lesson travels.
+
+## For the classroom
+
+**Exercises**
+
+1. Choose an AI use case in a factory you know. Fill in the decision table for it. Which rows had no clear owner?
+2. Argue for and against making the AI team accountable for a model's operational outcomes. Where do you land, and why?
+3. Describe one lesson from a manufacturing incident that should have reached another site but did not. What would have carried it?
+4. Design two measures of organizational learning that a plant manager could review every month.
+5. (Discussion) Who should ultimately be accountable for the outcomes of industrial AI: the AI team or the process owner?
+
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026aiteam].
