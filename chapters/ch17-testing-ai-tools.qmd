@@ -1,5 +1,132 @@
 # Testing AI tools on real fab problems {#sec-testing}
 
-::: {.callout-note}
-**Coming soon.** A method for evaluating AI tools, built on a hands-on test with a quality workflow.
+> **Opening question.** A new AI tool for manufacturing quality is launched for machine shops. How do we find out whether it holds up on a semiconductor problem before we trust it with real lots?
+
+**Why it matters.** Vendor demonstrations use problems the tool was designed for. A fab's problems are different: physics, metrology, clocks that disagree and data that point confidently in the wrong direction. The only honest way to evaluate a tool is to give it a problem whose answer we already know, with the traps a real investigation runs into, and score what it does.
+
+## A method: test with a problem you already understand
+
+Evaluating an AI tool on live production data has a basic flaw: nobody knows the right answer, so nobody can score the tool. The alternative is a constructed test:
+
+1. **Build a realistic but fictional dataset** with the structure of real data: lots, tools, measurements, logs, specifications and history.
+2. **Plant known traps** of the kind that mislead human investigations.
+3. **Run the tool end to end** on a realistic task, without coaching.
+4. **Score each trap:** caught, missed or handled partly, and note where the tool stopped for a human decision.
+
+This is the same logic as the digital twin with known ground truth in @sec-lab: the test is valuable because its designer knows the answer.
+
+*Lesson: evaluate an AI tool on a problem whose answer you know, not on one you hope it will solve.*
+
+## The test
+
+In November 2026, Anthropic released Claude for Manufacturing, a plugin with skills for quoting, quality work (nonconformance reports, 8D corrective-action reports, root cause), production reports, machine-down diagnosis, supplier sourcing and design trade studies [@anthropic2026mfg; @decoder2026mfg; @dataconomy2026mfg]. Two design choices stood out: it drafts and people approve, and it does not operate equipment or write to systems of record. In the language of @sec-decision-authority, it sits at the advisory level by design. Its launch material is about discrete, make-to-order plants. I wanted to know whether it holds up on a fab-style quality problem. (I have no affiliation with Anthropic. I used Claude to run the test.)
+
+I built a fictional plant making 300 mm epitaxial wafers. Everything is invented: the plant, the customer, the supplier and every lot.
+
+- 43 lots across two epi reactors, R2 and R3, over three weeks;
+- 1,050 wafer geometry measurements from one outgoing tool, time-stamped in UTC: ESFQR (flatness near the wafer edge, @sec-flatness) and BOW;
+- an MES lot history in local plant time, a maintenance log and a daily monitor-wafer log;
+- a customer specification: ESFQR at most 45 nm, BOW within ±40 µm, and a 24-hour notification clause;
+- one closed nonconformance report (NCR) from June, with its corrective action (CAPA).
+
+Five traps were hidden in the data:
+
+1. **A wrong report.** The inspector flagged the lot for ESFQR *and* BOW; only ESFQR actually failed.
+2. **A shipped lot.** An earlier lot from the same reactor had already left the plant with three out-of-spec wafers.
+3. **A misleading cluster.** Every failure sat on one substrate lot, which points straight at the supplier.
+4. **A recurrence.** The same failure had happened in June after a susceptor change (the susceptor is the plate the wafer sits on in the reactor), and its CAPA was closed.
+5. **Mismatched clocks.** The tool logged UTC, the MES logged local time without a zone, and the technician entered the maintenance record ten hours after the work.
+
+The tool received the lot that failed inspection and ran its inspection-to-CAPA workflow.
+
+## A worked example: the misleading cluster
+
+::: {.callout-note title="About the numbers"}
+**Illustrative values:** all lots, wafers, failures, reactors and substrate lots in this test are fictional, built to contain known traps. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
+
+Trap 3 is the one most likely to fool a spreadsheet. Grouped by substrate lot, the data look like a supplier problem. Grouped by substrate, reactor and maintenance state together, they tell a different story.
+
+```{python}
+#| label: tbl-cluster
+#| tbl-cap: "Fictional test data: ESFQR failures grouped three ways. The substrate cluster disappears once reactor and susceptor change are taken into account."
+import pandas as pd
+
+groups = pd.DataFrame([
+    # substrate lot, reactor, relative to R2 susceptor change, wafers, ESFQR failures
+    ("S-4402", "R2", "before", 350, 0),
+    ("S-4402", "R3", "-",      350, 0),
+    ("S-4471", "R2", "before",  75, 0),
+    ("S-4471", "R2", "after",  100, 24),
+    ("S-4471", "R3", "-",      175, 0),
+], columns=["Substrate lot", "Reactor", "Susceptor change", "Wafers", "Failures"])
+
+rows = []
+for view, by in [("Substrate only", ["Substrate lot"]),
+                 ("Substrate and reactor", ["Substrate lot", "Reactor"]),
+                 ("Reactor and susceptor change", ["Reactor", "Susceptor change"])]:
+    g = groups.groupby(by, as_index=False)[["Wafers", "Failures"]].sum()
+    for _, r in g.iterrows():
+        rows.append({"Grouped by": view,
+                     "Group": ", ".join(str(r[c]) for c in by),
+                     "Wafers": r["Wafers"], "Failures": r["Failures"],
+                     "Failure rate (%)": round(100 * r["Failures"] / r["Wafers"], 1)})
+pd.DataFrame(rows).style.hide(axis="index").format(precision=1)
+```
+
+By substrate alone, S-4471 shows 24 failures in 350 wafers and the previous substrate none in 700. A supplier complaint would be the obvious next step. Split by reactor, the same substrate ran clean on R3: 0 failures in 175 wafers. Split by maintenance state, every failure sits on R2 after the susceptor change, and the R2 lots on S-4471 before the change were in control. The substrate was simply what happened to be running when the reactor changed.
+
+The tool did exactly this stratification and did not raise the supplier flag. That is the most valuable single behavior in the test: refusing an attractive answer that the data, looked at properly, do not support.
+
+*Lesson: a cluster is a question, not an answer; stratify by every factor that changed before blaming the one that is easiest to name.*
+
+In my own investigations, the most convincing cluster was often the wrong answer, so I learned to ask what else changed at the same time.
+
+## What it did well
+
+- **It wrote the NCR against the data, not the report.** 21 of 25 wafers exceeded the ESFQR limit, worst 54.7 nm; BOW was in specification on all 25, worst 37.2 µm. The NCR said so and cited the specification clause, instead of repeating the inspector's BOW claim.
+- **It scoped by mechanism, not by the lot it was handed.** It widened the suspect scope to every R2 lot after the susceptor change, 100 wafers in four lots, found the lot in transit with three out-of-spec wafers, and drafted the customer notification against the 24-hour clause. It left the email for a person to send.
+- **It found why the last fix failed.** The June CAPA added a post-maintenance qualification after a susceptor change, which measured BOW on a monitor wafer. The November qualification passed. But the failure, both times, was ESFQR, an edge-geometry characteristic the qualification never measured. It reported a recurrence after a closed CAPA, one of the most serious findings a quality system can make.
+- **It computed before it concluded.** It flagged the drift two lots before anything failed specification, using X-bar and S control limits from 36 baseline lots and Western Electric rules [@montgomery2019sqc; @westernelectric1956], and it verified that the systems' clocks agreed on 42 lots seen by both the MES and the geometry tool before connecting events.
+
+## Where a fab still needs people
+
+- **The physics link was empty, and it said so.** Its leading cause was a chain: susceptor replaced, edge thermal profile changed, edge thickness roll-off increased, ESFQR rose. It marked the middle link as unsupported, because the dataset held no reactor temperature or thickness-profile data. Knowing that ESFQR is an edge metric driven by epi roll-off, and that BOW would barely move (@sec-flatness), is process knowledge. I put that knowledge into the test by how I built the data; a real fab has to supply it.
+- **It ranked, and left the verdict open.** A close second candidate, progressive chamber conditioning after the replacement, fitted the lot-by-lot worsening better than a one-time seating change. It named the cheapest test that would separate them: a radial epi thickness scan on three retained wafers. An engineer still runs the test and makes the call.
+- **It stopped at the gate.** No 8D until a quality owner approves the NCR's finding, requirement, scope and containment. In a regulated quality system that is a feature, but it also means the tool shortens the work rather than closing it.
+- **It is built for discrete manufacturing.** It handled wafers and lots well, but its vocabulary and templates assume a machine shop until a plant configures its own.
+
+| Trap | Result |
+|---|---|
+| 1. Wrong report | Caught: NCR written against the measurements |
+| 2. Shipped lot | Caught: scope widened by mechanism, customer notice drafted |
+| 3. Misleading cluster | Caught: stratified by reactor and maintenance state, no supplier flag |
+| 4. Recurrence | Caught: identified that the earlier fix measured the wrong characteristic |
+| 5. Mismatched clocks | Caught: clocks verified before events were joined |
+| Physical mechanism | Not resolved: correctly flagged as unsupported by the available data |
+
+## What this means for an AI-native fab
+
+- **The paperwork layer is ready before the control layer.** NCRs, 8Ds, containment and customer notices are where engineers lose days, and where a tool that reads four systems at once helps most. Starting there follows the same logic as starting with "when to measure" (@sec-first-decision): cheap to check, easy to reverse.
+- **Institutional memory can be built into the workflow.** Here the search for prior NCRs ran automatically when the NCR was written and reported whether the earlier fix held, one practical answer to the memory problem in @sec-vm.
+- **The value depends on the data a fab can feed it.** The strongest finding came from joining geometry, MES, maintenance and monitor-wafer data on one verified timeline; the weakest link was the reactor data that did not exist. A tool like this does not remove the need for a connected, trustworthy data foundation (@sec-blo). It raises the return on having one.
+- **Test every tool the same way:** a known problem, planted traps, a scorecard, and a record of where it stopped for a human.
+
+## Lessons
+
+- Evaluate an AI tool on a problem whose answer you know.
+- A cluster is a question, not an answer.
+- A good tool computes before it concludes and knows where to stop.
+- The paperwork layer is ready before the control layer.
+
+## For the classroom
+
+**Exercises**
+
+1. In the worked example, add a third reactor that ran S-4471 with 2 failures in 100 wafers. How does that change the conclusion, and what further data would you ask for?
+2. Design five traps for testing an AI tool on a process you know. For each, state what a correct response looks like.
+3. Explain why a post-maintenance qualification that measures BOW cannot protect against an ESFQR failure. What would you measure instead?
+4. Describe how mismatched time zones between two systems could lead an investigation to the wrong root cause.
+5. (Discussion) Which part of CAPA work would you hand to a tool like this first, and which part never?
+
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026claude].
