@@ -1,0 +1,5 @@
+# AI 原生制造需要的不只是一支 AI 团队 {#sec-org}
+
+::: {.callout-note}
+**翻译中。** 本章中文版将在英文版定稿后发布。现在可以先阅读[英文版](https://hhu-gh.github.io/ai-native-manufacturing/chapters/ch15-more-than-an-ai-team.html)。
+:::
