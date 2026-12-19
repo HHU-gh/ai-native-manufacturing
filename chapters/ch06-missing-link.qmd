@@ -42,7 +42,9 @@ Before moving from prediction to intervention, the team must establish process s
 
 ## A worked example: choosing a screening threshold
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Illustrative values:** the share of at-risk wafers (3 percent), the share of wafers outside the validated range (2 percent), the risk-score distributions and the thresholds. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 Take the simplest of these decisions: which wafers get a confirmatory BOW measurement after epi. A model gives each wafer a risk score. Above a threshold, the wafer is measured; below it, it moves on. About 3 percent of wafers are truly at risk. A small group, about 2 percent, comes from conditions the model was never validated on, and there its score means little.
 
@@ -50,13 +52,13 @@ Changing the threshold does not change the model's accuracy at all. It changes t
 
 ```{python}
 #| label: tbl-threshold
-#| tbl-cap: "Fictional data: the same model, four thresholds. Each row is a different decision with a different cost."
+#| tbl-cap: "Illustrative data: the same model, four thresholds. Each row is a different decision with a different cost."
 import numpy as np
 import pandas as pd
 
 rng = np.random.default_rng(21)
 n = 20000
-# Inputs outside the validated range for about 2 % of wafers (fictional); these are riskier
+# Inputs outside the validated range for about 2 % of wafers (illustrative); these are riskier
 out_of_range = rng.random(n) < 0.02
 at_risk = rng.random(n) < np.where(out_of_range, 0.15, 0.03)
 # Risk score: informative inside the validated range, close to uninformative outside it
