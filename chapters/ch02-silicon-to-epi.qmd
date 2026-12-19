@@ -37,7 +37,7 @@ Epi is grown in a reactor at temperatures above 1,000 °C, with silicon-carrying
 - **Slip.** Temperature differences across the wafer create stress that can make the crystal slide along its planes, leaving lines at the edge (@sec-slip).
 
 ::: {.callout-tip title="Note for engineers"}
-Substitutional boron contracts the silicon lattice roughly in proportion to its concentration: the relative change in lattice spacing is about $\Delta a / a \approx -\beta N$, with $\beta$ of the order of $5\times10^{-24}$ cm³ per atom. At $N = 10^{19}$ cm⁻³ the mismatch is about $5\times10^{-5}$; at $10^{20}$ cm⁻³ it is about $5\times10^{-4}$. That looks tiny, but over a 300 mm wafer and a layer several micrometers thick it is enough to bow the wafer measurably and, past a critical thickness, to nucleate misfit dislocations at the interface. Dopant out-diffusion from the substrate is the second constraint: it sets a lower limit on how sharp the transition between substrate and layer can be for a given thermal budget.
+Substitutional boron contracts the silicon lattice roughly in proportion to its concentration: the relative change in lattice spacing is about $\Delta a / a \approx -\beta N$, with $\beta \approx 5.2\times10^{-24}$ cm³ per atom, measured on boron-doped epitaxial layers by Holloway and McCarthy. At $N = 10^{19}$ cm⁻³ the mismatch is about $5\times10^{-5}$; at $10^{20}$ cm⁻³ it is about $5\times10^{-4}$. That looks tiny, but over a 300 mm wafer and a layer several micrometers thick it is enough to bow the wafer measurably and, past a critical thickness, to nucleate misfit dislocations at the interface. Dopant out-diffusion from the substrate is the second constraint: it sets a lower limit on how sharp the transition between substrate and layer can be for a given thermal budget.
 :::
 
 The real problem is timing. Many of these flaws show up weeks later, when the finished chip fails a test. By then, hundreds of wafers may have gone through the same reactor.
@@ -48,7 +48,11 @@ The epi excursions that cost the most in my experience were never the dramatic o
 
 ## A worked example: seeing a drift before it crosses the line
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Published values:** the boron lattice contraction coefficient in the note for engineers (Holloway and McCarthy, 1993); the EWMA monitor and its limits follow standard control-chart practice (Montgomery).
+
+**Illustrative values:** the target thickness (4.00 µm), the ±3 percent specification, the wafer-to-wafer scatter (0.025 µm) and the drift rate (0.0006 µm per wafer). They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 Imagine one epi reactor growing a layer with a target thickness of 4.00 µm and a specification of ±3 percent. Every wafer is measured. From wafer 150, a slow drift starts: a coating building up inside the chamber nudges the thickness up by a tiny amount on every run, far smaller than the normal wafer-to-wafer scatter.
 
@@ -60,14 +64,14 @@ Three ways of watching the same numbers are compared:
 
 ```{python}
 #| label: fig-epi-drift
-#| fig-cap: "Fictional data: a slow thickness drift starting at wafer 150. The trend-aware monitor flags it well before any wafer leaves the specification."
+#| fig-cap: "Illustrative data: a slow thickness drift starting at wafer 150. The trend-aware monitor flags it well before any wafer leaves the specification."
 import numpy as np
 import matplotlib.pyplot as plt
 
 rng = np.random.default_rng(12)
 n = 400
-target, sigma = 4.00, 0.025               # µm, normal wafer-to-wafer scatter (fictional)
-drift_start, drift_per_wafer = 150, 0.0006  # µm per wafer after the start (fictional)
+target, sigma = 4.00, 0.025               # µm, normal wafer-to-wafer scatter (illustrative)
+drift_start, drift_per_wafer = 150, 0.0006  # µm per wafer after the start (illustrative)
 
 wafer = np.arange(1, n + 1)
 drift = np.where(wafer >= drift_start, (wafer - drift_start) * drift_per_wafer, 0.0)
@@ -165,4 +169,5 @@ For leaders and investors, the message is simple. The race in AI hardware is not
 - TrendForce, "12-inch Wafer Price Hikes Loom for 2027 as AI Demand Tightens Supply," September 25, 2026. <https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/>
 - US Patent 4,769,689, "Stress relief in epitaxial wafers": background on heavy boron doping contracting the substrate lattice and bowing p/p+ epi wafers. <https://patents.google.com/patent/US4769689>
 - US Patent 5,553,566: background on misfit dislocations at the n-/n+ interface and dopant out-diffusion into the epi layer. <https://patents.google.com/patent/US5553566>
+- H. Holloway and S. L. McCarthy, "Determination of the lattice contraction of boron-doped silicon," *Journal of Applied Physics* 73, 103–111 (1993). <https://doi.org/10.1063/1.353886>
 - D. C. Montgomery, *Introduction to Statistical Quality Control*, Wiley: for control charts and the EWMA monitor used in the worked example.
