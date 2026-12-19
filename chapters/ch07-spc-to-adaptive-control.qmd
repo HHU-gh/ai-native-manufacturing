@@ -6,7 +6,7 @@
 
 ## What SPC does, and what it does not
 
-Semiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.
+Semiconductor manufacturing has relied on statistical process control (SPC) for decades [@montgomery2019sqc]. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.
 
 What SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.
 
@@ -31,7 +31,7 @@ Each arrow is a step in authority, not only in technology.
 ## A worked example: watching, adjusting, and adjusting wrongly
 
 ::: {.callout-note title="About the numbers"}
-**Published values:** the EWMA run-to-run controller and its stability condition follow the run-to-run control literature (Sachs et al., 1995; Moyne et al., 2001).
+**Published values:** the EWMA run-to-run controller and its stability condition follow the run-to-run control literature [@sachs1995r2r; @moyne2000r2r].
 
 **Illustrative values:** the target, the process gain, the drift, the step changes, the noise and the investigation delay, all in arbitrary units. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
@@ -42,7 +42,7 @@ Four strategies run on the same 300 runs:
 
 - **No control:** the recipe never changes.
 - **SPC with manual correction:** when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.
-- **Run-to-run controller (R2R):** after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.
+- **Run-to-run controller (R2R):** after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target [@sachs1995r2r; @moyne2000r2r]. Its model of the gain is correct.
 - **R2R with a wrong model:** the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.
 
 ```{python}
@@ -150,9 +150,4 @@ The move from SPC to adaptive control is therefore not a software upgrade. It ch
 4. Reduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?
 5. (Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?
 
-**Sources and further reading**
-
-- D. C. Montgomery, *Introduction to Statistical Quality Control*, Wiley: control charts and EWMA.
-- E. Sachs, A. Hu and A. Ingolfsson, "Run by run process control: combining SPC and feedback control," *IEEE Transactions on Semiconductor Manufacturing* 8(1), 26–43 (1995).
-- J. Moyne, E. del Castillo and A. M. Hurwitz (eds.), *Run-to-Run Control in Semiconductor Manufacturing*, CRC Press (2001).
-- H. Hu, "From SPC to Adaptive Process Control: When Should AI Close the Loop?," *AI-Native Manufacturing Notes*, LinkedIn, October 18, 2026. <https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/>
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026spc].
