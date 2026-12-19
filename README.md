@@ -25,6 +25,7 @@ Built with [Quarto](https://quarto.org). Every push to `main` rebuilds the book 
 - All worked-example data are fictional and marked as such.
 - No company, customer or internal data.
 - Each chapter ends with *For the classroom* exercises.
+- Every source is cited in the text in IEEE style. Add new sources to `references.bib` and cite them as `[@key]`.
 
 ## Build locally (optional)
 
