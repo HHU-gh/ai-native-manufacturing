@@ -31,12 +31,12 @@ These levels represent different engineering requirements, not merely increasing
 ## A worked example: a confident recommendation that breaks the physics
 
 ::: {.callout-note title="About the numbers"}
-**Published values:** the critical value of $v/G$, about 0.13 mm²/(min·K) (Voronkov, 1982; Voronkov and Falster, 1998).
+**Published values:** the critical value of $v/G$, about 0.13 mm²/(min·K) [@voronkov1982swirl; @voronkov1998vacancy].
 
 **Illustrative values:** the width of the defect-free window (±5 percent), the axial temperature gradient (3.0 K/mm at the center, 8 percent higher at the edge) and the three pulling speeds. Real windows and gradient profiles depend on the hot zone and must come from each puller's own simulation and qualification data. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
 
-During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.
+During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion [@voronkov1982swirl; @voronkov1998vacancy]. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.
 
 The difficulty is that $G$ is not uniform: in this illustrative puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different $v/G$ at every radius.
 
@@ -130,9 +130,4 @@ Earning authority works one decision type at a time. A decision whose wrong answ
 4. Design a decision record for a level-2 action: list the fields you would store, and explain who would read them and when.
 5. (Discussion) What evidence would you require before allowing an AI agent to change a manufacturing process without direct human approval?
 
-**Sources and further reading**
-
-- V. V. Voronkov, "The mechanism of swirl defects formation in silicon," *Journal of Crystal Growth* 59, 625–643 (1982).
-- V. V. Voronkov and R. Falster, "Vacancy-type microdefect formation in Czochralski silicon," *Journal of Crystal Growth* 194, 76–88 (1998).
-- NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <https://doi.org/10.6028/NIST.AI.100-1>
-- H. Hu, "Industrial AI: From Predictive Intelligence to Decision Authority," *AI-Native Manufacturing Notes*, LinkedIn, October 30, 2026. <https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/>
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026authority].
