@@ -1,0 +1,5 @@
+# 不确定度：一个数字究竟说明了什么 {#sec-uncertainty}
+
+::: {.callout-note}
+**翻译中。** 本章中文版将在英文版定稿后发布。现在可以先阅读[英文版](https://hhu-gh.github.io/ai-native-manufacturing/chapters/ch05-uncertainty.html)。
+:::
