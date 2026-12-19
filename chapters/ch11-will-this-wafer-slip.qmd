@@ -26,6 +26,12 @@ A 1986 study of 150 mm silicon epitaxy put the critical shear stress at about 6 
 
 ## A worked example
 
+::: {.callout-note title="About the numbers"}
+**Published values:** the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from the 1986 *Japanese Journal of Applied Physics* study; the Schmid factor of about 0.41 for silicon's slip systems; handbook values of $\alpha$ and $E$ for silicon.
+
+**Illustrative values:** the idealized parabolic temperature profile and the free, unsupported wafer. Real wafers sit on supports and have non-parabolic profiles, so the result is an order-of-magnitude estimate. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
+
 Take a 300 mm wafer at about 1100 °C, with $\alpha \approx 4\times10^{-6}$ K⁻¹ and $E \approx 150$ GPa, so $\alpha E \approx 0.6$ MPa/K.
 
 ```{python}
@@ -120,7 +126,7 @@ More than once, a chamber that matched on peak temperature still produced slip, 
 
 1. Repeat the estimate at 930 °C, using a CRSS of about 9 MPa. What is the new free-wafer limit for $\Delta T$?
 2. How does the limit change for a 200 mm wafer with the same $\Delta T$? Express your answer as an edge gradient in °C/cm.
-3. Simulate 500 fictional wafers with a slip margin drawn from a distribution, add a hidden "support wear" effect, and show how a residual model can recover it.
+3. Simulate 500 illustrative wafers with a slip margin drawn from a distribution, add a hidden "support wear" effect, and show how a residual model can recover it.
 4. Explain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.
 5. (Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?
 
