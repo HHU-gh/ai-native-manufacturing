@@ -1,0 +1,74 @@
+project:
+  type: book
+  output-dir: _book
+
+# Chinese interface text; references stay in English (IEEE).
+lang: en
+language: _language-zh.yml
+
+book:
+  title: "AI 原生制造"
+  subtitle: "半导体工厂中的物理、量测与决策"
+  author: "Hiroshi (Hao) Hu"
+  date: "2026"
+  description: "以物理为先，让 AI 在半导体制造中值得信赖。免费在线版（中文）。"
+  repo-url: https://github.com/HHU-gh/ai-native-manufacturing
+  repo-subdir: zh
+  repo-actions: [issue]
+  search: true
+  sidebar:
+    tools:
+      - icon: translate
+        text: "English edition"
+        href: https://hhu-gh.github.io/ai-native-manufacturing/
+  chapters:
+    - index.qmd
+    - part: "第一部分　基础：物理、材料与量测"
+      chapters:
+        - chapters/ch01-physics-not-just-data.qmd
+        - chapters/ch02-silicon-to-epi.qmd
+        - chapters/ch03-measurement-as-intelligence.qmd
+        - chapters/ch04-same-wafer-two-answers.qmd
+        - chapters/ch05-uncertainty.qmd
+    - part: "第二部分　从预测到决策"
+      chapters:
+        - chapters/ch06-missing-link.qmd
+        - chapters/ch07-spc-to-adaptive-control.qmd
+        - chapters/ch08-decision-authority.qmd
+        - chapters/ch09-first-decision.qmd
+        - chapters/ch10-adaptive-sampling-vm.qmd
+    - part: "第三部分　以物理为先的实例"
+      chapters:
+        - chapters/ch11-will-this-wafer-slip.qmd
+        - chapters/ch12-flatness-hybrid-bonding.qmd
+        - chapters/ch13-autonomous-lab.qmd
+        - chapters/ch14-last-millimeter.qmd
+    - part: "第四部分　构建 AI 原生企业"
+      chapters:
+        - chapters/ch15-more-than-an-ai-team.qmd
+        - chapters/ch16-buy-leverage-own.qmd
+        - chapters/ch17-testing-ai-tools.qmd
+    - part: "第五部分　展望"
+      chapters:
+        - chapters/ch18-piasm.qmd
+  appendices:
+    - chapters/appendix-glossary.qmd
+
+format:
+  html:
+    include-in-header:
+      text: "<script>document.documentElement.lang='zh-CN';</script>"
+    theme: cosmo
+    toc: true
+    number-sections: true
+    code-fold: true
+    code-tools: true
+
+bibliography: ../references.bib
+csl: ../ieee.csl
+link-citations: true
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false
