@@ -20,14 +20,14 @@ Three facts carry the argument.
 2. Only part of that stress pushes along a slip system. The share is the Schmid factor, $m = \cos\phi\cos\lambda$; for silicon's {111}<110> slip systems it is at most about 0.41 under the edge hoop stress.
 3. Slip starts when the resolved shear stress $\tau = m\,\sigma$ reaches the critical resolved shear stress (CRSS) of silicon at that temperature. CRSS falls as temperature rises.
 
-A 1986 study of 150 mm silicon epitaxy put the critical shear stress at about 6 MPa between 1100 and 1250 °C and about 9 MPa at 930 °C.
+A 1986 study of 150 mm silicon epitaxy [@akiyama1986slip] put the critical shear stress at about 6 MPa between 1100 and 1250 °C and about 9 MPa at 930 °C.
 
 *Lesson: slip risk is a ratio, applied stress over a temperature-dependent limit.*
 
 ## A worked example
 
 ::: {.callout-note title="About the numbers"}
-**Published values:** the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from the 1986 *Japanese Journal of Applied Physics* study; the Schmid factor of about 0.41 for silicon's slip systems; handbook values of $\alpha$ and $E$ for silicon.
+**Published values:** the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from Akiyama et al. [@akiyama1986slip]; the Schmid factor of about 0.41 for silicon's slip systems; handbook values of $\alpha$ and $E$ for silicon.
 
 **Illustrative values:** the idealized parabolic temperature profile and the free, unsupported wafer. Real wafers sit on supports and have non-parabolic profiles, so the result is an order-of-magnitude estimate. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
@@ -81,7 +81,7 @@ These are order-of-magnitude figures. $\alpha$ and $E$ change with temperature, 
 
 The 50 K figure is a ceiling for an ideal, free wafer. Production wafers spend their margin in four places:
 
-- **Gravity and contact.** A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge.
+- **Gravity and contact.** A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge [@wang2003stress].
 - **Edge condition.** Chips and micro-damage at the bevel act as dislocation sources, so slip can start below the bulk CRSS.
 - **Crystal chemistry.** Interstitial oxygen and oxygen precipitates (@sec-two-answers) pin or release dislocations, so the effective limit varies from one crystal to the next.
 - **Transients.** Ramp-up and cool-down often create steeper gradients than the steady-state step the recipe is tuned for.
@@ -130,7 +130,4 @@ More than once, a chamber that matched on peak temperature still produced slip, 
 4. Explain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.
 5. (Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?
 
-**Sources and further reading**
-
-- "Critical Radial Temperature Gradient Inducing Slip Dislocations in Silicon Epitaxy Using Dual Heating of the Two Surfaces of a Wafer," *Japanese Journal of Applied Physics* 25, 1619 (1986).
-- D. Carlson, "Stress and Defect Generation in Si Epitaxy," *MRS Online Proceedings Library* 795, U5.12 (2003).
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026slip].
