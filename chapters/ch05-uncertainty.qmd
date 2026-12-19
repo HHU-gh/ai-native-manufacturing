@@ -1,5 +1,222 @@
 # Uncertainty: what a number really says {#sec-uncertainty}
 
-::: {.callout-note}
-**Coming soon.** Measurement uncertainty, gauge studies and tool matching, and how uncertainty should travel into AI models. New chapter.
+> **Opening question.** A metrology tool reports BOW = 12.4 µm. How much of that number is the wafer, how much is the tool, and what happens when an AI model is trained on thousands of such numbers?
+
+**Why it matters.** Every model in this book learns from measurements. If part of what it learns is the noise of the gauge, or the offset between two tools, it will be confidently wrong in ways no amount of data can fix. Uncertainty is not a footnote to a measurement. It is part of the measurement, and it sets a hard limit on what any model built from it can achieve.
+
+## A measurement is an estimate
+
+Metrology has a precise vocabulary for this. The **measurand** is the quantity we intend to measure, such as the BOW of one wafer under defined conditions. The **measured value** is the tool's estimate of it. The **measurement uncertainty** is a parameter that characterizes the spread of values that could reasonably be attributed to the measurand [@jcgm2012vim]. The *Guide to the Expression of Uncertainty in Measurement* (GUM) sets out how to evaluate it: list every source, estimate each as a standard uncertainty, either from repeated observations (Type A) or from other information such as calibration certificates and specifications (Type B), and combine them [@jcgm2008gum].
+
+For a wafer geometry tool, typical sources include:
+
+- **repeatability:** the same wafer, loaded again on the same tool, gives a slightly different value;
+- **reproducibility:** a second tool, or the same tool after a service, gives a different value again;
+- **method:** reference plane, edge exclusion, filtering and fitting choices change what the number means (@sec-two-answers);
+- **the wafer itself:** gravity sag, chucking, temperature and the time since the last process step.
+
+The result is reported as a value with an uncertainty, for example BOW = 12.4 µm ± 1.2 µm (expanded uncertainty, coverage factor k = 2). The second number tells a reader, or a model, how much of the first number to believe.
+
+*Lesson: a measured value without its uncertainty is half a measurement.*
+
+## Gauge studies: how much of the spread is the tool?
+
+Manufacturing uses a practical shortcut to the full uncertainty budget: the gauge repeatability and reproducibility (gauge R&R) study. A set of parts that spans the process range is measured several times, by several tools or operators, and the total observed variation is split into parts by analysis of variance [@montgomery2019sqc; @aiag2010msa]:
+
+$$
+\sigma^2_{\text{observed}} = \sigma^2_{\text{part}} + \underbrace{\sigma^2_{\text{repeatability}} + \sigma^2_{\text{reproducibility}}}_{\sigma^2_{\text{GRR}}}.
+$$
+
+Two ratios summarize the result. The **precision-to-tolerance ratio** compares the gauge spread with the specification width, P/T = 6σ~GRR~/(USL − LSL). The **%GRR** compares it with the total observed variation. A common industry guideline treats values below 10% as acceptable, 10 to 30% as conditionally acceptable depending on the application, and above 30% as unacceptable [@aiag2010msa]. The **number of distinct categories**, ndc = 1.41 σ~part~/σ~GRR~, estimates how many groups of parts the gauge can reliably tell apart; at least 5 is the usual requirement [@aiag2010msa].
+
+The two ratios answer different questions. P/T asks whether the gauge can sort good wafers from bad against a specification. %GRR asks whether it can see the process vary. A gauge can pass the first and fail the second, and the second is the one that matters for AI, because a model learns from variation, not from pass or fail.
+
+## A worked example: three questions about one tool
+
+::: {.callout-note title="About the numbers"}
+**Illustrative values:** the wafer-to-wafer spread, repeatability, tool offset and the downstream relationship below are chosen for demonstration and a clear understanding of the method; they are not experimental results. The acceptance guidelines (10% and 30% for %GRR, ndc ≥ 5) are those published in the AIAG MSA reference manual [@aiag2010msa], and the BOW specification of ±40 µm is a typical customer limit used for illustration.
 :::
+
+Take a fleet of two BOW tools, A and B. We ask three questions: is the gauge good enough, what does its noise do to a model, and should tool B be corrected to tool A?
+
+### 1. The gauge study
+
+Ten wafers spanning the process range are each measured three times on each tool.
+
+```{python}
+#| label: tbl-grr
+#| tbl-cap: "Illustrative gauge R&R for BOW: 10 wafers, 2 tools, 3 repeats, analyzed by two-way ANOVA."
+import numpy as np, pandas as pd
+
+rng = np.random.default_rng(5)
+n_w, n_t, n_r = 10, 2, 3
+true_bow = rng.normal(10, 4.0, n_w)            # wafer-to-wafer spread, um
+tool_off = np.array([0.0, 1.2])                # tool B reads 1.2 um higher
+sd_rep = 0.6                                   # repeatability, um
+y = (true_bow[:, None, None] + tool_off[None, :, None]
+     + rng.normal(0, sd_rep, (n_w, n_t, n_r)))
+
+# Two-way crossed ANOVA (wafer x tool) with replication
+gm = y.mean()
+mw, mt, mwt = y.mean(axis=(1, 2)), y.mean(axis=(0, 2)), y.mean(axis=2)
+ss_w = n_t * n_r * ((mw - gm) ** 2).sum()
+ss_t = n_w * n_r * ((mt - gm) ** 2).sum()
+ss_wt = n_r * ((mwt - mw[:, None] - mt[None, :] + gm) ** 2).sum()
+ss_e = ((y - mwt[:, :, None]) ** 2).sum()
+ms_w, ms_t = ss_w / (n_w - 1), ss_t / (n_t - 1)
+ms_wt = ss_wt / ((n_w - 1) * (n_t - 1))
+ms_e = ss_e / (n_w * n_t * (n_r - 1))
+
+v_rep = ms_e
+v_wt = max((ms_wt - ms_e) / n_r, 0)
+v_tool = max((ms_t - ms_wt) / (n_w * n_r), 0)
+v_part = max((ms_w - ms_wt) / (n_t * n_r), 0)
+v_grr = v_rep + v_tool + v_wt
+v_tot = v_grr + v_part
+
+sd = lambda v: np.sqrt(v)
+rows = [
+    ("Repeatability", sd(v_rep)),
+    ("Reproducibility (tool + interaction)", sd(v_tool + v_wt)),
+    ("Gauge R&R", sd(v_grr)),
+    ("Wafer-to-wafer", sd(v_part)),
+    ("Total observed", sd(v_tot)),
+]
+tbl = pd.DataFrame(rows, columns=["Source", "Std. dev. (µm)"])
+tbl["% of total variation"] = 100 * tbl["Std. dev. (µm)"] / sd(v_tot)
+tbl.style.hide(axis="index").format(precision=2)
+```
+
+```{python}
+#| echo: false
+pt = 100 * 6 * sd(v_grr) / 80
+grr_pct = 100 * sd(v_grr) / sd(v_tot)
+ndc = 1.41 * sd(v_part) / sd(v_grr)
+print(f"P/T = {pt:.1f}%   %GRR = {grr_pct:.1f}%   ndc = {ndc:.1f}")
+```
+
+Against a ±40 µm specification, P/T is small: the gauge sorts good from bad easily. Against the process spread, %GRR is about 26%, in the conditional band, and the larger part of it comes from the offset between the two tools, not from repeatability. The ndc of about 5 is at the edge of what the guideline accepts. For a pass-or-fail decision this tool fleet is fine. As a source of training data, it needs attention: a model that mixes readings from A and B will learn part of the tool difference as if it were the process.
+
+*Lesson: a gauge good enough for the specification may not be good enough for a model.*
+
+### 2. What noise does to a model
+
+Now suppose an AI model uses measured BOW after epi to predict a downstream quantity (here, an overlay-related distortion at the customer, in arbitrary units) with a true linear sensitivity of 0.50 per µm. What happens to the learned sensitivity as gauge noise grows?
+
+```{python}
+#| label: fig-attenuation
+#| fig-cap: "Illustrative simulation: noise in the input measurement shrinks the slope a model learns (left); noise in the label sets a floor under the error any model can reach (right)."
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(11)
+n, beta, sd_x = 2000, 0.50, 4.0
+x_true = rng.normal(10, sd_x, n)
+y_true = beta * x_true
+noise = np.linspace(0, 4, 17)
+
+slopes, theory = [], []
+for s in noise:                                   # noise on the input X
+    x_meas = x_true + rng.normal(0, s, n)
+    y_obs = y_true + rng.normal(0, 0.3, n)
+    slopes.append(np.polyfit(x_meas, y_obs, 1)[0])
+    theory.append(beta * sd_x**2 / (sd_x**2 + s**2))
+
+floors = []
+for s in noise:                                   # noise on the label Y
+    y_meas = y_true + rng.normal(0, s, n)
+    resid = y_meas - y_true                       # even the perfect model
+    floors.append(np.sqrt(np.mean(resid**2)))
+
+fig, ax = plt.subplots(1, 2, figsize=(8, 3.2))
+ax[0].plot(noise, slopes, "o", label="learned slope")
+ax[0].plot(noise, theory, "-", label=r"$\beta\,\sigma_x^2/(\sigma_x^2+\sigma_u^2)$")
+ax[0].axhline(beta, ls=":", c="gray"); ax[0].set_ylim(0, 0.6)
+ax[0].set_xlabel("gauge noise on input BOW (µm)"); ax[0].set_ylabel("learned sensitivity")
+ax[0].legend(fontsize=8)
+ax[1].plot(noise, floors, "o-")
+ax[1].set_xlabel("gauge noise on label (units)"); ax[1].set_ylabel("RMSE of a perfect model")
+fig.tight_layout(); plt.show()
+```
+
+The left panel shows a classic result from measurement-error statistics: noise in an input does not just add scatter, it biases the fitted slope toward zero by the reliability ratio σ~x~²/(σ~x~² + σ~u~²) [@fuller1987measurement]. With the gauge R&R of the example (σ~GRR~ ≈ 1.0 µm against a process spread of about 4 µm), the learned sensitivity is about 7% too small. Collecting more data does not fix this; the bias stays, it just becomes more precise. A model used to decide a correction will then under-correct, every time.
+
+The right panel shows the other side. Noise in the *label* does not bias the slope, but it puts a floor under the error. Even a perfect model cannot score better than the gauge that measured its validation data. A validation error below the label's repeatability is not a triumph; it is a sign of leakage or overfitting.
+
+*Lesson: input noise makes a model timid; label noise makes its score dishonest. Both are fixed at the gauge, not in the algorithm.*
+
+### 3. Tool matching: should B be corrected to A?
+
+Thirty wafers from a routine week, which cover a narrower range than the gauge-study set, are measured once on each tool. Because both tools have error, ordinary least squares, which assumes the x-axis is exact, underestimates the slope. Deming regression, which allows error in both variables, is the appropriate fit when the ratio of the two error variances is known from the gauge study [@deming1943adjustment].
+
+```{python}
+#| label: tbl-matching
+#| tbl-cap: "Illustrative tool matching: 30 wafers measured on tools A and B. Ordinary least squares understates the slope; Deming regression recovers it."
+rng = np.random.default_rng(23)
+w = rng.normal(10, 1.5, 30)
+a = w + rng.normal(0, 0.6, 30)
+b = 1.2 + 1.00 * w + rng.normal(0, 0.6, 30)
+
+def deming(x, y, lam=1.0):
+    mx, my = x.mean(), y.mean()
+    sxx, syy = ((x - mx)**2).mean(), ((y - my)**2).mean()
+    sxy = ((x - mx) * (y - my)).mean()
+    slope = (syy - lam*sxx + np.sqrt((syy - lam*sxx)**2 + 4*lam*sxy**2)) / (2*sxy)
+    return slope, my - slope * mx
+
+s_ols, i_ols = np.polyfit(a, b, 1)
+s_dem, i_dem = deming(a, b)
+d = b - a
+off, se = d.mean(), d.std(ddof=1) / np.sqrt(len(d))
+pd.DataFrame([
+    ("True relationship", 1.00, 1.20),
+    ("Ordinary least squares", s_ols, i_ols),
+    ("Deming regression", s_dem, i_dem),
+    ("Mean difference B − A", np.nan, off),
+], columns=["Fit", "Slope", "Offset (µm)"]).style.hide(axis="index").format(precision=2, na_rep="–")
+```
+
+```{python}
+#| echo: false
+print(f"Mean offset {off:.2f} um, 95% interval ±{1.96*se:.2f} um")
+```
+
+Ordinary least squares reports a slope of 0.80 and an offset of 3.1 µm, which would suggest that the tools disagree more at one end of the range than the other. That is an artifact: the narrow range and the noise on tool A shrink the slope, exactly as in the attenuation example. Deming regression gives a slope consistent with 1, so the tools differ by a constant offset of about 1.2 µm, well outside its own uncertainty. A correction of tool B by that offset is justified, on three conditions: the offset is stable over time (check it on a reference wafer at every calibration), it is the same across the range (the slope test above), and the correction is recorded, so that every corrected value carries the information that it was corrected and by how much. A correction applied silently is a new method that nobody knows about (@sec-two-answers).
+
+*Lesson: correct a tool only when the difference is stable, explained and recorded.*
+
+Whenever a result surprised me, my first step was to measure the same wafer again, on another tool if I could.
+
+## How uncertainty should travel into AI models
+
+The three examples point to one design principle: uncertainty is data, and it should travel with the measurement into every model.
+
+1. **Store the uncertainty and the method with each value.** Tool, recipe, reference plane, edge exclusion, calibration state and the gauge study that applies (@sec-measurement).
+2. **Check gauge capability against the process spread, not only the specification,** before using a measurement as a model input or label.
+3. **Match or label tools.** Either correct tools to a common reference with a recorded, stable correction, or give the model the tool identity so it does not mistake a tool offset for a process change.
+4. **Correct for attenuation** where a model's sensitivity drives a correction: use errors-in-variables methods, or average repeated measurements on the training set to raise the reliability ratio.
+5. **Never accept a validation error below the label's repeatability** without finding out why.
+6. **Report predictions with uncertainty,** combining model uncertainty and measurement uncertainty, so that a decision rule can take both into account (@sec-decision-authority).
+
+## What this means for an AI-native fab
+
+- **Gauge studies are training-data qualification.** Run them for the process spread a model will see, and repeat them after every tool service.
+- **Tool identity is a feature** until tools are matched and the matching is recorded.
+- **A model's ceiling is set by the gauge.** Budget for better measurement before budgeting for a bigger model.
+- **Uncertainty belongs in the data model,** not in a separate report that nobody joins to the data.
+
+## Lessons
+
+- A measured value without its uncertainty is half a measurement.
+- A gauge good enough for the specification may not be good enough for a model.
+- Input noise makes a model timid; label noise makes its score dishonest.
+- Correct a tool only when the difference is stable, explained and recorded.
+
+## For the classroom
+
+**Exercises**
+
+1. In the gauge study, set the tool offset to zero and rerun. How do %GRR and ndc change, and what does that say about where to spend improvement effort?
+2. Using the reliability ratio, how many repeated measurements per wafer would you need to bring the attenuation of the learned sensitivity below 2%?
+3. A virtual metrology model reports a validation RMSE of 0.4 µm for a label measured with a repeatability of 0.6 µm. List three possible explanations.
+4. Explain why ordinary least squares understates the slope in tool matching, and when the difference matters in practice.
+5. (Discussion) Should an AI model be given the tool identity as an input, or should tools always be matched first? Argue both sides.
