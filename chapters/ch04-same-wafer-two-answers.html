@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -406,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>How many vacancies there are.</strong> Vacancies, empty sites in the crystal lattice, make it much easier for oxygen clusters to start. Their number depends on how the crystal was grown and cooled, so it changes along the ingot and across the wafer.</li>
 <li><strong>The thermal history.</strong> Clusters start (nucleate) at moderate temperatures, roughly 650 to 800 °C, and grow at higher ones. Clusters too small to survive a hot step dissolve again.</li>
 </ul>
-<p>Wafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster’s “magic denuded zone” work showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.</p>
+<p>Wafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster’s “magic denuded zone” work <span class="citation" data-cites="falster1998mdz"><a href="#ref-falster1998mdz" role="doc-biblioref">[1]</a></span> showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.</p>
 <p><em>Lesson: BMD density is not a fixed property of a wafer. It is a record of its history.</em></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -434,13 +454,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Published values:</strong> that preferential etching has been found to give higher BMD densities than laser scattering tomography on the same Czochralski wafers (the <em>Solid State Phenomena</em> comparison listed in the sources); the nucleation temperature range of roughly 650 to 800 °C.</p>
+<p><strong>Published values:</strong> that preferential etching has been found to give higher BMD densities than laser scattering tomography on the same Czochralski wafers <span class="citation" data-cites="pellowska2010etch"><a href="#ref-pellowska2010etch" role="doc-biblioref">[2]</a></span>; the nucleation temperature range of roughly 650 to 800 °C.</p>
 <p><strong>Illustrative values:</strong> the etch-to-LST ratio of 1.6, the oxygen levels, the BMD law, the number of wafers and reference wafers, and the scatter. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
 <p>Imagine a fab that wants an AI model to predict BMD density, so it can flag wafers whose gettering may be too weak before they enter a long process. It has 240 wafers from three positions along several ingots, two anneal recipes, and BMD measurements taken over six months.</p>
 <p>The first model looks excellent in testing. Then, from month four, its predictions are suddenly about 40 percent too low. The team suspects a crystal growth change and opens an investigation.</p>
-<p>The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities. In our illustrative fab, etch reports about 1.6 times the LST value.</p>
+<p>The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities <span class="citation" data-cites="pellowska2010etch"><a href="#ref-pellowska2010etch" role="doc-biblioref">[2]</a></span>. In our illustrative fab, etch reports about 1.6 times the LST value.</p>
 <div id="cell-fig-drift" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
@@ -530,27 +550,27 @@ Table&nbsp;4.1: Illustrative data: model error before and after recording the me
 <style type="text/css">
 </style>
 
-<div id="T_018c1" class="quarto-float quarto-figure quarto-figure-center anchored" data-quarto-postprocess="true">
+<div id="T_a946c" class="quarto-float quarto-figure quarto-figure-center anchored" data-quarto-postprocess="true">
 <figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="T_018c1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="T_a946c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Bridge factor etch/LST = 1.59 ± 0.06
 </figcaption>
-<div aria-describedby="T_018c1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table id="T_018c1" class="caption-top table table-sm table-striped small">
+<div aria-describedby="T_a946c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table id="T_a946c" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_018c1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Comparison</th>
-<th id="T_018c1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Mean error (%)</th>
+<th id="T_a946c_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Comparison</th>
+<th id="T_a946c_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Mean error (%)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_018c1_row0_col0" class="data row0 col0">Model vs raw labels (months 4-6)</td>
-<td id="T_018c1_row0_col1" class="data row0 col1">39.2</td>
+<td id="T_a946c_row0_col0" class="data row0 col0">Model vs raw labels (months 4-6)</td>
+<td id="T_a946c_row0_col1" class="data row0 col1">39.2</td>
 </tr>
 <tr class="even">
-<td id="T_018c1_row1_col0" class="data row1 col0">Model vs harmonized labels (months 4-6)</td>
-<td id="T_018c1_row1_col1" class="data row1 col1">9.9</td>
+<td id="T_a946c_row1_col0" class="data row1 col0">Model vs harmonized labels (months 4-6)</td>
+<td id="T_a946c_row1_col1" class="data row1 col1">9.9</td>
 </tr>
 </tbody>
 </table>
@@ -593,16 +613,27 @@ Table&nbsp;4.1: Illustrative data: model error before and after recording the me
 <li>Design a data record for one BMD measurement that would let a model use it safely: list every field you would store.</li>
 <li>(Discussion) A reader asked whether physics-informed AI could combine both methods, the precipitation physics and each instrument’s detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.</li>
 </ol>
-<p><strong>Sources and further reading</strong></p>
-<ul>
-<li>R. Falster, “The Engineering of Silicon Wafer Material Properties Through Vacancy Concentration Profile Control and the Achievement of Ideal Oxygen Precipitation Behavior,” <em>MRS Proceedings</em> (1998). <a href="https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/engineering-of-silicon-wafer-material-properties-through-vacancy-concentration-profile-control-and-the-achievement-of-ideal-oxygen-precipitation-behavior/8D3B78915ECE2380E8F2A0D99A6836CF" class="uri">https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/engineering-of-silicon-wafer-material-properties-through-vacancy-concentration-profile-control-and-the-achievement-of-ideal-oxygen-precipitation-behavior/8D3B78915ECE2380E8F2A0D99A6836CF</a></li>
-<li>“Delineation of Microdefects in Silicon Substrates by Chromium-Free Preferential Etching Solutions and Laser Scattering Tomography,” <em>Solid State Phenomena</em> 156–158 (2010). <a href="https://www.scientific.net/SSP.156-158.443" class="uri">https://www.scientific.net/SSP.156-158.443</a></li>
-<li>V. Lindroos, M. Tilli, A. Lehto, T. Motooka (eds.), <em>Handbook of Silicon Based MEMS Materials and Technologies</em> (2010), Section 21.2 “Measuring Bulk Microdefects”.</li>
-</ul>
+<p><strong>Further reading</strong></p>
+<p>For measurement methods for bulk microdefects, see the handbook by Lindroos et al. <span class="citation" data-cites="lindroos2010mems"><a href="#ref-lindroos2010mems" role="doc-biblioref">[3]</a></span>.</p>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026samewafer"><a href="#ref-hu2026samewafer" role="doc-biblioref">[4]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-falster1998mdz" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">R. Falster, D. Gambaro, M. Olmo, M. Cornara, and H. Korb, <span>“The engineering of silicon wafer material properties through vacancy concentration profile control and the achievement of ideal oxygen precipitation behavior,”</span> in <em><span>MRS Proceedings</span></em>, 1998, p. 27. doi: <a href="https://doi.org/10.1557/PROC-510-27">10.1557/PROC-510-27</a>.</div>
+</div>
+<div id="ref-pellowska2010etch" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. Pellowska, D. Possner, D. Kot, G. Kissinger, and B. O. Kolbesen, <span>“Delineation of microdefects in silicon substrates by chromium-free preferential etching solutions and laser scattering tomography,”</span> <em>Solid State Phenomena</em>, vol. 156–158, pp. 443–448, 2010, doi: <a href="https://doi.org/10.4028/www.scientific.net/SSP.156-158.443">10.4028/www.scientific.net/SSP.156-158.443</a>.</div>
+</div>
+<div id="ref-lindroos2010mems" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">V. Lindroos, M. Tilli, A. Lehto, and T. Motooka, Eds., <em><span class="nocase">Handbook of Silicon Based MEMS Materials and Technologies</span></em>. Norwich, NY, USA: William Andrew, 2010.</div>
+</div>
+<div id="ref-hu2026samewafer" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">H. Hu, <span>“Same wafer, two answers: What oxygen precipitates teach <span>AI</span> about labels,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Dec. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/same-wafer-two-answers-what-oxygen-precipitates-teach-hiroshi-hu--9ta2c/">https://www.linkedin.com/pulse/same-wafer-two-answers-what-oxygen-precipitates-teach-hiroshi-hu--9ta2c/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1167,7 +1198,7 @@ Table&nbsp;4.1: Illustrative data: model error before and after recording the me
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**How many vacancies there are.** Vacancies, empty sites in the crystal lattice, make it much easier for oxygen clusters to start. Their number depends on how the crystal was grown and cooled, so it changes along the ingot and across the wafer.</span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The thermal history.** Clusters start (nucleate) at moderate temperatures, roughly 650 to 800 °C, and grow at higher ones. Clusters too small to survive a hot step dissolve again.</span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>Wafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster's "magic denuded zone" work showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>Wafer makers learned to write the pattern deliberately. A short, very hot anneal with fast cooling can leave a vacancy profile that is high in the middle of the wafer and low near the surfaces. Robert Falster's "magic denuded zone" work <span class="co">[</span><span class="ot">@falster1998mdz</span><span class="co">]</span> showed that this profile acts as a template: when the wafer later enters a furnace, BMDs form where vacancies are high and not where they are low.</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>*Lesson: BMD density is not a fixed property of a wafer. It is a record of its history.*</span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
@@ -1178,7 +1209,7 @@ Table&nbsp;4.1: Illustrative data: model error before and after recording the me
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: the drift that was not there</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Published values:** that preferential etching has been found to give higher BMD densities than laser scattering tomography on the same Czochralski wafers (the *Solid State Phenomena* comparison listed in the sources); the nucleation temperature range of roughly 650 to 800 °C.</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Published values:** that preferential etching has been found to give higher BMD densities than laser scattering tomography on the same Czochralski wafers <span class="co">[</span><span class="ot">@pellowska2010etch</span><span class="co">]</span>; the nucleation temperature range of roughly 650 to 800 °C.</span>
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the etch-to-LST ratio of 1.6, the oxygen levels, the BMD law, the number of wafers and reference wafers, and the scatter. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -1187,7 +1218,7 @@ Table&nbsp;4.1: Illustrative data: model error before and after recording the me
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>The first model looks excellent in testing. Then, from month four, its predictions are suddenly about 40 percent too low. The team suspects a crystal growth change and opens an investigation.</span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities. In our illustrative fab, etch reports about 1.6 times the LST value.</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities <span class="co">[</span><span class="ot">@pellowska2010etch</span><span class="co">]</span>. In our illustrative fab, etch reports about 1.6 times the LST value.</span>
 <span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-drift</span></span>
@@ -1292,11 +1323,11 @@ Table&nbsp;4.1: Illustrative data: model error before and after recording the me
 <span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Design a data record for one BMD measurement that would let a model use it safely: list every field you would store.</span>
 <span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) A reader asked whether physics-informed AI could combine both methods, the precipitation physics and each instrument's detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.</span>
 <span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>**Further reading**</span>
 <span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>R. Falster, "The Engineering of Silicon Wafer Material Properties Through Vacancy Concentration Profile Control and the Achievement of Ideal Oxygen Precipitation Behavior," *MRS Proceedings* (1998). <span class="ot">&lt;https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/engineering-of-silicon-wafer-material-properties-through-vacancy-concentration-profile-control-and-the-achievement-of-ideal-oxygen-precipitation-behavior/8D3B78915ECE2380E8F2A0D99A6836CF&gt;</span></span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>"Delineation of Microdefects in Silicon Substrates by Chromium-Free Preferential Etching Solutions and Laser Scattering Tomography," *Solid State Phenomena* 156–158 (2010). <span class="ot">&lt;https://www.scientific.net/SSP.156-158.443&gt;</span></span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>V. Lindroos, M. Tilli, A. Lehto, T. Motooka (eds.), *Handbook of Silicon Based MEMS Materials and Technologies* (2010), Section 21.2 "Measuring Bulk Microdefects".</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>For measurement methods for bulk microdefects, see the handbook by Lindroos et al. <span class="co">[</span><span class="ot">@lindroos2010mems</span><span class="co">]</span>.</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026samewafer</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

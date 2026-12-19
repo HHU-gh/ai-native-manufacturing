@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -433,14 +453,14 @@ window.Quarto = {
 <h2 data-number="2.2" class="anchored" data-anchor-id="why-ai-chips-depend-on-it"><span class="header-section-number">2.2</span> Why AI chips depend on it</h2>
 <p>A raw wafer, sliced from a large crystal grown from molten silicon, carries tiny imperfections from the way it was made: oxygen picked up from the crucible, clusters of missing atoms, and traces of the growth process (<a href="ch04-same-wafer-two-answers.html" class="quarto-xref"><span>Chapter 4</span></a>). For simple chips that is fine. For a leading-edge AI processor, with tens of billions of transistors on one chip, it is not.</p>
 <p>Growing an epi layer gives the chip a purer, more uniform starting point. Engineers can set its thickness and electrical properties to a tight recipe, independent of the crystal underneath. The heavily doped substrate below can still do useful work, for example helping to trap metal contamination away from the devices.</p>
-<p>This is why the industry association SEMI attributes the 2026 growth in silicon wafer shipments largely to AI-related demand for advanced epitaxial wafers for leading-edge logic.</p>
+<p>This is why the industry association SEMI attributes the 2026 growth in silicon wafer shipments largely to AI-related demand for advanced epitaxial wafers for leading-edge logic <span class="citation" data-cites="semi2026wafer"><a href="#ref-semi2026wafer" role="doc-biblioref">[1]</a></span>.</p>
 <p><em>Lesson: the more demanding the chip, the more it relies on a layer most people never see.</em></p>
 </section>
 <section id="why-it-is-so-hard-to-get-right" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="why-it-is-so-hard-to-get-right"><span class="header-section-number">2.3</span> Why it is so hard to get right</h2>
 <p>Epi is grown in a reactor at temperatures above 1,000 °C, with silicon-carrying gases flowing over the wafer. Small changes in temperature, gas flow or timing leave traces that cannot be seen by eye:</p>
 <ul>
-<li><strong>Misfit.</strong> Dopant atoms such as boron are smaller than silicon atoms, so a heavily doped substrate has slightly tighter atomic spacing than the lightly doped layer grown on it. The first atoms of the layer are forced to match the substrate. As the layer thickens, the strain builds, and past a certain thickness it is released by misfit dislocations: lines of broken crystal along the boundary that can make transistors leak current.</li>
+<li><strong>Misfit.</strong> Dopant atoms such as boron are smaller than silicon atoms, so a heavily doped substrate has slightly tighter atomic spacing than the lightly doped layer grown on it. The first atoms of the layer are forced to match the substrate. As the layer thickens, the strain builds, and past a certain thickness it is released by misfit dislocations: lines of broken crystal along the boundary that can make transistors leak current <span class="citation" data-cites="lin1988stress chiou1996dislocations"><a href="#ref-lin1988stress" role="doc-biblioref">[2]</a>, <a href="#ref-chiou1996dislocations" role="doc-biblioref">[3]</a></span>.</li>
 <li><strong>BOW.</strong> The same strain can bend the whole wafer slightly, a shape engineers call BOW, which makes it harder to print chip patterns accurately and to bond wafers together later (<a href="ch12-flatness-hybrid-bonding.html" class="quarto-xref"><span>Chapter 12</span></a>).</li>
 <li><strong>Dopant creep.</strong> At growth temperature, dopant from the substrate drifts up into the new layer, blurring the boundary between the two.</li>
 <li><strong>Uneven thickness.</strong> A layer slightly thicker at the center than at the edge means chips from different parts of the wafer behave differently.</li>
@@ -456,7 +476,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Substitutional boron contracts the silicon lattice roughly in proportion to its concentration: the relative change in lattice spacing is about <span class="math inline">\(\Delta a / a \approx -\beta N\)</span>, with <span class="math inline">\(\beta \approx 5.2\times10^{-24}\)</span> cm³ per atom, measured on boron-doped epitaxial layers by Holloway and McCarthy. At <span class="math inline">\(N = 10^{19}\)</span> cm⁻³ the mismatch is about <span class="math inline">\(5\times10^{-5}\)</span>; at <span class="math inline">\(10^{20}\)</span> cm⁻³ it is about <span class="math inline">\(5\times10^{-4}\)</span>. That looks tiny, but over a 300 mm wafer and a layer several micrometers thick it is enough to bow the wafer measurably and, past a critical thickness, to nucleate misfit dislocations at the interface. Dopant out-diffusion from the substrate is the second constraint: it sets a lower limit on how sharp the transition between substrate and layer can be for a given thermal budget.</p>
+<p>Substitutional boron contracts the silicon lattice roughly in proportion to its concentration: the relative change in lattice spacing is about <span class="math inline">\(\Delta a / a \approx -\beta N\)</span>, with <span class="math inline">\(\beta \approx 5.2\times10^{-24}\)</span> cm³ per atom, measured on boron-doped epitaxial layers by Holloway and McCarthy <span class="citation" data-cites="holloway1993boron"><a href="#ref-holloway1993boron" role="doc-biblioref">[4]</a></span>. At <span class="math inline">\(N = 10^{19}\)</span> cm⁻³ the mismatch is about <span class="math inline">\(5\times10^{-5}\)</span>; at <span class="math inline">\(10^{20}\)</span> cm⁻³ it is about <span class="math inline">\(5\times10^{-4}\)</span>. That looks tiny, but over a 300 mm wafer and a layer several micrometers thick it is enough to bow the wafer measurably and, past a critical thickness, to nucleate misfit dislocations at the interface. Dopant out-diffusion from the substrate is the second constraint: it sets a lower limit on how sharp the transition between substrate and layer can be for a given thermal budget.</p>
 </div>
 </div>
 <p>The real problem is timing. Many of these flaws show up weeks later, when the finished chip fails a test. By then, hundreds of wafers may have gone through the same reactor.</p>
@@ -475,7 +495,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Published values:</strong> the boron lattice contraction coefficient in the note for engineers (Holloway and McCarthy, 1993); the EWMA monitor and its limits follow standard control-chart practice (Montgomery).</p>
+<p><strong>Published values:</strong> the boron lattice contraction coefficient in the note for engineers <span class="citation" data-cites="holloway1993boron"><a href="#ref-holloway1993boron" role="doc-biblioref">[4]</a></span>; the EWMA monitor and its limits follow standard control-chart practice <span class="citation" data-cites="montgomery2019sqc"><a href="#ref-montgomery2019sqc" role="doc-biblioref">[5]</a></span>.</p>
 <p><strong>Illustrative values:</strong> the target thickness (4.00 µm), the ±3 percent specification, the wafer-to-wafer scatter (0.025 µm) and the drift rate (0.0006 µm per wafer). They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
@@ -484,7 +504,7 @@ window.Quarto = {
 <ul>
 <li><strong>Specification limit:</strong> act only when a wafer is out of specification.</li>
 <li><strong>Classic control chart:</strong> act when a single wafer falls outside three standard deviations of normal scatter.</li>
-<li><strong>Trend-aware monitor:</strong> an exponentially weighted moving average (EWMA), which gives recent wafers more weight and so responds to a small, steady drift. It stands in for the simplest kind of model that watches every measurement.</li>
+<li><strong>Trend-aware monitor:</strong> an exponentially weighted moving average (EWMA), which gives recent wafers more weight and so responds to a small, steady drift <span class="citation" data-cites="montgomery2019sqc"><a href="#ref-montgomery2019sqc" role="doc-biblioref">[5]</a></span>. It stands in for the simplest kind of model that watches every measurement.</li>
 </ul>
 <div id="cell-fig-epi-drift" class="cell" data-execution_count="1">
 <details class="code-fold">
@@ -568,7 +588,7 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 </section>
 <section id="why-this-matters-beyond-the-fab" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="why-this-matters-beyond-the-fab"><span class="header-section-number">2.6</span> Why this matters beyond the fab</h2>
-<p>Demand for AI chips is putting pressure on the whole supply chain, right down to the wafer. TrendForce reported in September 2026 that new long-term contract prices for 300 mm wafers, epi wafers included, could rise substantially in 2027. When a material becomes more expensive and harder to get, wasting it becomes more expensive too.</p>
+<p>Demand for AI chips is putting pressure on the whole supply chain, right down to the wafer. TrendForce reported in September 2026 that new long-term contract prices for 300 mm wafers, epi wafers included, could rise substantially in 2027 <span class="citation" data-cites="trendforce2026wafer"><a href="#ref-trendforce2026wafer" role="doc-biblioref">[6]</a></span>. When a material becomes more expensive and harder to get, wasting it becomes more expensive too.</p>
 <p>For leaders and investors, the message is simple. The race in AI hardware is not only about chip design. It is also about how well the industry controls the earliest, least visible steps of manufacturing, and how quickly it learns from them.</p>
 <p><em>Lesson: the next gains in AI hardware may come from the bottom of the stack, not the top.</em></p>
 </section>
@@ -602,19 +622,30 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 <li>Change the EWMA weight <code>lam</code> from 0.2 to 0.05 and to 0.5. What do you gain and lose in each case?</li>
 <li>(Discussion) Which single measurement on an epi wafer would you choose as the earliest warning that a reactor is starting to drift, and what would you need to record with it?</li>
 </ol>
-<p><strong>Sources and further reading</strong></p>
-<ul>
-<li>SEMI, “SEMI Forecasts 11.8 Percent Growth in Silicon Wafer Shipments in 2026 with Record Highs Expected Through 2029,” press release, October 21, 2026. <a href="https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029" class="uri">https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029</a></li>
-<li>TrendForce, “12-inch Wafer Price Hikes Loom for 2027 as AI Demand Tightens Supply,” September 25, 2026. <a href="https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/" class="uri">https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/</a></li>
-<li>US Patent 4,769,689, “Stress relief in epitaxial wafers”: background on heavy boron doping contracting the substrate lattice and bowing p/p+ epi wafers. <a href="https://patents.google.com/patent/US4769689" class="uri">https://patents.google.com/patent/US4769689</a></li>
-<li>US Patent 5,553,566: background on misfit dislocations at the n-/n+ interface and dopant out-diffusion into the epi layer. <a href="https://patents.google.com/patent/US5553566" class="uri">https://patents.google.com/patent/US5553566</a></li>
-<li>H. Holloway and S. L. McCarthy, “Determination of the lattice contraction of boron-doped silicon,” <em>Journal of Applied Physics</em> 73, 103–111 (1993). <a href="https://doi.org/10.1063/1.353886" class="uri">https://doi.org/10.1063/1.353886</a></li>
-<li>D. C. Montgomery, <em>Introduction to Statistical Quality Control</em>, Wiley: for control charts and the EWMA monitor used in the worked example.</li>
-</ul>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-semi2026wafer" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">SEMI, <span>“<span>SEMI</span> forecasts 11.8 percent growth in silicon wafer shipments in 2026 with record highs expected through 2029.”</span> Accessed: Dec. 09, 2026. [Online]. Available: <a href="https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029">https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029</a></div>
+</div>
+<div id="ref-lin1988stress" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">W. Lin, <span>“Stress relief in epitaxial wafers,”</span> US 4,769,689, Sep. 06, 1988 Available: <a href="https://patents.google.com/patent/US4769689">https://patents.google.com/patent/US4769689</a></div>
+</div>
+<div id="ref-chiou1996dislocations" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H.-D. Chiou and G. J. Crabtree, <span>“Method of eliminating dislocations and lowering lattice strain for highly doped <span>N+</span> substrates,”</span> US 5,553,566, Sep. 10, 1996 Available: <a href="https://patents.google.com/patent/US5553566">https://patents.google.com/patent/US5553566</a></div>
+</div>
+<div id="ref-holloway1993boron" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">H. Holloway and S. L. McCarthy, <span>“Determination of the lattice contraction of boron-doped silicon,”</span> <em>Journal of Applied Physics</em>, vol. 73, no. 1, pp. 103–111, 1993, doi: <a href="https://doi.org/10.1063/1.353886">10.1063/1.353886</a>.</div>
+</div>
+<div id="ref-montgomery2019sqc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">D. C. Montgomery, <em><span class="nocase">Introduction to Statistical Quality Control</span></em>, 8th ed. Hoboken, NJ, USA: Wiley, 2019.</div>
+</div>
+<div id="ref-trendforce2026wafer" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">TrendForce, <span>“12-inch wafer price hikes loom for 2027 as <span>AI</span> demand tightens supply, with <span>LTAs</span> reportedly up 15–40%.”</span> Accessed: Dec. 09, 2026. [Online]. Available: <a href="https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/">https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1181,7 +1212,7 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>Growing an epi layer gives the chip a purer, more uniform starting point. Engineers can set its thickness and electrical properties to a tight recipe, independent of the crystal underneath. The heavily doped substrate below can still do useful work, for example helping to trap metal contamination away from the devices.</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>This is why the industry association SEMI attributes the 2026 growth in silicon wafer shipments largely to AI-related demand for advanced epitaxial wafers for leading-edge logic.</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>This is why the industry association SEMI attributes the 2026 growth in silicon wafer shipments largely to AI-related demand for advanced epitaxial wafers for leading-edge logic <span class="co">[</span><span class="ot">@semi2026wafer</span><span class="co">]</span>.</span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>*Lesson: the more demanding the chip, the more it relies on a layer most people never see.*</span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
@@ -1189,14 +1220,14 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>Epi is grown in a reactor at temperatures above 1,000 °C, with silicon-carrying gases flowing over the wafer. Small changes in temperature, gas flow or timing leave traces that cannot be seen by eye:</span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Misfit.** Dopant atoms such as boron are smaller than silicon atoms, so a heavily doped substrate has slightly tighter atomic spacing than the lightly doped layer grown on it. The first atoms of the layer are forced to match the substrate. As the layer thickens, the strain builds, and past a certain thickness it is released by misfit dislocations: lines of broken crystal along the boundary that can make transistors leak current.</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Misfit.** Dopant atoms such as boron are smaller than silicon atoms, so a heavily doped substrate has slightly tighter atomic spacing than the lightly doped layer grown on it. The first atoms of the layer are forced to match the substrate. As the layer thickens, the strain builds, and past a certain thickness it is released by misfit dislocations: lines of broken crystal along the boundary that can make transistors leak current <span class="co">[</span><span class="ot">@lin1988stress; @chiou1996dislocations</span><span class="co">]</span>.</span>
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**BOW.** The same strain can bend the whole wafer slightly, a shape engineers call BOW, which makes it harder to print chip patterns accurately and to bond wafers together later (@sec-flatness).</span>
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Dopant creep.** At growth temperature, dopant from the substrate drifts up into the new layer, blurring the boundary between the two.</span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Uneven thickness.** A layer slightly thicker at the center than at the edge means chips from different parts of the wafer behave differently.</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Slip.** Temperature differences across the wafer create stress that can make the crystal slide along its planes, leaving lines at the edge (@sec-slip).</span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Note for engineers"}</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>Substitutional boron contracts the silicon lattice roughly in proportion to its concentration: the relative change in lattice spacing is about $\Delta a / a \approx -\beta N$, with $\beta \approx 5.2\times10^{-24}$ cm³ per atom, measured on boron-doped epitaxial layers by Holloway and McCarthy. At $N = 10^{19}$ cm⁻³ the mismatch is about $5\times10^{-5}$; at $10^{20}$ cm⁻³ it is about $5\times10^{-4}$. That looks tiny, but over a 300 mm wafer and a layer several micrometers thick it is enough to bow the wafer measurably and, past a critical thickness, to nucleate misfit dislocations at the interface. Dopant out-diffusion from the substrate is the second constraint: it sets a lower limit on how sharp the transition between substrate and layer can be for a given thermal budget.</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>Substitutional boron contracts the silicon lattice roughly in proportion to its concentration: the relative change in lattice spacing is about $\Delta a / a \approx -\beta N$, with $\beta \approx 5.2\times10^{-24}$ cm³ per atom, measured on boron-doped epitaxial layers by Holloway and McCarthy <span class="co">[</span><span class="ot">@holloway1993boron</span><span class="co">]</span>. At $N = 10^{19}$ cm⁻³ the mismatch is about $5\times10^{-5}$; at $10^{20}$ cm⁻³ it is about $5\times10^{-4}$. That looks tiny, but over a 300 mm wafer and a layer several micrometers thick it is enough to bow the wafer measurably and, past a critical thickness, to nucleate misfit dislocations at the interface. Dopant out-diffusion from the substrate is the second constraint: it sets a lower limit on how sharp the transition between substrate and layer can be for a given thermal budget.</span>
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>The real problem is timing. Many of these flaws show up weeks later, when the finished chip fails a test. By then, hundreds of wafers may have gone through the same reactor.</span>
@@ -1208,7 +1239,7 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 <span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: seeing a drift before it crosses the line</span></span>
 <span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>**Published values:** the boron lattice contraction coefficient in the note for engineers (Holloway and McCarthy, 1993); the EWMA monitor and its limits follow standard control-chart practice (Montgomery).</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>**Published values:** the boron lattice contraction coefficient in the note for engineers <span class="co">[</span><span class="ot">@holloway1993boron</span><span class="co">]</span>; the EWMA monitor and its limits follow standard control-chart practice <span class="co">[</span><span class="ot">@montgomery2019sqc</span><span class="co">]</span>.</span>
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the target thickness (4.00 µm), the ±3 percent specification, the wafer-to-wafer scatter (0.025 µm) and the drift rate (0.0006 µm per wafer). They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
 <span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -1219,7 +1250,7 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 <span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Specification limit:** act only when a wafer is out of specification.</span>
 <span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Classic control chart:** act when a single wafer falls outside three standard deviations of normal scatter.</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Trend-aware monitor:** an exponentially weighted moving average (EWMA), which gives recent wafers more weight and so responds to a small, steady drift. It stands in for the simplest kind of model that watches every measurement.</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Trend-aware monitor:** an exponentially weighted moving average (EWMA), which gives recent wafers more weight and so responds to a small, steady drift <span class="co">[</span><span class="ot">@montgomery2019sqc</span><span class="co">]</span>. It stands in for the simplest kind of model that watches every measurement.</span>
 <span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
 <span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-epi-drift</span></span>
@@ -1290,7 +1321,7 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 <span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why this matters beyond the fab</span></span>
 <span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>Demand for AI chips is putting pressure on the whole supply chain, right down to the wafer. TrendForce reported in September 2026 that new long-term contract prices for 300 mm wafers, epi wafers included, could rise substantially in 2027. When a material becomes more expensive and harder to get, wasting it becomes more expensive too.</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>Demand for AI chips is putting pressure on the whole supply chain, right down to the wafer. TrendForce reported in September 2026 that new long-term contract prices for 300 mm wafers, epi wafers included, could rise substantially in 2027 <span class="co">[</span><span class="ot">@trendforce2026wafer</span><span class="co">]</span>. When a material becomes more expensive and harder to get, wasting it becomes more expensive too.</span>
 <span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>For leaders and investors, the message is simple. The race in AI hardware is not only about chip design. It is also about how well the industry controls the earliest, least visible steps of manufacturing, and how quickly it learns from them.</span>
 <span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a></span>
@@ -1321,15 +1352,6 @@ Specification limit          first alarm at wafer 276  (126 wafers after the dri
 <span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>In the worked example, halve the drift rate. How many wafers pass before each method raises its first alarm? Then double the normal scatter. Which method suffers most, and why?</span>
 <span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Change the EWMA weight <span class="in">`lam`</span> from 0.2 to 0.05 and to 0.5. What do you gain and lose in each case?</span>
 <span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Which single measurement on an epi wafer would you choose as the earliest warning that a reactor is starting to drift, and what would you need to record with it?</span>
-<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SEMI, "SEMI Forecasts 11.8 Percent Growth in Silicon Wafer Shipments in 2026 with Record Highs Expected Through 2029," press release, October 21, 2026. <span class="ot">&lt;https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029&gt;</span></span>
-<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>TrendForce, "12-inch Wafer Price Hikes Loom for 2027 as AI Demand Tightens Supply," September 25, 2026. <span class="ot">&lt;https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/&gt;</span></span>
-<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>US Patent 4,769,689, "Stress relief in epitaxial wafers": background on heavy boron doping contracting the substrate lattice and bowing p/p+ epi wafers. <span class="ot">&lt;https://patents.google.com/patent/US4769689&gt;</span></span>
-<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>US Patent 5,553,566: background on misfit dislocations at the n-/n+ interface and dopant out-diffusion into the epi layer. <span class="ot">&lt;https://patents.google.com/patent/US5553566&gt;</span></span>
-<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Holloway and S. L. McCarthy, "Determination of the lattice contraction of boron-doped silicon," *Journal of Applied Physics* 73, 103–111 (1993). <span class="ot">&lt;https://doi.org/10.1063/1.353886&gt;</span></span>
-<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>D. C. Montgomery, *Introduction to Statistical Quality Control*, Wiley: for control charts and the EWMA monitor used in the worked example.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

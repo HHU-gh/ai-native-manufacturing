@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -488,17 +508,17 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Published values:</strong> the boron lattice contraction coefficient <span class="math inline">\(\beta = 5.19\times10^{-24}\)</span> cm³ (Holloway and McCarthy, 1993); Stoney’s relation between film stress and curvature (Stoney, 1909); standard 300 mm wafer dimensions.</p>
+<p><strong>Published values:</strong> the boron lattice contraction coefficient <span class="math inline">\(\beta = 5.19\times10^{-24}\)</span> cm³ <span class="citation" data-cites="holloway1993boron"><a href="#ref-holloway1993boron" role="doc-biblioref">[1]</a></span>; Stoney’s relation between film stress and curvature <span class="citation" data-cites="stoney1909"><a href="#ref-stoney1909" role="doc-biblioref">[2]</a></span>; standard 300 mm wafer dimensions.</p>
 <p><strong>Illustrative values:</strong> the doping and thickness ranges of the 300 wafers, the amount of strain relaxation (up to 20 percent) and the measurement scatter (1.5 µm). Holloway and McCarthy observed relaxation only above about <span class="math inline">\(5\times10^{19}\)</span> cm⁻³ in 10 µm layers, so the relaxation in this example is an assumption for teaching, not a measured effect. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
 <p><a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a> explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.</p>
-<p>For a thin film on a much thicker substrate, Stoney’s equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius <span class="math inline">\(r\)</span> is approximately</p>
+<p>For a thin film on a much thicker substrate, Stoney’s equation links film stress to wafer curvature <span class="citation" data-cites="stoney1909"><a href="#ref-stoney1909" role="doc-biblioref">[2]</a></span>. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius <span class="math inline">\(r\)</span> is approximately</p>
 <p><span class="math display">\[
 \Delta\text{BOW} \approx \frac{3\,\varepsilon\,h_f\,r^2}{h_s^2},
 \]</span></p>
-<p>where <span class="math inline">\(\varepsilon\)</span> is the lattice mismatch, <span class="math inline">\(h_f\)</span> the epi thickness and <span class="math inline">\(h_s\)</span> the substrate thickness. With boron, <span class="math inline">\(\varepsilon \approx \beta N\)</span> (<a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a>), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.</p>
-<p>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at <span class="math inline">\(10^{19}\)</span> cm⁻³ gives a mismatch of about <span class="math inline">\(5\times10^{-5}\)</span> and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.</p>
+<p>where <span class="math inline">\(\varepsilon\)</span> is the lattice mismatch, <span class="math inline">\(h_f\)</span> the epi thickness and <span class="math inline">\(h_s\)</span> the substrate thickness. With boron, <span class="math inline">\(\varepsilon \approx \beta N\)</span> <span class="citation" data-cites="holloway1993boron"><a href="#ref-holloway1993boron" role="doc-biblioref">[1]</a></span> (<a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a>), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.</p>
+<p>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at <span class="math inline">\(10^{19}\)</span> cm⁻³ gives a mismatch of about <span class="math inline">\(5\times10^{-5}\)</span> and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it <span class="citation" data-cites="lin1988stress"><a href="#ref-lin1988stress" role="doc-biblioref">[3]</a></span>. Treat the formula as an order-of-magnitude first guess.</p>
 <p>The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (<a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a>), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 illustrative wafers:</p>
 <ul>
 <li><strong>Data only:</strong> a straight-line fit on raw inputs (doping, epi thickness, substrate thickness).</li>
@@ -622,17 +642,25 @@ Physics + learned residual   mean error   1.6 µm on heavier-doped test wafers</
 <li>For one measurement in a process you know, write down how it is used today, and one way it could be used to predict or recommend. What would you need to validate first?</li>
 <li>(Discussion) When should a metrology system move from detecting deviations to recommending, or even carrying out, corrective actions?</li>
 </ol>
-<p><strong>Sources and further reading</strong></p>
-<ul>
-<li>H. Holloway and S. L. McCarthy, “Determination of the lattice contraction of boron-doped silicon,” <em>Journal of Applied Physics</em> 73, 103–111 (1993). <a href="https://doi.org/10.1063/1.353886" class="uri">https://doi.org/10.1063/1.353886</a></li>
-<li>G. G. Stoney, “The tension of metallic films deposited by electrolysis,” <em>Proceedings of the Royal Society of London A</em> 82, 172–175 (1909).</li>
-<li>US Patent 4,769,689, “Stress relief in epitaxial wafers”: heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <a href="https://patents.google.com/patent/US4769689" class="uri">https://patents.google.com/patent/US4769689</a></li>
-<li>H. Hu, “From Measurement to Intelligence: Rethinking Semiconductor Metrology,” <em>AI-Native Manufacturing Notes</em>, LinkedIn, October 10, 2026. <a href="https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/" class="uri">https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/</a></li>
-</ul>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026measurement"><a href="#ref-hu2026measurement" role="doc-biblioref">[4]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-holloway1993boron" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Holloway and S. L. McCarthy, <span>“Determination of the lattice contraction of boron-doped silicon,”</span> <em>Journal of Applied Physics</em>, vol. 73, no. 1, pp. 103–111, 1993, doi: <a href="https://doi.org/10.1063/1.353886">10.1063/1.353886</a>.</div>
+</div>
+<div id="ref-stoney1909" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">G. G. Stoney, <span>“The tension of metallic films deposited by electrolysis,”</span> <em>Proceedings of the Royal Society of London. Series A</em>, vol. 82, no. 553, pp. 172–175, 1909, doi: <a href="https://doi.org/10.1098/rspa.1909.0021">10.1098/rspa.1909.0021</a>.</div>
+</div>
+<div id="ref-lin1988stress" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">W. Lin, <span>“Stress relief in epitaxial wafers,”</span> US 4,769,689, Sep. 06, 1988 Available: <a href="https://patents.google.com/patent/US4769689">https://patents.google.com/patent/US4769689</a></div>
+</div>
+<div id="ref-hu2026measurement" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">H. Hu, <span>“From measurement to intelligence: Rethinking semiconductor metrology,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/">https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1219,22 +1247,22 @@ Physics + learned residual   mean error   1.6 µm on heavier-doped test wafers</
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: predicting BOW after epi</span></span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>**Published values:** the boron lattice contraction coefficient $\beta = 5.19\times10^{-24}$ cm³ (Holloway and McCarthy, 1993); Stoney's relation between film stress and curvature (Stoney, 1909); standard 300 mm wafer dimensions.</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>**Published values:** the boron lattice contraction coefficient $\beta = 5.19\times10^{-24}$ cm³ <span class="co">[</span><span class="ot">@holloway1993boron</span><span class="co">]</span>; Stoney's relation between film stress and curvature <span class="co">[</span><span class="ot">@stoney1909</span><span class="co">]</span>; standard 300 mm wafer dimensions.</span>
 <span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the doping and thickness ranges of the 300 wafers, the amount of strain relaxation (up to 20 percent) and the measurement scatter (1.5 µm). Holloway and McCarthy observed relaxation only above about $5\times10^{19}$ cm⁻³ in 10 µm layers, so the relaxation in this example is an assumption for teaching, not a measured effect. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
 <span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>@sec-epi explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.</span>
 <span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>For a thin film on a much thicker substrate, Stoney's equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius $r$ is approximately</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>For a thin film on a much thicker substrate, Stoney's equation links film stress to wafer curvature <span class="co">[</span><span class="ot">@stoney1909</span><span class="co">]</span>. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius $r$ is approximately</span>
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>\Delta\text{BOW} \approx \frac{3\,\varepsilon\,h_f\,r^2}{h_s^2},</span>
 <span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ <span class="co">[</span><span class="ot">@holloway1993boron</span><span class="co">]</span> (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.</span>
 <span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it <span class="co">[</span><span class="ot">@lin1988stress</span><span class="co">]</span>. Treat the formula as an order-of-magnitude first guess.</span>
 <span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (@sec-epi), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 illustrative wafers:</span>
 <span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a></span>
@@ -1343,12 +1371,7 @@ Physics + learned residual   mean error   1.6 µm on heavier-doped test wafers</
 <span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>For one measurement in a process you know, write down how it is used today, and one way it could be used to predict or recommend. What would you need to validate first?</span>
 <span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) When should a metrology system move from detecting deviations to recommending, or even carrying out, corrective actions?</span>
 <span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Holloway and S. L. McCarthy, "Determination of the lattice contraction of boron-doped silicon," *Journal of Applied Physics* 73, 103–111 (1993). <span class="ot">&lt;https://doi.org/10.1063/1.353886&gt;</span></span>
-<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>G. G. Stoney, "The tension of metallic films deposited by electrolysis," *Proceedings of the Royal Society of London A* 82, 172–175 (1909).</span>
-<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>US Patent 4,769,689, "Stress relief in epitaxial wafers": heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <span class="ot">&lt;https://patents.google.com/patent/US4769689&gt;</span></span>
-<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "From Measurement to Intelligence: Rethinking Semiconductor Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 10, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/&gt;</span></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026measurement</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

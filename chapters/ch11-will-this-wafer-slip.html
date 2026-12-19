@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -434,7 +454,7 @@ window.Quarto = {
 <li>Only part of that stress pushes along a slip system. The share is the Schmid factor, <span class="math inline">\(m = \cos\phi\cos\lambda\)</span>; for silicon’s {111}&lt;110&gt; slip systems it is at most about 0.41 under the edge hoop stress.</li>
 <li>Slip starts when the resolved shear stress <span class="math inline">\(\tau = m\,\sigma\)</span> reaches the critical resolved shear stress (CRSS) of silicon at that temperature. CRSS falls as temperature rises.</li>
 </ol>
-<p>A 1986 study of 150 mm silicon epitaxy put the critical shear stress at about 6 MPa between 1100 and 1250 °C and about 9 MPa at 930 °C.</p>
+<p>A 1986 study of 150 mm silicon epitaxy <span class="citation" data-cites="akiyama1986slip"><a href="#ref-akiyama1986slip" role="doc-biblioref">[1]</a></span> put the critical shear stress at about 6 MPa between 1100 and 1250 °C and about 9 MPa at 930 °C.</p>
 <p><em>Lesson: slip risk is a ratio, applied stress over a temperature-dependent limit.</em></p>
 </section>
 <section id="a-worked-example" class="level2" data-number="11.3">
@@ -449,7 +469,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Published values:</strong> the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from the 1986 <em>Japanese Journal of Applied Physics</em> study; the Schmid factor of about 0.41 for silicon’s slip systems; handbook values of <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(E\)</span> for silicon.</p>
+<p><strong>Published values:</strong> the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from Akiyama et al. <span class="citation" data-cites="akiyama1986slip"><a href="#ref-akiyama1986slip" role="doc-biblioref">[1]</a></span>; the Schmid factor of about 0.41 for silicon’s slip systems; handbook values of <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(E\)</span> for silicon.</p>
 <p><strong>Illustrative values:</strong> the idealized parabolic temperature profile and the free, unsupported wafer. Real wafers sit on supports and have non-parabolic profiles, so the result is an order-of-magnitude estimate. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
@@ -525,7 +545,7 @@ Free-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm</code></pre>
 <h2 data-number="11.4" class="anchored" data-anchor-id="where-the-margin-goes"><span class="header-section-number">11.4</span> Where the margin goes</h2>
 <p>The 50 K figure is a ceiling for an ideal, free wafer. Production wafers spend their margin in four places:</p>
 <ul>
-<li><strong>Gravity and contact.</strong> A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge.</li>
+<li><strong>Gravity and contact.</strong> A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge <span class="citation" data-cites="wang2003stress"><a href="#ref-wang2003stress" role="doc-biblioref">[2]</a></span>.</li>
 <li><strong>Edge condition.</strong> Chips and micro-damage at the bevel act as dislocation sources, so slip can start below the bulk CRSS.</li>
 <li><strong>Crystal chemistry.</strong> Interstitial oxygen and oxygen precipitates (<a href="ch04-same-wafer-two-answers.html" class="quarto-xref"><span>Chapter 4</span></a>) pin or release dislocations, so the effective limit varies from one crystal to the next.</li>
 <li><strong>Transients.</strong> Ramp-up and cool-down often create steeper gradients than the steady-state step the recipe is tuned for.</li>
@@ -570,15 +590,22 @@ Free-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm</code></pre>
 <li>Explain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.</li>
 <li>(Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?</li>
 </ol>
-<p><strong>Sources and further reading</strong></p>
-<ul>
-<li>“Critical Radial Temperature Gradient Inducing Slip Dislocations in Silicon Epitaxy Using Dual Heating of the Two Surfaces of a Wafer,” <em>Japanese Journal of Applied Physics</em> 25, 1619 (1986).</li>
-<li>D. Carlson, “Stress and Defect Generation in Si Epitaxy,” <em>MRS Online Proceedings Library</em> 795, U5.12 (2003).</li>
-</ul>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026slip"><a href="#ref-hu2026slip" role="doc-biblioref">[3]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-akiyama1986slip" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">N. Akiyama, Y. Inoue, and T. Suzuki, <span>“Critical radial temperature gradient inducing slip dislocations in silicon epitaxy using dual heating of the two surfaces of a wafer,”</span> <em>Japanese Journal of Applied Physics</em>, vol. 25, no. 11R, p. 1619, 1986, doi: <a href="https://doi.org/10.1143/JJAP.25.1619">10.1143/JJAP.25.1619</a>.</div>
+</div>
+<div id="ref-wang2003stress" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">T. Wang and D. Carlson, <span>“Stress and defect generation in <span>Si</span> epitaxy,”</span> in <em><span>MRS Proceedings</span></em>, 2003, p. U5.12. doi: <a href="https://doi.org/10.1557/PROC-795-U5.12">10.1557/PROC-795-U5.12</a>.</div>
+</div>
+<div id="ref-hu2026slip" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Hu, <span>“Will this wafer slip? <span>A</span> physics-first worked example for <span>AI</span>,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Nov. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/wafer-slip-physics-first-worked-example-ai-hiroshi-hu--giiec/">https://www.linkedin.com/pulse/wafer-slip-physics-first-worked-example-ai-hiroshi-hu--giiec/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1143,14 +1170,14 @@ Free-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm</code></pre>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Only part of that stress pushes along a slip system. The share is the Schmid factor, $m = \cos\phi\cos\lambda$; for silicon's {111}&lt;110&gt; slip systems it is at most about 0.41 under the edge hoop stress.</span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Slip starts when the resolved shear stress $\tau = m\,\sigma$ reaches the critical resolved shear stress (CRSS) of silicon at that temperature. CRSS falls as temperature rises.</span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>A 1986 study of 150 mm silicon epitaxy put the critical shear stress at about 6 MPa between 1100 and 1250 °C and about 9 MPa at 930 °C.</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>A 1986 study of 150 mm silicon epitaxy <span class="co">[</span><span class="ot">@akiyama1986slip</span><span class="co">]</span> put the critical shear stress at about 6 MPa between 1100 and 1250 °C and about 9 MPa at 930 °C.</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>*Lesson: slip risk is a ratio, applied stress over a temperature-dependent limit.*</span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example</span></span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>**Published values:** the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from the 1986 *Japanese Journal of Applied Physics* study; the Schmid factor of about 0.41 for silicon's slip systems; handbook values of $\alpha$ and $E$ for silicon.</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>**Published values:** the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from Akiyama et al. <span class="co">[</span><span class="ot">@akiyama1986slip</span><span class="co">]</span>; the Schmid factor of about 0.41 for silicon's slip systems; handbook values of $\alpha$ and $E$ for silicon.</span>
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the idealized parabolic temperature profile and the free, unsupported wafer. Real wafers sit on supports and have non-parabolic profiles, so the result is an order-of-magnitude estimate. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -1204,7 +1231,7 @@ Free-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm</code></pre>
 <span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>The 50 K figure is a ceiling for an ideal, free wafer. Production wafers spend their margin in four places:</span>
 <span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gravity and contact.** A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge.</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gravity and contact.** A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge <span class="co">[</span><span class="ot">@wang2003stress</span><span class="co">]</span>.</span>
 <span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Edge condition.** Chips and micro-damage at the bevel act as dislocation sources, so slip can start below the bulk CRSS.</span>
 <span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Crystal chemistry.** Interstitial oxygen and oxygen precipitates (@sec-two-answers) pin or release dislocations, so the effective limit varies from one crystal to the next.</span>
 <span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Transients.** Ramp-up and cool-down often create steeper gradients than the steady-state step the recipe is tuned for.</span>
@@ -1253,10 +1280,7 @@ Free-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm</code></pre>
 <span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.</span>
 <span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?</span>
 <span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>"Critical Radial Temperature Gradient Inducing Slip Dislocations in Silicon Epitaxy Using Dual Heating of the Two Surfaces of a Wafer," *Japanese Journal of Applied Physics* 25, 1619 (1986).</span>
-<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>D. Carlson, "Stress and Defect Generation in Si Epitaxy," *MRS Online Proceedings Library* 795, U5.12 (2003).</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026slip</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

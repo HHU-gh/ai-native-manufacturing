@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -476,11 +496,11 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Published values:</strong> the critical value of <span class="math inline">\(v/G\)</span>, about 0.13 mm²/(min·K) (Voronkov, 1982; Voronkov and Falster, 1998).</p>
+<p><strong>Published values:</strong> the critical value of <span class="math inline">\(v/G\)</span>, about 0.13 mm²/(min·K) <span class="citation" data-cites="voronkov1982swirl voronkov1998vacancy"><a href="#ref-voronkov1982swirl" role="doc-biblioref">[1]</a>, <a href="#ref-voronkov1998vacancy" role="doc-biblioref">[2]</a></span>.</p>
 <p><strong>Illustrative values:</strong> the width of the defect-free window (±5 percent), the axial temperature gradient (3.0 K/mm at the center, 8 percent higher at the edge) and the three pulling speeds. Real windows and gradient profiles depend on the hot zone and must come from each puller’s own simulation and qualification data. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
-<p>During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed <span class="math inline">\(v\)</span> to the axial temperature gradient <span class="math inline">\(G\)</span> at the interface. This is the Voronkov criterion. Above a critical value, roughly <span class="math inline">\(\xi_t \approx 0.13\)</span> mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.</p>
+<p>During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed <span class="math inline">\(v\)</span> to the axial temperature gradient <span class="math inline">\(G\)</span> at the interface. This is the Voronkov criterion <span class="citation" data-cites="voronkov1982swirl voronkov1998vacancy"><a href="#ref-voronkov1982swirl" role="doc-biblioref">[1]</a>, <a href="#ref-voronkov1998vacancy" role="doc-biblioref">[2]</a></span>. Above a critical value, roughly <span class="math inline">\(\xi_t \approx 0.13\)</span> mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.</p>
 <p>The difficulty is that <span class="math inline">\(G\)</span> is not uniform: in this illustrative puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different <span class="math inline">\(v/G\)</span> at every radius.</p>
 <p>Suppose a model trained to improve throughput recommends raising the pulling speed by 6 percent, and its throughput prediction is excellent. A level-2 system does not stop at the prediction. It checks the recommendation against the physical constraint across the radius.</p>
 <div id="cell-fig-voronkov" class="cell" data-execution_count="1">
@@ -587,17 +607,22 @@ engineer's alternative (+1.5 %) v/G from 0.1259 to 0.1360; inside window over 10
 <li>Design a decision record for a level-2 action: list the fields you would store, and explain who would read them and when.</li>
 <li>(Discussion) What evidence would you require before allowing an AI agent to change a manufacturing process without direct human approval?</li>
 </ol>
-<p><strong>Sources and further reading</strong></p>
-<ul>
-<li>V. V. Voronkov, “The mechanism of swirl defects formation in silicon,” <em>Journal of Crystal Growth</em> 59, 625–643 (1982).</li>
-<li>V. V. Voronkov and R. Falster, “Vacancy-type microdefect formation in Czochralski silicon,” <em>Journal of Crystal Growth</em> 194, 76–88 (1998).</li>
-<li>NIST, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1 (2023). <a href="https://doi.org/10.6028/NIST.AI.100-1" class="uri">https://doi.org/10.6028/NIST.AI.100-1</a></li>
-<li>H. Hu, “Industrial AI: From Predictive Intelligence to Decision Authority,” <em>AI-Native Manufacturing Notes</em>, LinkedIn, October 30, 2026. <a href="https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/" class="uri">https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/</a></li>
-</ul>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026authority"><a href="#ref-hu2026authority" role="doc-biblioref">[3]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-voronkov1982swirl" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">V. V. Voronkov, <span>“The mechanism of swirl defects formation in silicon,”</span> <em>Journal of Crystal Growth</em>, vol. 59, no. 3, pp. 625–643, 1982, doi: <a href="https://doi.org/10.1016/0022-0248(82)90386-4">10.1016/0022-0248(82)90386-4</a>.</div>
+</div>
+<div id="ref-voronkov1998vacancy" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">V. V. Voronkov and R. Falster, <span>“Vacancy-type microdefect formation in <span>Czochralski</span> silicon,”</span> <em>Journal of Crystal Growth</em>, vol. 194, no. 1, pp. 76–88, 1998, doi: <a href="https://doi.org/10.1016/S0022-0248(98)00550-8">10.1016/S0022-0248(98)00550-8</a>.</div>
+</div>
+<div id="ref-hu2026authority" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Hu, <span>“Industrial <span>AI</span>: From predictive intelligence to decision authority,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/">https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1173,12 +1198,12 @@ engineer's alternative (+1.5 %) v/G from 0.1259 to 0.1360; inside window over 10
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: a confident recommendation that breaks the physics</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Published values:** the critical value of $v/G$, about 0.13 mm²/(min·K) (Voronkov, 1982; Voronkov and Falster, 1998).</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Published values:** the critical value of $v/G$, about 0.13 mm²/(min·K) <span class="co">[</span><span class="ot">@voronkov1982swirl; @voronkov1998vacancy</span><span class="co">]</span>.</span>
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the width of the defect-free window (±5 percent), the axial temperature gradient (3.0 K/mm at the center, 8 percent higher at the edge) and the three pulling speeds. Real windows and gradient profiles depend on the hot zone and must come from each puller's own simulation and qualification data. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion <span class="co">[</span><span class="ot">@voronkov1982swirl; @voronkov1998vacancy</span><span class="co">]</span>. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.</span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>The difficulty is that $G$ is not uniform: in this illustrative puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different $v/G$ at every radius.</span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
@@ -1272,12 +1297,7 @@ engineer's alternative (+1.5 %) v/G from 0.1259 to 0.1360; inside window over 10
 <span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Design a decision record for a level-2 action: list the fields you would store, and explain who would read them and when.</span>
 <span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) What evidence would you require before allowing an AI agent to change a manufacturing process without direct human approval?</span>
 <span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>V. V. Voronkov, "The mechanism of swirl defects formation in silicon," *Journal of Crystal Growth* 59, 625–643 (1982).</span>
-<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>V. V. Voronkov and R. Falster, "Vacancy-type microdefect formation in Czochralski silicon," *Journal of Crystal Growth* 194, 76–88 (1998).</span>
-<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
-<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "Industrial AI: From Predictive Intelligence to Decision Authority," *AI-Native Manufacturing Notes*, LinkedIn, October 30, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/&gt;</span></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026authority</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

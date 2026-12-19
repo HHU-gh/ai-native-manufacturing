@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -410,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>The physics is understood.</strong> Calibration offset, chuck contamination and light-source degradation are known drift mechanisms, and each leaves a signature.</li>
 <li><strong>The action is reversible within one cycle.</strong> A wrong interval is corrected at the next monitor.</li>
 <li><strong>There is a safe default.</strong> If anything fails, the system reverts to the fixed schedule.</li>
-<li><strong>The value is measurable.</strong> In my digital twin of a wafer geometry line, a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.</li>
+<li><strong>The value is measurable.</strong> In my digital twin of a wafer geometry line <span class="citation" data-cites="hu2026lab"><a href="#ref-hu2026lab" role="doc-biblioref">[1]</a></span>, a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.</li>
 </ol>
 <p>A fixed schedule is a compromise chosen once and rarely revisited. An adaptive one can tighten when risk rises, after maintenance, a stage-temperature excursion or a product-mix change, and relax when the tool has been stable.</p>
 <p><em>Lesson: the best first autonomous decision is one whose wrong answer is cheap, visible and reversible.</em></p>
@@ -427,7 +447,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Values from my own study:</strong> the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study cited in the sources. The drift rate of 9 nm per hour is derived from them.</p>
+<p><strong>Values from my own study:</strong> the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study <span class="citation" data-cites="hu2026lab"><a href="#ref-hu2026lab" role="doc-biblioref">[1]</a></span>. The drift rate of 9 nm per hour is derived from them.</p>
 <p><strong>Illustrative values:</strong> the maintenance interval, the number of alarms, the share of drifts that start after maintenance (70 percent), the simulation length and the interval rules. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
@@ -497,37 +517,37 @@ Table&nbsp;9.1: Illustrative 180-day simulation: drift size at detection and mon
 <style type="text/css">
 </style>
 
-<table id="T_095c3" class="cell caption-top table table-sm table-striped small">
+<table id="T_8374a" class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_095c3_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Policy</th>
-<th id="T_095c3_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Monitors in 180 days</th>
-<th id="T_095c3_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Mean drift at detection, after PM or alarm (nm)</th>
-<th id="T_095c3_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Mean drift at detection, at random times (nm)</th>
-<th id="T_095c3_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Worst drift at detection (nm)</th>
+<th id="T_8374a_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Policy</th>
+<th id="T_8374a_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Monitors in 180 days</th>
+<th id="T_8374a_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Mean drift at detection, after PM or alarm (nm)</th>
+<th id="T_8374a_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Mean drift at detection, at random times (nm)</th>
+<th id="T_8374a_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Worst drift at detection (nm)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_095c3_row0_col0" class="data row0 col0">Fixed 24 h</td>
-<td id="T_095c3_row0_col1" class="data row0 col1">180</td>
-<td id="T_095c3_row0_col2" class="data row0 col2">110</td>
-<td id="T_095c3_row0_col3" class="data row0 col3">141</td>
-<td id="T_095c3_row0_col4" class="data row0 col4">191</td>
+<td id="T_8374a_row0_col0" class="data row0 col0">Fixed 24 h</td>
+<td id="T_8374a_row0_col1" class="data row0 col1">180</td>
+<td id="T_8374a_row0_col2" class="data row0 col2">110</td>
+<td id="T_8374a_row0_col3" class="data row0 col3">141</td>
+<td id="T_8374a_row0_col4" class="data row0 col4">191</td>
 </tr>
 <tr class="even">
-<td id="T_095c3_row1_col0" class="data row1 col0">Fixed 4 h</td>
-<td id="T_095c3_row1_col1" class="data row1 col1">1080</td>
-<td id="T_095c3_row1_col2" class="data row1 col2">18</td>
-<td id="T_095c3_row1_col3" class="data row1 col3">15</td>
-<td id="T_095c3_row1_col4" class="data row1 col4">33</td>
+<td id="T_8374a_row1_col0" class="data row1 col0">Fixed 4 h</td>
+<td id="T_8374a_row1_col1" class="data row1 col1">1080</td>
+<td id="T_8374a_row1_col2" class="data row1 col2">18</td>
+<td id="T_8374a_row1_col3" class="data row1 col3">15</td>
+<td id="T_8374a_row1_col4" class="data row1 col4">33</td>
 </tr>
 <tr class="odd">
-<td id="T_095c3_row2_col0" class="data row2 col0">Adaptive 4-24 h</td>
-<td id="T_095c3_row2_col1" class="data row2 col1">376</td>
-<td id="T_095c3_row2_col2" class="data row2 col2">16</td>
-<td id="T_095c3_row2_col3" class="data row2 col3">134</td>
-<td id="T_095c3_row2_col4" class="data row2 col4">191</td>
+<td id="T_8374a_row2_col0" class="data row2 col0">Adaptive 4-24 h</td>
+<td id="T_8374a_row2_col1" class="data row2 col1">376</td>
+<td id="T_8374a_row2_col2" class="data row2 col2">16</td>
+<td id="T_8374a_row2_col3" class="data row2 col3">134</td>
+<td id="T_8374a_row2_col4" class="data row2 col4">191</td>
 </tr>
 </tbody>
 </table>
@@ -659,16 +679,19 @@ Table&nbsp;9.1: Illustrative 180-day simulation: drift size at detection and mon
 <li>Name one other measurement-policy decision in a fab that has the four properties listed in this chapter.</li>
 <li>(Discussion) If an agent could change one thing on your metrology tools without asking, would you let it set monitor frequency? If not, what would you trust it with first?</li>
 </ol>
-<p><strong>Sources and further reading</strong></p>
-<ul>
-<li>H. Hu, “The First Decision I Would Let AI Make on Its Own,” <em>AI-Native Manufacturing Notes</em>, LinkedIn, October 31, 2026.</li>
-<li>H. Hu, “What an Autonomous Lab Taught Me About Metrology,” <em>AI-Native Manufacturing Notes</em>, LinkedIn, October 2, 2026: source of the digital-twin results (215 nm and 36 nm). <a href="https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/" class="uri">https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/</a></li>
-<li>NIST, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1 (2023). <a href="https://doi.org/10.6028/NIST.AI.100-1" class="uri">https://doi.org/10.6028/NIST.AI.100-1</a></li>
-</ul>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026firstdecision"><a href="#ref-hu2026firstdecision" role="doc-biblioref">[2]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-hu2026lab" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Hu, <span>“What an autonomous lab taught me about metrology,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/">https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/</a></div>
+</div>
+<div id="ref-hu2026firstdecision" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">H. Hu, <span>“The first decision <span>I</span> would let <span>AI</span> make on its own,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/first-decision-i-would-let-ai-make-its-own-hiroshi-hu--ttwec/">https://www.linkedin.com/pulse/first-decision-i-would-let-ai-make-its-own-hiroshi-hu--ttwec/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1234,7 +1257,7 @@ Table&nbsp;9.1: Illustrative 180-day simulation: drift size at detection and mon
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**The physics is understood.** Calibration offset, chuck contamination and light-source degradation are known drift mechanisms, and each leaves a signature.</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**The action is reversible within one cycle.** A wrong interval is corrected at the next monitor.</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**There is a safe default.** If anything fails, the system reverts to the fixed schedule.</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**The value is measurable.** In my digital twin of a wafer geometry line, a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**The value is measurable.** In my digital twin of a wafer geometry line <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>, a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.</span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>A fixed schedule is a compromise chosen once and rarely revisited. An adaptive one can tighten when risk rises, after maintenance, a stage-temperature excursion or a product-mix change, and relax when the tool has been stable.</span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
@@ -1243,7 +1266,7 @@ Table&nbsp;9.1: Illustrative 180-day simulation: drift size at detection and mon
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: fixed versus adaptive monitoring</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>**Values from my own study:** the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study cited in the sources. The drift rate of 9 nm per hour is derived from them.</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>**Values from my own study:** the two digital-twin anchors (about 215 nm of drift at detection with a 24-hour monitor, 36 nm with a 4-hour monitor), from my own twin study <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>. The drift rate of 9 nm per hour is derived from them.</span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the maintenance interval, the number of alarms, the share of drifts that start after maintenance (70 percent), the simulation length and the interval rules. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -1397,11 +1420,7 @@ Table&nbsp;9.1: Illustrative 180-day simulation: drift size at detection and mon
 <span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Name one other measurement-policy decision in a fab that has the four properties listed in this chapter.</span>
 <span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) If an agent could change one thing on your metrology tools without asking, would you let it set monitor frequency? If not, what would you trust it with first?</span>
 <span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "The First Decision I Would Let AI Make on Its Own," *AI-Native Manufacturing Notes*, LinkedIn, October 31, 2026.</span>
-<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "What an Autonomous Lab Taught Me About Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 2, 2026: source of the digital-twin results (215 nm and 36 nm). <span class="ot">&lt;https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/&gt;</span></span>
-<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026firstdecision</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

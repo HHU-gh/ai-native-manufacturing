@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -421,7 +441,7 @@ window.Quarto = {
 <p><strong>Why it matters.</strong> Every correction that comes after an alarm is paid for in wafers already made. A controller that adjusts the process a little on every run can keep it on target, but a controller that is wrong adjusts every run in the wrong direction. The step from watching to acting is where the largest gains, and the largest risks, sit.</p>
 <section id="what-spc-does-and-what-it-does-not" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="what-spc-does-and-what-it-does-not"><span class="header-section-number">7.1</span> What SPC does, and what it does not</h2>
-<p>Semiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.</p>
+<p>Semiconductor manufacturing has relied on statistical process control (SPC) for decades <span class="citation" data-cites="montgomery2019sqc"><a href="#ref-montgomery2019sqc" role="doc-biblioref">[1]</a></span>. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.</p>
 <p>What SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.</p>
 <p>Consider crystal growth or wafer processing. Conventional SPC monitors critical parameters and calls for engineering intervention when limits are exceeded. An AI-enabled system could go further by combining real-time measurements, equipment histories, process conditions and physics-based models to anticipate changes in product characteristics. The possible evolution is:</p>
 <p><strong>Monitor → Detect → Diagnose → Predict → Recommend → Control</strong></p>
@@ -447,7 +467,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Published values:</strong> the EWMA run-to-run controller and its stability condition follow the run-to-run control literature (Sachs et al., 1995; Moyne et al., 2001).</p>
+<p><strong>Published values:</strong> the EWMA run-to-run controller and its stability condition follow the run-to-run control literature <span class="citation" data-cites="sachs1995r2r moyne2000r2r"><a href="#ref-sachs1995r2r" role="doc-biblioref">[2]</a>, <a href="#ref-moyne2000r2r" role="doc-biblioref">[3]</a></span>.</p>
 <p><strong>Illustrative values:</strong> the target, the process gain, the drift, the step changes, the noise and the investigation delay, all in arbitrary units. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
@@ -456,7 +476,7 @@ window.Quarto = {
 <ul>
 <li><strong>No control:</strong> the recipe never changes.</li>
 <li><strong>SPC with manual correction:</strong> when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.</li>
-<li><strong>Run-to-run controller (R2R):</strong> after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.</li>
+<li><strong>Run-to-run controller (R2R):</strong> after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target <span class="citation" data-cites="sachs1995r2r moyne2000r2r"><a href="#ref-sachs1995r2r" role="doc-biblioref">[2]</a>, <a href="#ref-moyne2000r2r" role="doc-biblioref">[3]</a></span>. Its model of the gain is correct.</li>
 <li><strong>R2R with a wrong model:</strong> the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.</li>
 </ul>
 <div id="cell-fig-r2r" class="cell" data-execution_count="1">
@@ -591,17 +611,25 @@ R2R, wrong gain            distance from target (RMS):  2.43</code></pre>
 <li>Reduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?</li>
 <li>(Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?</li>
 </ol>
-<p><strong>Sources and further reading</strong></p>
-<ul>
-<li>D. C. Montgomery, <em>Introduction to Statistical Quality Control</em>, Wiley: control charts and EWMA.</li>
-<li>E. Sachs, A. Hu and A. Ingolfsson, “Run by run process control: combining SPC and feedback control,” <em>IEEE Transactions on Semiconductor Manufacturing</em> 8(1), 26–43 (1995).</li>
-<li>J. Moyne, E. del Castillo and A. M. Hurwitz (eds.), <em>Run-to-Run Control in Semiconductor Manufacturing</em>, CRC Press (2001).</li>
-<li>H. Hu, “From SPC to Adaptive Process Control: When Should AI Close the Loop?,” <em>AI-Native Manufacturing Notes</em>, LinkedIn, October 18, 2026. <a href="https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/" class="uri">https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/</a></li>
-</ul>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026spc"><a href="#ref-hu2026spc" role="doc-biblioref">[4]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-montgomery2019sqc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">D. C. Montgomery, <em><span class="nocase">Introduction to Statistical Quality Control</span></em>, 8th ed. Hoboken, NJ, USA: Wiley, 2019.</div>
+</div>
+<div id="ref-sachs1995r2r" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">E. Sachs, A. Hu, and A. Ingolfsson, <span>“Run by run process control: Combining <span>SPC</span> and feedback control,”</span> <em>IEEE Transactions on Semiconductor Manufacturing</em>, vol. 8, no. 1, pp. 26–43, 1995, doi: <a href="https://doi.org/10.1109/66.350755">10.1109/66.350755</a>.</div>
+</div>
+<div id="ref-moyne2000r2r" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">J. Moyne, E. del Castillo, and A. M. Hurwitz, Eds., <em><span class="nocase">Run-to-Run Control in Semiconductor Manufacturing</span></em>. Boca Raton, FL, USA: CRC Press, 2000. doi: <a href="https://doi.org/10.1201/9781420040661">10.1201/9781420040661</a>.</div>
+</div>
+<div id="ref-hu2026spc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">H. Hu, <span>“From <span>SPC</span> to adaptive process control: When should <span>AI</span> close the loop?”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/">https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1152,7 +1180,7 @@ R2R, wrong gain            distance from target (RMS):  2.43</code></pre>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## What SPC does, and what it does not</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Semiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Semiconductor manufacturing has relied on statistical process control (SPC) for decades <span class="co">[</span><span class="ot">@montgomery2019sqc</span><span class="co">]</span>. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>What SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
@@ -1177,7 +1205,7 @@ R2R, wrong gain            distance from target (RMS):  2.43</code></pre>
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: watching, adjusting, and adjusting wrongly</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Published values:** the EWMA run-to-run controller and its stability condition follow the run-to-run control literature (Sachs et al., 1995; Moyne et al., 2001).</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Published values:** the EWMA run-to-run controller and its stability condition follow the run-to-run control literature <span class="co">[</span><span class="ot">@sachs1995r2r; @moyne2000r2r</span><span class="co">]</span>.</span>
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the target, the process gain, the drift, the step changes, the noise and the investigation delay, all in arbitrary units. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -1188,7 +1216,7 @@ R2R, wrong gain            distance from target (RMS):  2.43</code></pre>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No control:** the recipe never changes.</span>
 <span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**SPC with manual correction:** when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Run-to-run controller (R2R):** after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Run-to-run controller (R2R):** after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target <span class="co">[</span><span class="ot">@sachs1995r2r; @moyne2000r2r</span><span class="co">]</span>. Its model of the gain is correct.</span>
 <span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**R2R with a wrong model:** the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.</span>
 <span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
@@ -1296,12 +1324,7 @@ R2R, wrong gain            distance from target (RMS):  2.43</code></pre>
 <span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Reduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?</span>
 <span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?</span>
 <span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>D. C. Montgomery, *Introduction to Statistical Quality Control*, Wiley: control charts and EWMA.</span>
-<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>E. Sachs, A. Hu and A. Ingolfsson, "Run by run process control: combining SPC and feedback control," *IEEE Transactions on Semiconductor Manufacturing* 8(1), 26–43 (1995).</span>
-<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>J. Moyne, E. del Castillo and A. M. Hurwitz (eds.), *Run-to-Run Control in Semiconductor Manufacturing*, CRC Press (2001).</span>
-<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "From SPC to Adaptive Process Control: When Should AI Close the Loop?," *AI-Native Manufacturing Notes*, LinkedIn, October 18, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/&gt;</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026spc</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

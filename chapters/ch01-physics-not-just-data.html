@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -84,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -563,7 +583,7 @@ Figure&nbsp;1.1: Illustrative example: a model that learns a physical ratio tran
 <section id="the-bigger-shift-is-organizational" class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="the-bigger-shift-is-organizational"><span class="header-section-number">1.8</span> The bigger shift is organizational</h2>
 <p>An AI-native semiconductor enterprise is not a factory with fewer engineers. It needs stronger engineers, better managers and clearer organizational learning. AI changes the engineer’s role from data screener to problem definer, model supervisor, exception interpreter and decision architect.</p>
-<p>It changes the manager’s role too. Technology managers must connect process physics, data science, production reality and business priorities, and build trust between groups that want different things: data scientists want model performance, engineers want physical credibility, production wants stability, and customers want assurance. This echoes Kejia Hu’s work at Oxford Saïd Business School on human-algorithm interaction, which frames the challenge as repositioning human roles, redesigning business processes and rethinking business models as algorithms enter organizational decision-making.</p>
+<p>It changes the manager’s role too. Technology managers must connect process physics, data science, production reality and business priorities, and build trust between groups that want different things: data scientists want model performance, engineers want physical credibility, production wants stability, and customers want assurance. This echoes Kejia Hu’s work at Oxford Saïd Business School on human-algorithm interaction, which frames the challenge as repositioning human roles, redesigning business processes and rethinking business models as algorithms enter organizational decision-making <span class="citation" data-cites="oxford_kejiahu"><a href="#ref-oxford_kejiahu" role="doc-biblioref">[1]</a></span>.</p>
 <p>In my experience, engineers began trusting a model only after it explained one problem they already understood, not when its accuracy number went up.</p>
 <p>Industry 4.0 connected the factory. The next challenge is to make it technically intelligent, operationally trustworthy and managerially accountable. That depends less on the algorithm and more on how we integrate AI into the real work of engineering decisions.</p>
 </section>
@@ -587,14 +607,26 @@ Figure&nbsp;1.1: Illustrative example: a model that learns a physical ratio tran
 <li>Draft the governance plan for one model: owner, review frequency, three retraining triggers and two escalation rules.</li>
 </ol>
 <p><strong>Further reading</strong></p>
-<ul>
-<li>Kejia Hu and co-authors’ research on human-algorithm interaction in organizations (Oxford Saïd Business School).</li>
-<li>Introductory texts on statistical process control and design of experiments, for the measurement and process foundations used throughout this book.</li>
-</ul>
+<p>For the statistical process control and design of experiments that this book builds on, see Montgomery <span class="citation" data-cites="montgomery2019sqc montgomery2017doe"><a href="#ref-montgomery2019sqc" role="doc-biblioref">[2]</a>, <a href="#ref-montgomery2017doe" role="doc-biblioref">[3]</a></span>.</p>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026physics"><a href="#ref-hu2026physics" role="doc-biblioref">[4]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-oxford_kejiahu" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">University of Oxford, <span>“Dr <span>Kejia</span> <span>Hu</span>: Associate professor of management science, <span>Saïd</span> business school, and founding director, <span>Oxford</span> human–algorithm interaction lab.”</span> Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.ox.ac.uk/news/find-an-expert/dr-kejia-hu">https://www.ox.ac.uk/news/find-an-expert/dr-kejia-hu</a></div>
+</div>
+<div id="ref-montgomery2019sqc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">D. C. Montgomery, <em><span class="nocase">Introduction to Statistical Quality Control</span></em>, 8th ed. Hoboken, NJ, USA: Wiley, 2019.</div>
+</div>
+<div id="ref-montgomery2017doe" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">D. C. Montgomery, <em><span class="nocase">Design and Analysis of Experiments</span></em>, 9th ed. Hoboken, NJ, USA: Wiley, 2017.</div>
+</div>
+<div id="ref-hu2026physics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">H. Hu, <span>“Why <span>AI</span>-native semiconductor manufacturing needs physics, not just data,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Sep. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/why-ai-native-semiconductor-manufacturing-needs-just-hiroshi-hu--vx1pc/">https://www.linkedin.com/pulse/why-ai-native-semiconductor-manufacturing-needs-just-hiroshi-hu--vx1pc/</a></div>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1280,7 +1312,7 @@ Figure&nbsp;1.1: Illustrative example: a model that learns a physical ratio tran
 <span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>An AI-native semiconductor enterprise is not a factory with fewer engineers. It needs stronger engineers, better managers and clearer organizational learning. AI changes the engineer's role from data screener to problem definer, model supervisor, exception interpreter and decision architect.</span>
 <span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>It changes the manager's role too. Technology managers must connect process physics, data science, production reality and business priorities, and build trust between groups that want different things: data scientists want model performance, engineers want physical credibility, production wants stability, and customers want assurance. This echoes Kejia Hu's work at Oxford Saïd Business School on human-algorithm interaction, which frames the challenge as repositioning human roles, redesigning business processes and rethinking business models as algorithms enter organizational decision-making.</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>It changes the manager's role too. Technology managers must connect process physics, data science, production reality and business priorities, and build trust between groups that want different things: data scientists want model performance, engineers want physical credibility, production wants stability, and customers want assurance. This echoes Kejia Hu's work at Oxford Saïd Business School on human-algorithm interaction, which frames the challenge as repositioning human roles, redesigning business processes and rethinking business models as algorithms enter organizational decision-making <span class="co">[</span><span class="ot">@oxford_kejiahu</span><span class="co">]</span>.</span>
 <span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a>In my experience, engineers began trusting a model only after it explained one problem they already understood, not when its accuracy number went up.</span>
 <span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a></span>
@@ -1305,8 +1337,9 @@ Figure&nbsp;1.1: Illustrative example: a model that learns a physical ratio tran
 <span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a>**Further reading**</span>
 <span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Kejia Hu and co-authors' research on human-algorithm interaction in organizations (Oxford Saïd Business School).</span>
-<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Introductory texts on statistical process control and design of experiments, for the measurement and process foundations used throughout this book.</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>For the statistical process control and design of experiments that this book builds on, see Montgomery <span class="co">[</span><span class="ot">@montgomery2019sqc; @montgomery2017doe</span><span class="co">]</span>.</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026physics</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
