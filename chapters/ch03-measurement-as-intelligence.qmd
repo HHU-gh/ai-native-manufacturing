@@ -41,7 +41,11 @@ The objective is not to remove engineers from decisions. It is to extend their a
 
 ## A worked example: predicting BOW after epi
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Published values:** the boron lattice contraction coefficient $\beta = 5.19\times10^{-24}$ cm³ (Holloway and McCarthy, 1993); Stoney's relation between film stress and curvature (Stoney, 1909); standard 300 mm wafer dimensions.
+
+**Illustrative values:** the doping and thickness ranges of the 300 wafers, the amount of strain relaxation (up to 20 percent) and the measurement scatter (1.5 µm). Holloway and McCarthy observed relaxation only above about $5\times10^{19}$ cm⁻³ in 10 µm layers, so the relaxation in this example is an assumption for teaching, not a measured effect. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 @sec-epi explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.
 
@@ -53,9 +57,9 @@ $$
 
 where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.
 
-For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 22 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.
+For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.
 
-The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (@sec-epi), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 fictional wafers:
+The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (@sec-epi), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 illustrative wafers:
 
 - **Data only:** a straight-line fit on raw inputs (doping, epi thickness, substrate thickness).
 - **Physics only:** the formula above, no fitting.
@@ -65,12 +69,12 @@ All three are trained on wafers with moderate doping and tested on a later group
 
 ```{python}
 #| label: fig-bow-predict
-#| fig-cap: "Fictional data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out."
+#| fig-cap: "Illustrative data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out."
 import numpy as np
 import matplotlib.pyplot as plt
 
 rng = np.random.default_rng(3)
-beta, r = 5e-24, 0.15                       # cm^3/atom, m
+beta, r = 5.19e-24, 0.15                    # cm^3/atom (Holloway & McCarthy 1993), m
 
 def make(n, n_lo, n_hi):
     N = 10 ** rng.uniform(np.log10(n_lo), np.log10(n_hi), n)    # boron, cm^-3
@@ -78,7 +82,7 @@ def make(n, n_lo, n_hi):
     hs = rng.normal(775e-6, 5e-6, n)                            # substrate thickness, m
     eps = beta * N
     physics = 3 * eps * hf * r**2 / hs**2 * 1e6                 # µm
-    # "true" behavior (fictional): partial relaxation at high strain-thickness, plus scatter
+    # "true" behavior (illustrative): partial relaxation at high strain-thickness, plus scatter
     relax = 1 / (1 + (eps * hf / 6e-10) ** 2)
     true = physics * (0.8 + 0.2 * relax) + rng.normal(0, 1.5, n)
     return N, hf, hs, physics, true
@@ -164,6 +168,7 @@ For an intelligent metrology system this means three things:
 
 **Sources and further reading**
 
+- H. Holloway and S. L. McCarthy, "Determination of the lattice contraction of boron-doped silicon," *Journal of Applied Physics* 73, 103–111 (1993). <https://doi.org/10.1063/1.353886>
 - G. G. Stoney, "The tension of metallic films deposited by electrolysis," *Proceedings of the Royal Society of London A* 82, 172–175 (1909).
 - US Patent 4,769,689, "Stress relief in epitaxial wafers": heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <https://patents.google.com/patent/US4769689>
 - H. Hu, "From Measurement to Intelligence: Rethinking Semiconductor Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 10, 2026. <https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/>
