@@ -439,6 +439,20 @@ window.Quarto = {
 </section>
 <section id="a-worked-example" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="a-worked-example"><span class="header-section-number">11.3</span> A worked example</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About the numbers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Published values:</strong> the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from the 1986 <em>Japanese Journal of Applied Physics</em> study; the Schmid factor of about 0.41 for silicon’s slip systems; handbook values of <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(E\)</span> for silicon.</p>
+<p><strong>Illustrative values:</strong> the idealized parabolic temperature profile and the free, unsupported wafer. Real wafers sit on supports and have non-parabolic profiles, so the result is an order-of-magnitude estimate. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
+</div>
+</div>
 <p>Take a 300 mm wafer at about 1100 °C, with <span class="math inline">\(\alpha \approx 4\times10^{-6}\)</span> K⁻¹ and <span class="math inline">\(E \approx 150\)</span> GPa, so <span class="math inline">\(\alpha E \approx 0.6\)</span> MPa/K.</p>
 <div id="cell-fig-slip-margin" class="cell" data-execution_count="1">
 <details class="code-fold">
@@ -552,7 +566,7 @@ Free-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm</code></pre>
 <ol type="1">
 <li>Repeat the estimate at 930 °C, using a CRSS of about 9 MPa. What is the new free-wafer limit for <span class="math inline">\(\Delta T\)</span>?</li>
 <li>How does the limit change for a 200 mm wafer with the same <span class="math inline">\(\Delta T\)</span>? Express your answer as an edge gradient in °C/cm.</li>
-<li>Simulate 500 fictional wafers with a slip margin drawn from a distribution, add a hidden “support wear” effect, and show how a residual model can recover it.</li>
+<li>Simulate 500 illustrative wafers with a slip margin drawn from a distribution, add a hidden “support wear” effect, and show how a residual model can recover it.</li>
 <li>Explain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.</li>
 <li>(Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?</li>
 </ol>
@@ -1135,108 +1149,114 @@ Free-wafer limit: ΔT ≈ 49 K, edge gradient ≈ 6.5 °C/cm</code></pre>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example</span></span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>Take a 300 mm wafer at about 1100 °C, with $\alpha \approx 4\times10^{-6}$ K⁻¹ and $E \approx 150$ GPa, so $\alpha E \approx 0.6$ MPa/K.</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-slip-margin</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Slip margin (resolved shear stress divided by CRSS) versus center-to-edge temperature difference, for an ideal free 300 mm wafer at about 1100 °C."</span></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>alpha, E <span class="op">=</span> <span class="fl">4e-6</span>, <span class="fl">150e9</span>          <span class="co"># 1/K, Pa</span></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="fl">0.41</span>                        <span class="co"># Schmid factor</span></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>crss <span class="op">=</span> <span class="fl">6e6</span>                      <span class="co"># Pa, ~1100 °C</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> <span class="fl">0.15</span>                        <span class="co"># m</span></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>dT <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">80</span>, <span class="dv">200</span>)</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>sigma_edge <span class="op">=</span> alpha <span class="op">*</span> E <span class="op">*</span> dT <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>tau <span class="op">=</span> m <span class="op">*</span> sigma_edge</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>margin <span class="op">=</span> tau <span class="op">/</span> crss</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>dT_limit <span class="op">=</span> crss <span class="op">/</span> (m <span class="op">*</span> alpha <span class="op">*</span> E <span class="op">/</span> <span class="dv">2</span>)</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>grad_edge <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> dT_limit <span class="op">/</span> (R <span class="op">*</span> <span class="dv">100</span>)   <span class="co"># °C per cm at the edge</span></span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>ax.plot(dT, margin, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"slip starts (ratio = 1)"</span>)</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>ax.axvline(dT_limit, color<span class="op">=</span><span class="st">"#0e9488"</span>, ls<span class="op">=</span><span class="st">":"</span>, label<span class="op">=</span><span class="ss">f"ideal limit ΔT ≈ </span><span class="sc">{</span>dT_limit<span class="sc">:.0f}</span><span class="ss"> K"</span>)</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Center-to-edge temperature difference ΔT (K)"</span>)</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Resolved shear stress / CRSS"</span>)</span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Edge hoop stress per kelvin: </span><span class="sc">{</span>alpha<span class="op">*</span>E<span class="op">/</span><span class="dv">2</span><span class="op">/</span><span class="fl">1e6</span><span class="sc">:.2f}</span><span class="ss"> MPa/K"</span>)</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Resolved shear stress per kelvin: </span><span class="sc">{</span>m<span class="op">*</span>alpha<span class="op">*</span>E<span class="op">/</span><span class="dv">2</span><span class="op">/</span><span class="fl">1e6</span><span class="sc">:.3f}</span><span class="ss"> MPa/K"</span>)</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Free-wafer limit: ΔT ≈ </span><span class="sc">{</span>dT_limit<span class="sc">:.0f}</span><span class="ss"> K, edge gradient ≈ </span><span class="sc">{</span>grad_edge<span class="sc">:.1f}</span><span class="ss"> °C/cm"</span>)</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>The estimate gives an edge hoop stress of about 0.3 MPa per kelvin, a resolved shear stress of about 0.12 MPa per kelvin, and a free-wafer limit of roughly $\Delta T \approx 50$ K.</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>Now a cross-check. For the same parabolic profile, the steepest gradient sits at the edge and equals $2\Delta T/R$. With $\Delta T = 50$ K and $R = 15$ cm, that is about 6.7 °C/cm. The 1986 study reported that slip-free epitaxy needed the maximum radial gradient below 6 to 11 °C/cm. A four-line estimate lands inside the measured window.</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Note for engineers"}</span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>These are order-of-magnitude figures. $\alpha$ and $E$ change with temperature, $E$ depends on crystal direction, and real profiles are not parabolic. The point is the scaling, not the third digit.</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>**Published values:** the critical resolved shear stress (about 6 MPa at 1100 to 1250 °C, about 9 MPa at 930 °C) and the slip-free radial gradient (below 6 to 11 °C/cm), from the 1986 *Japanese Journal of Applied Physics* study; the Schmid factor of about 0.41 for silicon's slip systems; handbook values of $\alpha$ and $E$ for silicon.</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the idealized parabolic temperature profile and the free, unsupported wafer. Real wafers sit on supports and have non-parabolic profiles, so the result is an order-of-magnitude estimate. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>Take a 300 mm wafer at about 1100 °C, with $\alpha \approx 4\times10^{-6}$ K⁻¹ and $E \approx 150$ GPa, so $\alpha E \approx 0.6$ MPa/K.</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-slip-margin</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Slip margin (resolved shear stress divided by CRSS) versus center-to-edge temperature difference, for an ideal free 300 mm wafer at about 1100 °C."</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>alpha, E <span class="op">=</span> <span class="fl">4e-6</span>, <span class="fl">150e9</span>          <span class="co"># 1/K, Pa</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="fl">0.41</span>                        <span class="co"># Schmid factor</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>crss <span class="op">=</span> <span class="fl">6e6</span>                      <span class="co"># Pa, ~1100 °C</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> <span class="fl">0.15</span>                        <span class="co"># m</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>dT <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">80</span>, <span class="dv">200</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>sigma_edge <span class="op">=</span> alpha <span class="op">*</span> E <span class="op">*</span> dT <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>tau <span class="op">=</span> m <span class="op">*</span> sigma_edge</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>margin <span class="op">=</span> tau <span class="op">/</span> crss</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>dT_limit <span class="op">=</span> crss <span class="op">/</span> (m <span class="op">*</span> alpha <span class="op">*</span> E <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>grad_edge <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> dT_limit <span class="op">/</span> (R <span class="op">*</span> <span class="dv">100</span>)   <span class="co"># °C per cm at the edge</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>ax.plot(dT, margin, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"slip starts (ratio = 1)"</span>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>ax.axvline(dT_limit, color<span class="op">=</span><span class="st">"#0e9488"</span>, ls<span class="op">=</span><span class="st">":"</span>, label<span class="op">=</span><span class="ss">f"ideal limit ΔT ≈ </span><span class="sc">{</span>dT_limit<span class="sc">:.0f}</span><span class="ss"> K"</span>)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Center-to-edge temperature difference ΔT (K)"</span>)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Resolved shear stress / CRSS"</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Edge hoop stress per kelvin: </span><span class="sc">{</span>alpha<span class="op">*</span>E<span class="op">/</span><span class="dv">2</span><span class="op">/</span><span class="fl">1e6</span><span class="sc">:.2f}</span><span class="ss"> MPa/K"</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Resolved shear stress per kelvin: </span><span class="sc">{</span>m<span class="op">*</span>alpha<span class="op">*</span>E<span class="op">/</span><span class="dv">2</span><span class="op">/</span><span class="fl">1e6</span><span class="sc">:.3f}</span><span class="ss"> MPa/K"</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Free-wafer limit: ΔT ≈ </span><span class="sc">{</span>dT_limit<span class="sc">:.0f}</span><span class="ss"> K, edge gradient ≈ </span><span class="sc">{</span>grad_edge<span class="sc">:.1f}</span><span class="ss"> °C/cm"</span>)</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>The estimate gives an edge hoop stress of about 0.3 MPa per kelvin, a resolved shear stress of about 0.12 MPa per kelvin, and a free-wafer limit of roughly $\Delta T \approx 50$ K.</span>
 <span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>*Lesson: a back-of-envelope model tells you which variables matter before any data arrives.*</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>Now a cross-check. For the same parabolic profile, the steepest gradient sits at the edge and equals $2\Delta T/R$. With $\Delta T = 50$ K and $R = 15$ cm, that is about 6.7 °C/cm. The 1986 study reported that slip-free epitaxy needed the maximum radial gradient below 6 to 11 °C/cm. A four-line estimate lands inside the measured window.</span>
 <span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## Where the margin goes</span></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>The 50 K figure is a ceiling for an ideal, free wafer. Production wafers spend their margin in four places:</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Note for engineers"}</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>These are order-of-magnitude figures. $\alpha$ and $E$ change with temperature, $E$ depends on crystal direction, and real profiles are not parabolic. The point is the scaling, not the third digit.</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gravity and contact.** A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge.</span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Edge condition.** Chips and micro-damage at the bevel act as dislocation sources, so slip can start below the bulk CRSS.</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Crystal chemistry.** Interstitial oxygen and oxygen precipitates (@sec-two-answers) pin or release dislocations, so the effective limit varies from one crystal to the next.</span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Transients.** Ramp-up and cool-down often create steeper gradients than the steady-state step the recipe is tuned for.</span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>In my experience, most slip we traced back came from support contact, not from the peak-temperature step.</span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>*Lesson: the physics gives the ceiling; the residual is where data earns its place.*</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the AI model</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>*Lesson: a back-of-envelope model tells you which variables matter before any data arrives.*</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Where the margin goes</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>The 50 K figure is a ceiling for an ideal, free wafer. Production wafers spend their margin in four places:</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gravity and contact.** A 300 mm wafer sags on its supports. Work on silicon epitaxy above 1100 °C traced edge slip to thermal, gravitational and contact stress acting together at the supporting edge.</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Edge condition.** Chips and micro-damage at the bevel act as dislocation sources, so slip can start below the bulk CRSS.</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Crystal chemistry.** Interstitial oxygen and oxygen precipitates (@sec-two-answers) pin or release dislocations, so the effective limit varies from one crystal to the next.</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Transients.** Ramp-up and cool-down often create steeper gradients than the steady-state step the recipe is tuned for.</span>
 <span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>A classifier trained on zone temperatures and pass/fail slip labels learns one chamber's habits. Change the support ring, the wafer thickness or the ramp rate, and its thresholds no longer mean anything. A physics-first model is built differently:</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>In my experience, most slip we traced back came from support contact, not from the peak-temperature step.</span>
 <span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Compute a slip margin per wafer and step:** resolved shear stress estimated from the measured temperature map, divided by CRSS at that temperature.</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Let machine learning model the residual:** edge condition, support wear, incoming oxygen and ramp behavior explain why wafers at the same margin behave differently.</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Use the margin for decisions:** low-margin wafers go to edge inspection first; chamber matching targets margin, not only peak temperature.</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>*Lesson: the physics gives the ceiling; the residual is where data earns its place.*</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the AI model</span></span>
 <span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>Because the margin is expressed in physical units, it transfers across chambers and recipes. A raw temperature threshold rarely does.</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>A classifier trained on zone temperatures and pass/fail slip labels learns one chamber's habits. Change the support ring, the wafer thickness or the ramp rate, and its thresholds no longer mean anything. A physics-first model is built differently:</span>
 <span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>*Lesson: put physics in the feature, and let data explain what physics leaves out.*</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to validate it</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Compute a slip margin per wafer and step:** resolved shear stress estimated from the measured temperature map, divided by CRSS at that temperature.</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Let machine learning model the residual:** edge condition, support wear, incoming oxygen and ramp behavior explain why wafers at the same margin behave differently.</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Use the margin for decisions:** low-margin wafers go to edge inspection first; chamber matching targets margin, not only peak temperature.</span>
 <span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>Slip labels are sparse and late, so validation needs care:</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>Because the margin is expressed in physical units, it transfers across chambers and recipes. A raw temperature threshold rarely does.</span>
 <span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Check that slip rate rises with computed margin across at least two chambers, not just within one.</span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Hold out a recipe change and test whether the margin still ranks risk correctly.</span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Compare predicted slip location (edge versus support contact) with inspection maps, not only wafer-level counts.</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>*Lesson: put physics in the feature, and let data explain what physics leaves out.*</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to validate it</span></span>
 <span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>If the margin ranks risk correctly on a chamber it never saw, the model has learned physics. If it only works on the training chamber, it has learned the chamber.</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>Slip labels are sparse and late, so validation needs care:</span>
 <span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>*Lesson: test transfer, not just accuracy.*</span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## Closing</span></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Check that slip rate rises with computed margin across at least two chambers, not just within one.</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Hold out a recipe change and test whether the margin still ranks risk correctly.</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Compare predicted slip location (edge versus support contact) with inspection maps, not only wafer-level counts.</span>
 <span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>Slip is an old problem, which makes it a good test for AI-native manufacturing. The physics has been known for decades. The opportunity is to compute it on every wafer and let data handle the part physics cannot see.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>If the margin ranks risk correctly on a chamber it never saw, the model has learned physics. If it only works on the training chamber, it has learned the chamber.</span>
 <span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>More than once, a chamber that matched on peak temperature still produced slip, and the answer was in the ramp and the support, not in the setpoint.</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>*Lesson: test transfer, not just accuracy.*</span>
 <span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Closing</span></span>
 <span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>Slip is an old problem, which makes it a good test for AI-native manufacturing. The physics has been known for decades. The opportunity is to compute it on every wafer and let data handle the part physics cannot see.</span>
 <span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Repeat the estimate at 930 °C, using a CRSS of about 9 MPa. What is the new free-wafer limit for $\Delta T$?</span>
-<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>How does the limit change for a 200 mm wafer with the same $\Delta T$? Express your answer as an edge gradient in °C/cm.</span>
-<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Simulate 500 fictional wafers with a slip margin drawn from a distribution, add a hidden "support wear" effect, and show how a residual model can recover it.</span>
-<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.</span>
-<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>More than once, a chamber that matched on peak temperature still produced slip, and the answer was in the ramp and the support, not in the setpoint.</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
 <span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>"Critical Radial Temperature Gradient Inducing Slip Dislocations in Silicon Epitaxy Using Dual Heating of the Two Surfaces of a Wafer," *Japanese Journal of Applied Physics* 25, 1619 (1986).</span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>D. Carlson, "Stress and Defect Generation in Si Epitaxy," *MRS Online Proceedings Library* 795, U5.12 (2003).</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Repeat the estimate at 930 °C, using a CRSS of about 9 MPa. What is the new free-wafer limit for $\Delta T$?</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>How does the limit change for a 200 mm wafer with the same $\Delta T$? Express your answer as an edge gradient in °C/cm.</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Simulate 500 illustrative wafers with a slip margin drawn from a distribution, add a hidden "support wear" effect, and show how a residual model can recover it.</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain why a classifier that uses chamber ID and peak temperature as inputs can score well on a random split but fail on a new chamber.</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Which sensor or measurement would you add first to estimate the temperature map more accurately, and why?</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>"Critical Radial Temperature Gradient Inducing Slip Dislocations in Silicon Epitaxy Using Dual Heating of the Two Surfaces of a Wafer," *Japanese Journal of Applied Physics* 25, 1619 (1986).</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>D. Carlson, "Stress and Defect Generation in Si Epitaxy," *MRS Online Proceedings Library* 795, U5.12 (2003).</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
