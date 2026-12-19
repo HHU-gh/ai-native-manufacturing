@@ -30,28 +30,32 @@ Nucleation rate rises steeply with oxygen supersaturation and with vacancy conce
 
 ## A worked example: the drift that was not there
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Published values:** that preferential etching has been found to give higher BMD densities than laser scattering tomography on the same Czochralski wafers (the *Solid State Phenomena* comparison listed in the sources); the nucleation temperature range of roughly 650 to 800 °C.
+
+**Illustrative values:** the etch-to-LST ratio of 1.6, the oxygen levels, the BMD law, the number of wafers and reference wafers, and the scatter. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 Imagine a fab that wants an AI model to predict BMD density, so it can flag wafers whose gettering may be too weak before they enter a long process. It has 240 wafers from three positions along several ingots, two anneal recipes, and BMD measurements taken over six months.
 
 The first model looks excellent in testing. Then, from month four, its predictions are suddenly about 40 percent too low. The team suspects a crystal growth change and opens an investigation.
 
-The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities. In our fictional fab, etch reports about 1.6 times the LST value.
+The cause is simpler. In month four, routine measurements moved from a laser scattering tomography (LST) tool to preferential etching, in which a chemical etch makes defects visible as small pits under a microscope. Each method has its own smallest detectable size and its own counting rules. Published comparisons of etch and LST on the same Czochralski wafers have found etch giving higher densities. In our illustrative fab, etch reports about 1.6 times the LST value.
 
 ```{python}
 #| label: fig-drift
-#| fig-cap: "Fictional data: the apparent drift from month 4 comes from the change of measurement method, not from the crystal."
+#| fig-cap: "Illustrative data: the apparent drift from month 4 comes from the change of measurement method, not from the crystal."
 import numpy as np
 import matplotlib.pyplot as plt
 
 rng = np.random.default_rng(7)
 n = 240
 month = np.repeat(np.arange(1, 7), n // 6)
-oxygen = rng.normal(12.0, 1.0, n)          # dissolved oxygen, ppma (fictional)
+oxygen = rng.normal(12.0, 1.0, n)          # dissolved oxygen, ppma (illustrative)
 position = rng.integers(0, 3, n)           # 0 seed end, 1 middle, 2 tail
 nucleation_h = rng.choice([2.0, 4.0], n)   # hours in the nucleation window
 
-# "True" BMD density in 1e9 cm^-3 (fictional physics-shaped law)
+# "True" BMD density in 1e9 cm^-3 (illustrative physics-shaped law)
 true_bmd = 0.15 * np.exp(0.25 * (oxygen - 10)) * (1 + 0.3 * (2 - position)) * nucleation_h
 method = np.where(month >= 4, "etch", "LST")
 measured = true_bmd * np.where(method == "etch", 1.6, 1.0) * rng.lognormal(0, 0.12, n)
@@ -78,7 +82,7 @@ The fix takes three steps:
 
 ```{python}
 #| label: tbl-bridge
-#| tbl-cap: "Fictional data: model error before and after recording the method and bridging it with 12 reference wafers."
+#| tbl-cap: "Illustrative data: model error before and after recording the method and bridging it with 12 reference wafers."
 # Bridge: 12 reference wafers measured by both methods
 ref = rng.choice(n, 12, replace=False)
 lst_ref = true_bmd[ref] * rng.lognormal(0, 0.08, 12)
@@ -107,7 +111,7 @@ pd.DataFrame({
     f"Bridge factor etch/LST = {factor:.2f} ± {factor_sd*factor:.2f}")
 ```
 
-In this fictional fab, recording the method and bridging it brings the model's error back to its original level. In the newsletter version of this example, a data-only model trained on recipe names also failed when a new anneal recipe arrived, while the physics-feature model held: it had learned nucleation, not recipe names.
+In this illustrative fab, recording the method and bridging it brings the model's error back to its original level. In the newsletter version of this example, a data-only model trained on recipe names also failed when a new anneal recipe arrived, while the physics-feature model held: it had learned nucleation, not recipe names.
 
 *Lesson: before you blame the process for a drift, check whether the measurement changed.*
 
