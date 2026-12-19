@@ -1,0 +1,360 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AI 原生制造",
+    "section": "",
+    "text": "前言\n免费在线版（中文）。草稿，2026 年 12 月。\n互联的工厂并不自动等于智能的工厂。过去十年，半导体制造企业把设备连了起来，收集了前所未有的海量数据，几乎为每件事都做了看板。然而，最难的工程决策，例如是否放行一个批次、是否扣留一批出货、是否修改工艺配方、是否通知客户，并没有因此变得容易多少。\n本书讨论的正是如何弥合这一差距。本书的观点是：当 AI 建立在业界早已熟知的三件事之上时，它才能在晶圆厂中赢得信任，这三件事是物理、量测和清晰的决策归属。",
+    "crumbs": [
+      "前言"
+    ]
+  },
+  {
+    "objectID": "index.html#本书适合谁读",
+    "href": "index.html#本书适合谁读",
+    "title": "AI 原生制造",
+    "section": "本书适合谁读",
+    "text": "本书适合谁读\n\n工程师：工艺、量测、质量和良率工程师，希望使用 AI 而不丧失物理上的可信度。\n管理者：需要决定 AI 在哪些地方提供建议、在哪些地方可以执行，以及上线后如何治理。\n学生：希望了解机器学习如何与真实的制造物理相结合。每章末尾都有”课堂练习”一节，包含习题、代码和数据。",
+    "crumbs": [
+      "前言"
+    ]
+  },
+  {
+    "objectID": "index.html#每章的结构",
+    "href": "index.html#每章的结构",
+    "title": "AI 原生制造",
+    "section": "每章的结构",
+    "text": "每章的结构\n\n一个开篇问题，以及一句任何人都能理解的”为什么重要”。\n相关的物理或量测原理，每个术语在首次出现时都会解释。\n一个实例。每个实例都附有”关于数据”说明框：取自公开文献的数值均注明出处；其余数值均为示意值，仅用于演示和帮助理解方法，并非实验结果。在线版中的 Python 代码可以运行和修改。\n面向 AI 原生工厂的实践规则，以及一句话要点。\n“课堂练习”：习题、数据集和延伸阅读。",
+    "crumbs": [
+      "前言"
+    ]
+  },
+  {
+    "objectID": "index.html#本书的由来",
+    "href": "index.html#本书的由来",
+    "title": "AI 原生制造",
+    "section": "本书的由来",
+    "text": "本书的由来\n本书各章源于 2026 年开始的每周 LinkedIn 专栏 AI-Native Manufacturing Notes。读者的提问和评论塑造了书中的许多论点，感谢每一位参与讨论的朋友。\n在晶圆制造领域工作多年，我见过不少 AI 项目因为数据科学家和工艺工程师”语言不通”而失败。我写这本书，是希望工程师学会质疑自己的数据，数据科学家学会尊重物理。",
+    "crumbs": [
+      "前言"
+    ]
+  },
+  {
+    "objectID": "index.html#关于作者",
+    "href": "index.html#关于作者",
+    "title": "AI 原生制造",
+    "section": "关于作者",
+    "text": "关于作者\nHiroshi (Hao) Hu，物理学博士，半导体技术高管，从事 300 mm 硅片、外延和 SOI 工作，拥有技术科学博士（D.Sc. (Tech)）和 EMBA 学位。IEEE 高级会员，复旦大学兼职教授，撰写关于物理信息 AI 与 AI 原生制造的文章。\n\n\n\n\n\n\n注记\n\n\n\n这是一份持续更新的草稿。欢迎通过代码仓库的 issue 页面提出建议和指正。",
+    "crumbs": [
+      "前言"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html",
+    "href": "chapters/ch01-physics-not-just-data.html",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "",
+    "text": "1.1 互联的工厂不等于智能的工厂\n为什么重要。 忽视工艺物理的 AI，在试点阶段看起来表现出色，一旦工艺发生变化，便会悄无声息地失效。在晶圆厂里，悄无声息的失效意味着报废的晶圆、漏到客户端的不良品，或者工程师不再信任这个工具。\n过去几年，半导体制造企业在制造执行系统（manufacturing execution system, MES）、统计过程控制（statistical process control, SPC）、自动检测、先进量测和工厂看板上投入巨大。我们已经非常善于连接设备、收集数据。但仅靠更多的数据，并没有缩短根因分析的时间，没有降低产品风险，也没有让最难的工程决策变得更容易。\n我在 200 mm 和 300 mm 硅片制造中每天都能看到这一点。放行一个批次、扣留一批出货、调整工艺窗口、修改检测配方或通知客户，这样的单个决策很少只依赖一个数据流。工程师必须把晶体生长条件、晶圆几何参数、抛光和清洗结果、表面检测图、体缺陷信息、客户规格和认证历史放在一起看，而且往往是在真实的不确定性下做判断。\nAI 可以提供帮助，但前提是它被嵌入这样的工程情境中，而不是外挂在上面。\n要点：数据是必要的，但你真正要改进的是决策。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#ai-部署不是一个软件项目",
+    "href": "chapters/ch01-physics-not-just-data.html#ai-部署不是一个软件项目",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.2 AI 部署不是一个软件项目",
+    "text": "1.2 AI 部署不是一个软件项目\n常见的错误是把 AI 应用当作一次技术升级：用哪种算法、哪个平台、接入多少数据源。这些问题都合理，但都不是首先要问的。更好的首要问题是运营层面的：\n\n我们究竟要改进哪一个工程决策？\n模型必须遵守哪些物理机理？\n一次误报的代价与一次漏检的代价相比如何？\n谁有权推翻 AI 的建议？\n模型上线后如何监控？\n\nAI 进入的工厂早已有多年形成的工艺归属、客户承诺、质量关卡和工程习惯。如果它不能融入这样的环境，就只会停留在一个令人印象深刻的试点，永远不会成为值得信赖的运营能力。\n要点：先问哪个决策会改变，再问用哪种算法。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#从物理出发而不是从数据出发",
+    "href": "chapters/ch01-physics-not-just-data.html#从物理出发而不是从数据出发",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.3 从物理出发，而不是从数据出发",
+    "text": "1.3 从物理出发，而不是从数据出发\n在硅片制造中，缺陷不只是训练集中的标签。它们受热历史、杂质行为、晶体生长动力学、机械应力、表面加工和量测灵敏度的共同影响。只用历史模式训练的模型，可能在验证中表现很好，却在工艺一发生偏移时就失效。\n物理信息 AI（physics-informed AI）并不意味着每个模型都必须是一个物理方程。它意味着物理和工艺知识从第一天起就决定以下四件事：\n\n数据结构： 哪些量测结果属于同一组，每个结果必须附带哪些条件。\n特征： 使用应力、温度梯度或溶解氧等物理量，而不是设备名称或配方编号。\n约束： 模型绝不允许预测的结果，例如负的厚度，或违反质量守恒的缺陷密度。\n验收标准： 在模型未见过的条件下进行测试，而不仅是随机划分数据后的准确率。\n\n这就是为什么工艺工程师、量测工程师和缺陷专家需要在模型设计阶段就参与进来，而不只是在部署时才参与。\n要点：把物理放进模型的输入和测试中，让数据去解释物理没有涵盖的部分。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#一个简单的示例",
+    "href": "chapters/ch01-physics-not-just-data.html#一个简单的示例",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.4 一个简单的示例",
+    "text": "1.4 一个简单的示例\n\n\n\n\n\n\n注记关于数据\n\n\n\n示意值： 本例中的所有数据，包括缺陷规律、两个腔体的应力范围和噪声，都是为说明这一模式而虚构的。它们仅用于演示和帮助理解方法，并非实验结果。\n\n\n设想有两个根据工艺条件预测晶圆缺陷率的模型。模型 A 以腔体名称和配方编号为输入。模型 B 使用驱动缺陷的物理量，这里是一个简单的应力比。两个模型都在一个腔体上训练，然后用于另一个温度更高的腔体。\n\n\n代码\nimport numpy as np\nimport matplotlib.pyplot as plt\nplt.rcParams[\"font.sans-serif\"] = [\"Noto Sans CJK SC\", \"Noto Sans CJK JP\", \"DejaVu Sans\"]\nplt.rcParams[\"axes.unicode_minus\"] = False\n\nrng = np.random.default_rng(1)\n\ndef true_defect_rate(stress_ratio):\n    # 应力比接近 1 时缺陷急剧上升（示意规律）\n    return 100 / (1 + np.exp(-12 * (stress_ratio - 0.8)))\n\n# 腔体 1（训练）：应力比 0.4 至 0.85\ns1 = rng.uniform(0.4, 0.85, 200)\ny1 = true_defect_rate(s1) + rng.normal(0, 3, s1.size)\n# 腔体 2（新腔体，温度更高）：应力比 0.6 至 1.0\ns2 = rng.uniform(0.6, 1.0, 200)\ny2 = true_defect_rate(s2) + rng.normal(0, 3, s2.size)\n\n# 模型 A：学习腔体 1 的平均缺陷率（代表\"腔体 + 配方\"类特征）\npred_A = np.full_like(y2, y1.mean())\n# 模型 B：用物理比值在腔体 1 上拟合逻辑曲线\nlogit = np.log(np.clip(y1, 1, 99) / (100 - np.clip(y1, 1, 99)))\ncoef = np.polyfit(s1, logit, 1)\npred_B = 100 / (1 + np.exp(-(coef[0] * s2 + coef[1])))\n\nerr = lambda p: np.mean(np.abs(p - y2))\nfig, ax = plt.subplots(figsize=(6, 3.5))\nax.scatter(s2, y2, s=8, color=\"#1f3b63\", alpha=0.5, label=\"腔体 2，实测\")\norder = np.argsort(s2)\nax.plot(s2[order], pred_B[order], color=\"#0e9488\", lw=2, label=f\"模型 B，物理特征（误差 {err(pred_B):.1f}）\")\nax.plot(s2[order], pred_A[order], color=\"#e08a00\", lw=2, label=f\"模型 A，仅用设置（误差 {err(pred_A):.1f}）\")\nax.set_xlabel(\"应力比（施加应力 / 材料极限）\")\nax.set_ylabel(\"缺陷率（任意单位）\")\nax.legend(fontsize=8, loc=\"upper left\")\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n图 1.1: 示意示例：学习物理比值的模型可以迁移到新腔体；学习旧腔体设置的模型则不能。\n\n\n\n\n\n模型 A 记住了第一个腔体。模型 B 学到了一种可以迁移的关系，因为它的输入在两个腔体中含义相同。这是全书的核心思想，后续章节会用真实的物理反复回到这一点：第 4 章讨论量测方法，第 11 章讨论热滑移。\n要点：有物理含义的特征可以迁移；设置名称不能。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#明确界定人与-ai-的决策权",
+    "href": "chapters/ch01-physics-not-just-data.html#明确界定人与-ai-的决策权",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.5 明确界定人与 AI 的决策权",
+    "text": "1.5 明确界定人与 AI 的决策权\n许多组织把 AI 作为推荐引擎引入，却从未决定由谁负责接受、拒绝或推翻它的建议。结果可想而知：工程师悄悄忽略他们不信任的模型，管理者期望工作量立即下降，操作员照着自己并不完全理解的输出去做。这些都不健康，也都无法规模化。\n一种实用的结构把 AI 的参与分为三个层级：\n\n\n\n\n\n\n\n\n层级\nAI 做什么\n谁来决策\n\n\n\n\n1. 支持\n可视化并排定优先级\n由人做决定\n\n\n2. 建议\n提出行动建议：扣批、配方复核、设备检查、增加抽样\n由人审核并记录决策\n\n\n3. 自动\n在预先批准的范围内对低风险决策采取行动\n由系统执行，人工复核例外情况\n\n\n\n这样可以避免在完全自动化和纯人工判断之间做非此即彼的选择。现实的目标是受监督的自主，决策权按决策类型逐一赢得（第 8 章）。\n要点：在模型上线之前，先决定每个决策归谁负责。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#把-ai-当作管理体系而不是一次性项目",
+    "href": "chapters/ch01-physics-not-just-data.html#把-ai-当作管理体系而不是一次性项目",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.6 把 AI 当作管理体系，而不是一次性项目",
+    "text": "1.6 把 AI 当作管理体系，而不是一次性项目\n上线时表现良好的模型，可能随着设备升级、配方变更、检测阈值调整或产品组合变化而变得不可靠。半导体制造是动态的，因此围绕 AI 的治理也必须是动态的。这意味着要事先明确：\n\n归属： 谁对模型的决策负责。\n复核频率和重新训练的触发条件： 例如维护事件、配方变更或新产品导入之后。\n数据质量检查： 包括量测方法是否发生了变化（第 4 章）。\n升级处理规则： 模型不确定或超出适用范围时怎么办。\n准确率以外的衡量指标： 工程周期时间、误报负担、避免的漏检，以及不同团队之间的决策一致性。\n\nAI 还必须存在于工程师日常工作的地方，即 SPC 评审、MES 处置、质量关卡和客户工程流程之中，而不是一个没人打开的独立看板。\n要点：没有负责人和复核周期的模型，会在无声中退化。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#五步框架",
+    "href": "chapters/ch01-physics-not-just-data.html#五步框架",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.7 五步框架",
+    "text": "1.7 五步框架\n在规划物理信息 AI 的部署时，我采用五个步骤：\n\n定义要改进的物理决策。\n梳理证据链： 工艺、量测、检测、产品历史和工程知识。\n设定决策边界： 可视化、建议还是自动化，以及哪些环节必须保留人工复核。\n衡量准确率以外的运营影响。\n部署后持续治理： 通过归属、复核和退役规则。\n\n这个框架刻意保持简单。它不取代技术层面的 AI 方法，而是帮助管理者在实施前后提出更好的问题。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#更大的转变在组织层面",
+    "href": "chapters/ch01-physics-not-just-data.html#更大的转变在组织层面",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.8 更大的转变在组织层面",
+    "text": "1.8 更大的转变在组织层面\nAI 原生的半导体企业并不是一个工程师更少的工厂。它需要更强的工程师、更好的管理者和更清晰的组织学习。AI 把工程师的角色从数据筛查者转变为问题定义者、模型监督者、例外解释者和决策架构师。\n它也改变了管理者的角色。技术管理者必须把工艺物理、数据科学、生产现实和商业优先级连接起来，并在诉求不同的群体之间建立信任：数据科学家要模型性能，工程师要物理可信度，生产要稳定，客户要保证。这与牛津大学赛德商学院 Kejia Hu 关于人与算法交互的研究相呼应：她把这一挑战概括为，在算法进入组织决策时重新定位人的角色、重新设计业务流程、重新思考商业模式。她提出的 AI 转型四层级框架，从自动化和个性化延伸到运营创新和商业模式创新 [1]。\n根据我的经验，工程师开始信任一个模型，不是在它的准确率提高之后，而是在它解释了一个他们早已理解的问题之后。\n工业 4.0 把工厂连接了起来。下一个挑战是让它在技术上智能、在运营上可信、在管理上可问责。这更多取决于我们如何把 AI 融入真实的工程决策工作，而不是算法本身。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#要点",
+    "href": "chapters/ch01-physics-not-just-data.html#要点",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.9 要点",
+    "text": "1.9 要点\n\n数据是必要的，但你要改进的是决策。\n物理应进入模型的输入、约束和测试。\n有物理含义的特征可以迁移；设置名称不能。\n在上线之前，决定每个 AI 参与的决策归谁负责。\n把 AI 当作管理体系来治理，而不是一个项目。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01-physics-not-just-data.html#课堂练习",
+    "href": "chapters/ch01-physics-not-just-data.html#课堂练习",
+    "title": "1  为什么 AI 原生制造需要物理，而不仅是数据",
+    "section": "1.10 课堂练习",
+    "text": "1.10 课堂练习\n习题\n\n选择你熟悉的某个制造过程中的一个决策（例如某道量测工序之后的批次放行）。列出工程师目前使用的证据，并标出哪些可以被模型直接使用。\n在上面的示例中，把腔体 2 的应力范围改为 0.4 至 0.85（与腔体 1 相同）。现在两个模型相比如何？解释为什么随机划分训练集和测试集会掩盖模型 A 的弱点。\n针对 AI 参与的三个层级，各举一个晶圆厂中的决策实例，并说明一个决策升级到更高层级之前必须满足哪些条件。\n为一个模型起草治理计划：负责人、复核频率、三个重新训练的触发条件和两条升级处理规则。\n\n延伸阅读\n本书所依托的统计过程控制和实验设计，参见 Montgomery 的著作 [2], [3]。\n本章扩展自 AI-Native Manufacturing Notes 专栏的一期 [4]。\n\n\n\n\n\n\n[1] K. Hu, S. Lam, T. Wu, and J. S. D. Xu, Navigating AI Transformation: Business Innovation, Strategy, and Risk. Cham, Switzerland: Springer Nature, 2027. Available: https://link.springer.com/book/9783032288691\n\n\n[2] D. C. Montgomery, Introduction to Statistical Quality Control, 8th ed. Hoboken, NJ, USA: Wiley, 2019.\n\n\n[3] D. C. Montgomery, Design and Analysis of Experiments, 9th ed. Hoboken, NJ, USA: Wiley, 2017.\n\n\n[4] H. Hu, “Why AI-native semiconductor manufacturing needs physics, not just data,” AI-Native Manufacturing Notes (LinkedIn), Sep. 2026, Accessed: Dec. 19, 2026. [Online]. Available: https://www.linkedin.com/pulse/why-ai-native-semiconductor-manufacturing-needs-just-hiroshi-hu--vx1pc/",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>为什么 AI 原生制造需要物理，而不仅是数据</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch02-silicon-to-epi.html",
+    "href": "chapters/ch02-silicon-to-epi.html",
+    "title": "2  从硅到外延：为什么 AI 芯片始于晶圆",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>从硅到外延：为什么 AI 芯片始于晶圆</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch03-measurement-as-intelligence.html",
+    "href": "chapters/ch03-measurement-as-intelligence.html",
+    "title": "3  量测即智能",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>量测即智能</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04-same-wafer-two-answers.html",
+    "href": "chapters/ch04-same-wafer-two-answers.html",
+    "title": "4  同一片晶圆，两个答案：量测方法与 AI 标签",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>同一片晶圆，两个答案：量测方法与 AI 标签</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html",
+    "href": "chapters/ch05-uncertainty.html",
+    "title": "5  不确定度：一个数字究竟说明了什么",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第一部分　基础：物理、材料与量测",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>不确定度：一个数字究竟说明了什么</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch06-missing-link.html",
+    "href": "chapters/ch06-missing-link.html",
+    "title": "6  缺失的一环：从 AI 模型到制造决策",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第二部分　从预测到决策",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>缺失的一环：从 AI 模型到制造决策</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html",
+    "href": "chapters/ch07-spc-to-adaptive-control.html",
+    "title": "7  从 SPC 到自适应过程控制",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第二部分　从预测到决策",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>从 SPC 到自适应过程控制</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html",
+    "href": "chapters/ch08-decision-authority.html",
+    "title": "8  决策权：AI 何时可以自主行动？",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第二部分　从预测到决策",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>决策权：AI 何时可以自主行动？</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html",
+    "href": "chapters/ch09-first-decision.html",
+    "title": "9  第一个决策：让 AI 决定何时量测",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第二部分　从预测到决策",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>第一个决策：让 AI 决定何时量测</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch10-adaptive-sampling-vm.html",
+    "href": "chapters/ch10-adaptive-sampling-vm.html",
+    "title": "10  自适应抽样与虚拟量测的实践",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第二部分　从预测到决策",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>自适应抽样与虚拟量测的实践</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11-will-this-wafer-slip.html",
+    "href": "chapters/ch11-will-this-wafer-slip.html",
+    "title": "11  这片晶圆会滑移吗？热应力与 AI",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第三部分　以物理为先的实例",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>这片晶圆会滑移吗？热应力与 AI</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch12-flatness-hybrid-bonding.html",
+    "href": "chapters/ch12-flatness-hybrid-bonding.html",
+    "title": "12  晶圆平坦度与混合键合时代",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第三部分　以物理为先的实例",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>晶圆平坦度与混合键合时代</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch13-autonomous-lab.html",
+    "href": "chapters/ch13-autonomous-lab.html",
+    "title": "13  自主实验室教会我的量测之道",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第三部分　以物理为先的实例",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>自主实验室教会我的量测之道</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html",
+    "href": "chapters/ch14-last-millimeter.html",
+    "title": "14  最后一毫米：包装环节的 AI 检测",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第三部分　以物理为先的实例",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>最后一毫米：包装环节的 AI 检测</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch15-more-than-an-ai-team.html",
+    "href": "chapters/ch15-more-than-an-ai-team.html",
+    "title": "15  AI 原生制造需要的不只是一支 AI 团队",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第四部分　构建 AI 原生企业",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>AI 原生制造需要的不只是一支 AI 团队</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16-buy-leverage-own.html",
+    "href": "chapters/ch16-buy-leverage-own.html",
+    "title": "16  购买、借力、自有：架构与开源货架",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第四部分　构建 AI 原生企业",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>购买、借力、自有：架构与开源货架</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch17-testing-ai-tools.html",
+    "href": "chapters/ch17-testing-ai-tools.html",
+    "title": "17  在真实工厂问题上测试 AI 工具",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第四部分　构建 AI 原生企业",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>在真实工厂问题上测试 AI 工具</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html",
+    "href": "chapters/ch18-piasm.html",
+    "title": "18  迈向物理信息驱动的自主制造（PIASM）",
+    "section": "",
+    "text": "注记\n\n\n\n翻译中。 本章中文版将在英文版定稿后发布。现在可以先阅读英文版。",
+    "crumbs": [
+      "第五部分　展望",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>迈向物理信息驱动的自主制造（PIASM）</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-glossary.html",
+    "href": "chapters/appendix-glossary.html",
+    "title": "附录 A — 术语表（中文 / English）",
+    "section": "",
+    "text": "本表是中文版的术语基准。正文中术语首次出现时附英文，之后只用中文；晶圆参数名称保留英文。\n\n\n\n\n\n\n\n\n中文\nEnglish\n简要定义\n\n\n\n\n体微缺陷\nBulk micro defect (BMD)\n晶圆内部的氧沉淀，可吸除金属沾污\n\n\n洁净区\nDenuded zone\n晶圆表面附近无沉淀的区域，器件在此制作\n\n\n外延\nEpitaxy (epi)\n在晶圆上生长一层薄的单晶层\n\n\n混合键合\nHybrid bonding\n晶圆或芯片之间铜对铜与介质的直接键合\n\n\n激光散射层析\nLaser scattering tomography (LST)\n利用散射光无损统计晶圆内部缺陷的方法\n\n\n量测\nMetrology\n对晶圆和工艺特性的测量\n\n\n择优腐蚀\nPreferential etching\n使晶体缺陷显现为蚀坑的化学腐蚀\n\n\n滑移\nSlip\n晶体在热应力或机械应力下的塑性变形\n\n\n临界分切应力\nCritical resolved shear stress (CRSS)\n位错开始滑移时的切应力\n\n\n虚拟量测\nVirtual metrology\n用工艺数据预测量测结果，而非实际测量\n\n\n翘曲 / 弯曲度\nWarpage / BOW\n晶圆或衬底的面外变形；参数名保留 BOW\n\n\n统计过程控制\nStatistical process control (SPC)\n用统计方法监控过程是否处于受控状态\n\n\n制造执行系统\nManufacturing execution system (MES)\n记录和管理生产批次与流程的系统\n\n\n批次间控制\nRun-to-run (R2R) control\n根据上一批次的量测结果调整下一批次的工艺参数\n\n\n量测系统分析 / 量具重复性与再现性\nMeasurement system analysis (MSA) / Gauge R&R\n评估量测误差中重复性与再现性所占比例的方法\n\n\n不确定度\nMeasurement uncertainty\n表征可合理赋予被测量的值的分散性的参数\n\n\n决策权\nDecision authority\nAI 可在何种范围内建议、执行或自主行动\n\n\n数字孪生\nDigital twin\n反映实际工艺或设备行为的计算模型\n\n\n监控片\nMonitor wafer\n定期运行、用于监控设备状态的测试晶圆\n\n\n不合格品报告\nNonconformance report (NCR)\n记录不符合要求的产品及其处置的报告\n\n\n纠正与预防措施\nCorrective and preventive action (CAPA)\n消除问题根因并防止再发生的措施\n\n\n物理信息驱动的自主半导体制造\nPhysics-informed autonomous semiconductor manufacturing (PIASM)\n本书第 18 章讨论的概念",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>术语表（中文 / English）</span>"
+    ]
+  }
+]

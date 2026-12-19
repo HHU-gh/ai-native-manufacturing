@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="以物理为先，让 AI 在半导体制造中值得信赖。免费在线版（中文）。">
+
+<title>1&nbsp; 为什么 AI 原生制造需要物理，而不仅是数据 – AI 原生制造</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch02-silicon-to-epi.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<script>document.documentElement.lang='zh-CN';</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="工具栏">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch01-physics-not-just-data.html">第一部分　基础：物理、材料与量测</a></li><li class="breadcrumb-item"><a href="../chapters/ch01-physics-not-just-data.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">为什么 AI 原生制造需要物理，而不仅是数据</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="网站">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">AI 原生制造</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://hhu-gh.github.io/ai-native-manufacturing/" title="English edition" class="quarto-navigation-tool px-1" aria-label="English edition"><i class="bi bi-translate"></i></a>
+    <a href="https://github.com/HHU-gh/ai-native-manufacturing/tree/main/zh/" title="源代码" class="quarto-navigation-tool px-1" aria-label="源代码"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">前言</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">第一部分　基础：物理、材料与量测</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01-physics-not-just-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">为什么 AI 原生制造需要物理，而不仅是数据</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02-silicon-to-epi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从硅到外延：为什么 AI 芯片始于晶圆</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03-measurement-as-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">量测即智能</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04-same-wafer-two-answers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">同一片晶圆，两个答案：量测方法与 AI 标签</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">不确定度：一个数字究竟说明了什么</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">第二部分　从预测到决策</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06-missing-link.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">缺失的一环：从 AI 模型到制造决策</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07-spc-to-adaptive-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">从 SPC 到自适应过程控制</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08-decision-authority.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">决策权：AI 何时可以自主行动？</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09-first-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">第一个决策：让 AI 决定何时量测</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10-adaptive-sampling-vm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">自适应抽样与虚拟量测的实践</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">第三部分　以物理为先的实例</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch11-will-this-wafer-slip.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">这片晶圆会滑移吗？热应力与 AI</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch12-flatness-hybrid-bonding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">晶圆平坦度与混合键合时代</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch13-autonomous-lab.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">自主实验室教会我的量测之道</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch14-last-millimeter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">最后一毫米：包装环节的 AI 检测</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">第四部分　构建 AI 原生企业</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch15-more-than-an-ai-team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">AI 原生制造需要的不只是一支 AI 团队</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch16-buy-leverage-own.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">购买、借力、自有：架构与开源货架</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch17-testing-ai-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">在真实工厂问题上测试 AI 工具</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">第五部分　展望</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch18-piasm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">迈向物理信息驱动的自主制造（PIASM）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">附录</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appendix-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">术语表（中文 / English）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#互联的工厂不等于智能的工厂" id="toc-互联的工厂不等于智能的工厂" class="nav-link active" data-scroll-target="#互联的工厂不等于智能的工厂"><span class="header-section-number">1.1</span> 互联的工厂不等于智能的工厂</a></li>
+  <li><a href="#ai-部署不是一个软件项目" id="toc-ai-部署不是一个软件项目" class="nav-link" data-scroll-target="#ai-部署不是一个软件项目"><span class="header-section-number">1.2</span> AI 部署不是一个软件项目</a></li>
+  <li><a href="#从物理出发而不是从数据出发" id="toc-从物理出发而不是从数据出发" class="nav-link" data-scroll-target="#从物理出发而不是从数据出发"><span class="header-section-number">1.3</span> 从物理出发，而不是从数据出发</a></li>
+  <li><a href="#一个简单的示例" id="toc-一个简单的示例" class="nav-link" data-scroll-target="#一个简单的示例"><span class="header-section-number">1.4</span> 一个简单的示例</a></li>
+  <li><a href="#明确界定人与-ai-的决策权" id="toc-明确界定人与-ai-的决策权" class="nav-link" data-scroll-target="#明确界定人与-ai-的决策权"><span class="header-section-number">1.5</span> 明确界定人与 AI 的决策权</a></li>
+  <li><a href="#把-ai-当作管理体系而不是一次性项目" id="toc-把-ai-当作管理体系而不是一次性项目" class="nav-link" data-scroll-target="#把-ai-当作管理体系而不是一次性项目"><span class="header-section-number">1.6</span> 把 AI 当作管理体系，而不是一次性项目</a></li>
+  <li><a href="#五步框架" id="toc-五步框架" class="nav-link" data-scroll-target="#五步框架"><span class="header-section-number">1.7</span> 五步框架</a></li>
+  <li><a href="#更大的转变在组织层面" id="toc-更大的转变在组织层面" class="nav-link" data-scroll-target="#更大的转变在组织层面"><span class="header-section-number">1.8</span> 更大的转变在组织层面</a></li>
+  <li><a href="#要点" id="toc-要点" class="nav-link" data-scroll-target="#要点"><span class="header-section-number">1.9</span> 要点</a></li>
+  <li><a href="#课堂练习" id="toc-课堂练习" class="nav-link" data-scroll-target="#课堂练习"><span class="header-section-number">1.10</span> 课堂练习</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>反馈问题</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="路径"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch01-physics-not-just-data.html">第一部分　基础：物理、材料与量测</a></li><li class="breadcrumb-item"><a href="../chapters/ch01-physics-not-just-data.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">为什么 AI 原生制造需要物理，而不仅是数据</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-physics" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">为什么 AI 原生制造需要物理，而不仅是数据</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> 代码</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">显示所有代码</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">隐藏所有代码</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">查看源代码</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p><strong>开篇问题。</strong> 如果你的工厂已经收集了每一条设备日志、每一个量测结果和每一张检测图，为什么最难的决策依然这么难？</p>
+</blockquote>
+<p><strong>为什么重要。</strong> 忽视工艺物理的 AI，在试点阶段看起来表现出色，一旦工艺发生变化，便会悄无声息地失效。在晶圆厂里，悄无声息的失效意味着报废的晶圆、漏到客户端的不良品，或者工程师不再信任这个工具。</p>
+<section id="互联的工厂不等于智能的工厂" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="互联的工厂不等于智能的工厂"><span class="header-section-number">1.1</span> 互联的工厂不等于智能的工厂</h2>
+<p>过去几年，半导体制造企业在制造执行系统（manufacturing execution system, MES）、统计过程控制（statistical process control, SPC）、自动检测、先进量测和工厂看板上投入巨大。我们已经非常善于连接设备、收集数据。但仅靠更多的数据，并没有缩短根因分析的时间，没有降低产品风险，也没有让最难的工程决策变得更容易。</p>
+<p>我在 200 mm 和 300 mm 硅片制造中每天都能看到这一点。放行一个批次、扣留一批出货、调整工艺窗口、修改检测配方或通知客户，这样的单个决策很少只依赖一个数据流。工程师必须把晶体生长条件、晶圆几何参数、抛光和清洗结果、表面检测图、体缺陷信息、客户规格和认证历史放在一起看，而且往往是在真实的不确定性下做判断。</p>
+<p>AI 可以提供帮助，但前提是它被嵌入这样的工程情境中，而不是外挂在上面。</p>
+<p><em>要点：数据是必要的，但你真正要改进的是决策。</em></p>
+</section>
+<section id="ai-部署不是一个软件项目" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="ai-部署不是一个软件项目"><span class="header-section-number">1.2</span> AI 部署不是一个软件项目</h2>
+<p>常见的错误是把 AI 应用当作一次技术升级：用哪种算法、哪个平台、接入多少数据源。这些问题都合理，但都不是首先要问的。更好的首要问题是运营层面的：</p>
+<ul>
+<li>我们究竟要改进哪一个工程决策？</li>
+<li>模型必须遵守哪些物理机理？</li>
+<li>一次误报的代价与一次漏检的代价相比如何？</li>
+<li>谁有权推翻 AI 的建议？</li>
+<li>模型上线后如何监控？</li>
+</ul>
+<p>AI 进入的工厂早已有多年形成的工艺归属、客户承诺、质量关卡和工程习惯。如果它不能融入这样的环境，就只会停留在一个令人印象深刻的试点，永远不会成为值得信赖的运营能力。</p>
+<p><em>要点：先问哪个决策会改变，再问用哪种算法。</em></p>
+</section>
+<section id="从物理出发而不是从数据出发" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="从物理出发而不是从数据出发"><span class="header-section-number">1.3</span> 从物理出发，而不是从数据出发</h2>
+<p>在硅片制造中，缺陷不只是训练集中的标签。它们受热历史、杂质行为、晶体生长动力学、机械应力、表面加工和量测灵敏度的共同影响。只用历史模式训练的模型，可能在验证中表现很好，却在工艺一发生偏移时就失效。</p>
+<p>物理信息 AI（physics-informed AI）并不意味着每个模型都必须是一个物理方程。它意味着物理和工艺知识从第一天起就决定以下四件事：</p>
+<ol type="1">
+<li><strong>数据结构：</strong> 哪些量测结果属于同一组，每个结果必须附带哪些条件。</li>
+<li><strong>特征：</strong> 使用应力、温度梯度或溶解氧等物理量，而不是设备名称或配方编号。</li>
+<li><strong>约束：</strong> 模型绝不允许预测的结果，例如负的厚度，或违反质量守恒的缺陷密度。</li>
+<li><strong>验收标准：</strong> 在模型未见过的条件下进行测试，而不仅是随机划分数据后的准确率。</li>
+</ol>
+<p>这就是为什么工艺工程师、量测工程师和缺陷专家需要在模型设计阶段就参与进来，而不只是在部署时才参与。</p>
+<p><em>要点：把物理放进模型的输入和测试中，让数据去解释物理没有涵盖的部分。</em></p>
+</section>
+<section id="一个简单的示例" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="一个简单的示例"><span class="header-section-number">1.4</span> 一个简单的示例</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>关于数据
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>示意值：</strong> 本例中的所有数据，包括缺陷规律、两个腔体的应力范围和噪声，都是为说明这一模式而虚构的。它们仅用于演示和帮助理解方法，并非实验结果。</p>
+</div>
+</div>
+<p>设想有两个根据工艺条件预测晶圆缺陷率的模型。模型 A 以腔体名称和配方编号为输入。模型 B 使用驱动缺陷的物理量，这里是一个简单的应力比。两个模型都在一个腔体上训练，然后用于另一个温度更高的腔体。</p>
+<div id="cell-fig-transfer" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>代码</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">"font.sans-serif"</span>] <span class="op">=</span> [<span class="st">"Noto Sans CJK SC"</span>, <span class="st">"Noto Sans CJK JP"</span>, <span class="st">"DejaVu Sans"</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">"axes.unicode_minus"</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> true_defect_rate(stress_ratio):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 应力比接近 1 时缺陷急剧上升（示意规律）</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">100</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span><span class="dv">12</span> <span class="op">*</span> (stress_ratio <span class="op">-</span> <span class="fl">0.8</span>)))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 腔体 1（训练）：应力比 0.4 至 0.85</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> rng.uniform(<span class="fl">0.4</span>, <span class="fl">0.85</span>, <span class="dv">200</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> true_defect_rate(s1) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">3</span>, s1.size)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 腔体 2（新腔体，温度更高）：应力比 0.6 至 1.0</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> rng.uniform(<span class="fl">0.6</span>, <span class="fl">1.0</span>, <span class="dv">200</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> true_defect_rate(s2) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">3</span>, s2.size)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 模型 A：学习腔体 1 的平均缺陷率（代表"腔体 + 配方"类特征）</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>pred_A <span class="op">=</span> np.full_like(y2, y1.mean())</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 模型 B：用物理比值在腔体 1 上拟合逻辑曲线</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>logit <span class="op">=</span> np.log(np.clip(y1, <span class="dv">1</span>, <span class="dv">99</span>) <span class="op">/</span> (<span class="dv">100</span> <span class="op">-</span> np.clip(y1, <span class="dv">1</span>, <span class="dv">99</span>)))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>coef <span class="op">=</span> np.polyfit(s1, logit, <span class="dv">1</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>pred_B <span class="op">=</span> <span class="dv">100</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(coef[<span class="dv">0</span>] <span class="op">*</span> s2 <span class="op">+</span> coef[<span class="dv">1</span>])))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>err <span class="op">=</span> <span class="kw">lambda</span> p: np.mean(np.<span class="bu">abs</span>(p <span class="op">-</span> y2))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>ax.scatter(s2, y2, s<span class="op">=</span><span class="dv">8</span>, color<span class="op">=</span><span class="st">"#1f3b63"</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">"腔体 2，实测"</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> np.argsort(s2)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>ax.plot(s2[order], pred_B[order], color<span class="op">=</span><span class="st">"#0e9488"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"模型 B，物理特征（误差 </span><span class="sc">{</span>err(pred_B)<span class="sc">:.1f}</span><span class="ss">）"</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>ax.plot(s2[order], pred_A[order], color<span class="op">=</span><span class="st">"#e08a00"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"模型 A，仅用设置（误差 </span><span class="sc">{</span>err(pred_A)<span class="sc">:.1f}</span><span class="ss">）"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"应力比（施加应力 / 材料极限）"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"缺陷率（任意单位）"</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-transfer" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-transfer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch01-physics-not-just-data_files/figure-html/fig-transfer-output-1.png" width="567" height="326" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-transfer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;1.1: 示意示例：学习物理比值的模型可以迁移到新腔体；学习旧腔体设置的模型则不能。
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>模型 A 记住了第一个腔体。模型 B 学到了一种可以迁移的关系，因为它的输入在两个腔体中含义相同。这是全书的核心思想，后续章节会用真实的物理反复回到这一点：第 <a href="ch04-same-wafer-two-answers.html" class="quarto-xref"><span>4</span></a> 章讨论量测方法，第 <a href="ch11-will-this-wafer-slip.html" class="quarto-xref"><span>11</span></a> 章讨论热滑移。</p>
+<p><em>要点：有物理含义的特征可以迁移；设置名称不能。</em></p>
+</section>
+<section id="明确界定人与-ai-的决策权" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="明确界定人与-ai-的决策权"><span class="header-section-number">1.5</span> 明确界定人与 AI 的决策权</h2>
+<p>许多组织把 AI 作为推荐引擎引入，却从未决定由谁负责接受、拒绝或推翻它的建议。结果可想而知：工程师悄悄忽略他们不信任的模型，管理者期望工作量立即下降，操作员照着自己并不完全理解的输出去做。这些都不健康，也都无法规模化。</p>
+<p>一种实用的结构把 AI 的参与分为三个层级：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>AI 做什么</th>
+<th>谁来决策</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. 支持</td>
+<td>可视化并排定优先级</td>
+<td>由人做决定</td>
+</tr>
+<tr class="even">
+<td>2. 建议</td>
+<td>提出行动建议：扣批、配方复核、设备检查、增加抽样</td>
+<td>由人审核并记录决策</td>
+</tr>
+<tr class="odd">
+<td>3. 自动</td>
+<td>在预先批准的范围内对低风险决策采取行动</td>
+<td>由系统执行，人工复核例外情况</td>
+</tr>
+</tbody>
+</table>
+<p>这样可以避免在完全自动化和纯人工判断之间做非此即彼的选择。现实的目标是受监督的自主，决策权按决策类型逐一赢得（第 <a href="ch08-decision-authority.html" class="quarto-xref"><span>8</span></a> 章）。</p>
+<p><em>要点：在模型上线之前，先决定每个决策归谁负责。</em></p>
+</section>
+<section id="把-ai-当作管理体系而不是一次性项目" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="把-ai-当作管理体系而不是一次性项目"><span class="header-section-number">1.6</span> 把 AI 当作管理体系，而不是一次性项目</h2>
+<p>上线时表现良好的模型，可能随着设备升级、配方变更、检测阈值调整或产品组合变化而变得不可靠。半导体制造是动态的，因此围绕 AI 的治理也必须是动态的。这意味着要事先明确：</p>
+<ul>
+<li><strong>归属：</strong> 谁对模型的决策负责。</li>
+<li><strong>复核频率和重新训练的触发条件：</strong> 例如维护事件、配方变更或新产品导入之后。</li>
+<li><strong>数据质量检查：</strong> 包括量测方法是否发生了变化（第 <a href="ch04-same-wafer-two-answers.html" class="quarto-xref"><span>4</span></a> 章）。</li>
+<li><strong>升级处理规则：</strong> 模型不确定或超出适用范围时怎么办。</li>
+<li><strong>准确率以外的衡量指标：</strong> 工程周期时间、误报负担、避免的漏检，以及不同团队之间的决策一致性。</li>
+</ul>
+<p>AI 还必须存在于工程师日常工作的地方，即 SPC 评审、MES 处置、质量关卡和客户工程流程之中，而不是一个没人打开的独立看板。</p>
+<p><em>要点：没有负责人和复核周期的模型，会在无声中退化。</em></p>
+</section>
+<section id="五步框架" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="五步框架"><span class="header-section-number">1.7</span> 五步框架</h2>
+<p>在规划物理信息 AI 的部署时，我采用五个步骤：</p>
+<ol type="1">
+<li><strong>定义要改进的物理决策。</strong></li>
+<li><strong>梳理证据链：</strong> 工艺、量测、检测、产品历史和工程知识。</li>
+<li><strong>设定决策边界：</strong> 可视化、建议还是自动化，以及哪些环节必须保留人工复核。</li>
+<li><strong>衡量准确率以外的运营影响。</strong></li>
+<li><strong>部署后持续治理：</strong> 通过归属、复核和退役规则。</li>
+</ol>
+<p>这个框架刻意保持简单。它不取代技术层面的 AI 方法，而是帮助管理者在实施前后提出更好的问题。</p>
+</section>
+<section id="更大的转变在组织层面" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="更大的转变在组织层面"><span class="header-section-number">1.8</span> 更大的转变在组织层面</h2>
+<p>AI 原生的半导体企业并不是一个工程师更少的工厂。它需要更强的工程师、更好的管理者和更清晰的组织学习。AI 把工程师的角色从数据筛查者转变为问题定义者、模型监督者、例外解释者和决策架构师。</p>
+<p>它也改变了管理者的角色。技术管理者必须把工艺物理、数据科学、生产现实和商业优先级连接起来，并在诉求不同的群体之间建立信任：数据科学家要模型性能，工程师要物理可信度，生产要稳定，客户要保证。这与牛津大学赛德商学院 Kejia Hu 关于人与算法交互的研究相呼应：她把这一挑战概括为，在算法进入组织决策时重新定位人的角色、重新设计业务流程、重新思考商业模式。她提出的 AI 转型四层级框架，从自动化和个性化延伸到运营创新和商业模式创新 <span class="citation" data-cites="hu2027navigating"><a href="#ref-hu2027navigating" role="doc-biblioref">[1]</a></span>。</p>
+<p>根据我的经验，工程师开始信任一个模型，不是在它的准确率提高之后，而是在它解释了一个他们早已理解的问题之后。</p>
+<p>工业 4.0 把工厂连接了起来。下一个挑战是让它在技术上智能、在运营上可信、在管理上可问责。这更多取决于我们如何把 AI 融入真实的工程决策工作，而不是算法本身。</p>
+</section>
+<section id="要点" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="要点"><span class="header-section-number">1.9</span> 要点</h2>
+<ul>
+<li>数据是必要的，但你要改进的是决策。</li>
+<li>物理应进入模型的输入、约束和测试。</li>
+<li>有物理含义的特征可以迁移；设置名称不能。</li>
+<li>在上线之前，决定每个 AI 参与的决策归谁负责。</li>
+<li>把 AI 当作管理体系来治理，而不是一个项目。</li>
+</ul>
+</section>
+<section id="课堂练习" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="课堂练习"><span class="header-section-number">1.10</span> 课堂练习</h2>
+<p><strong>习题</strong></p>
+<ol type="1">
+<li>选择你熟悉的某个制造过程中的一个决策（例如某道量测工序之后的批次放行）。列出工程师目前使用的证据，并标出哪些可以被模型直接使用。</li>
+<li>在上面的示例中，把腔体 2 的应力范围改为 0.4 至 0.85（与腔体 1 相同）。现在两个模型相比如何？解释为什么随机划分训练集和测试集会掩盖模型 A 的弱点。</li>
+<li>针对 AI 参与的三个层级，各举一个晶圆厂中的决策实例，并说明一个决策升级到更高层级之前必须满足哪些条件。</li>
+<li>为一个模型起草治理计划：负责人、复核频率、三个重新训练的触发条件和两条升级处理规则。</li>
+</ol>
+<p><strong>延伸阅读</strong></p>
+<p>本书所依托的统计过程控制和实验设计，参见 Montgomery 的著作 <span class="citation" data-cites="montgomery2019sqc montgomery2017doe"><a href="#ref-montgomery2019sqc" role="doc-biblioref">[2]</a>, <a href="#ref-montgomery2017doe" role="doc-biblioref">[3]</a></span>。</p>
+<p><em>本章扩展自</em> AI-Native Manufacturing Notes <em>专栏的一期</em> <span class="citation" data-cites="hu2026physics"><a href="#ref-hu2026physics" role="doc-biblioref">[4]</a></span>。</p>
+
+
+<!-- -->
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-hu2027navigating" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">K. Hu, S. Lam, T. Wu, and J. S. D. Xu, <em><span class="nocase">Navigating AI Transformation: Business Innovation, Strategy, and Risk</span></em>. Cham, Switzerland: Springer Nature, 2027. Available: <a href="https://link.springer.com/book/9783032288691">https://link.springer.com/book/9783032288691</a></div>
+</div>
+<div id="ref-montgomery2019sqc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">D. C. Montgomery, <em><span class="nocase">Introduction to Statistical Quality Control</span></em>, 8th ed. Hoboken, NJ, USA: Wiley, 2019.</div>
+</div>
+<div id="ref-montgomery2017doe" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">D. C. Montgomery, <em><span class="nocase">Design and Analysis of Experiments</span></em>, 9th ed. Hoboken, NJ, USA: Wiley, 2017.</div>
+</div>
+<div id="ref-hu2026physics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">H. Hu, <span>“Why <span>AI</span>-native semiconductor manufacturing needs physics, not just data,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Sep. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/why-ai-native-semiconductor-manufacturing-needs-just-hiroshi-hu--vx1pc/">https://www.linkedin.com/pulse/why-ai-native-semiconductor-manufacturing-needs-just-hiroshi-hu--vx1pc/</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+<nav class="page-navigation" aria-label="页面">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="前言">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">前言</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch02-silicon-to-epi.html" class="pagination-link" aria-label="从硅到外延：为什么 AI 芯片始于晶圆">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从硅到外延：为什么 AI 芯片始于晶圆</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 为什么 AI 原生制造需要物理，而不仅是数据 {#sec-physics}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **开篇问题。** 如果你的工厂已经收集了每一条设备日志、每一个量测结果和每一张检测图，为什么最难的决策依然这么难？</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>**为什么重要。** 忽视工艺物理的 AI，在试点阶段看起来表现出色，一旦工艺发生变化，便会悄无声息地失效。在晶圆厂里，悄无声息的失效意味着报废的晶圆、漏到客户端的不良品，或者工程师不再信任这个工具。</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## 互联的工厂不等于智能的工厂</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>过去几年，半导体制造企业在制造执行系统（manufacturing execution system, MES）、统计过程控制（statistical process control, SPC）、自动检测、先进量测和工厂看板上投入巨大。我们已经非常善于连接设备、收集数据。但仅靠更多的数据，并没有缩短根因分析的时间，没有降低产品风险，也没有让最难的工程决策变得更容易。</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>我在 200 mm 和 300 mm 硅片制造中每天都能看到这一点。放行一个批次、扣留一批出货、调整工艺窗口、修改检测配方或通知客户，这样的单个决策很少只依赖一个数据流。工程师必须把晶体生长条件、晶圆几何参数、抛光和清洗结果、表面检测图、体缺陷信息、客户规格和认证历史放在一起看，而且往往是在真实的不确定性下做判断。</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>AI 可以提供帮助，但前提是它被嵌入这样的工程情境中，而不是外挂在上面。</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>*要点：数据是必要的，但你真正要改进的是决策。*</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## AI 部署不是一个软件项目</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>常见的错误是把 AI 应用当作一次技术升级：用哪种算法、哪个平台、接入多少数据源。这些问题都合理，但都不是首先要问的。更好的首要问题是运营层面的：</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>我们究竟要改进哪一个工程决策？</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>模型必须遵守哪些物理机理？</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>一次误报的代价与一次漏检的代价相比如何？</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>谁有权推翻 AI 的建议？</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>模型上线后如何监控？</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>AI 进入的工厂早已有多年形成的工艺归属、客户承诺、质量关卡和工程习惯。如果它不能融入这样的环境，就只会停留在一个令人印象深刻的试点，永远不会成为值得信赖的运营能力。</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>*要点：先问哪个决策会改变，再问用哪种算法。*</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## 从物理出发，而不是从数据出发</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>在硅片制造中，缺陷不只是训练集中的标签。它们受热历史、杂质行为、晶体生长动力学、机械应力、表面加工和量测灵敏度的共同影响。只用历史模式训练的模型，可能在验证中表现很好，却在工艺一发生偏移时就失效。</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>物理信息 AI（physics-informed AI）并不意味着每个模型都必须是一个物理方程。它意味着物理和工艺知识从第一天起就决定以下四件事：</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**数据结构：** 哪些量测结果属于同一组，每个结果必须附带哪些条件。</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**特征：** 使用应力、温度梯度或溶解氧等物理量，而不是设备名称或配方编号。</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**约束：** 模型绝不允许预测的结果，例如负的厚度，或违反质量守恒的缺陷密度。</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**验收标准：** 在模型未见过的条件下进行测试，而不仅是随机划分数据后的准确率。</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>这就是为什么工艺工程师、量测工程师和缺陷专家需要在模型设计阶段就参与进来，而不只是在部署时才参与。</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>*要点：把物理放进模型的输入和测试中，让数据去解释物理没有涵盖的部分。*</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## 一个简单的示例</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="关于数据"}</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>**示意值：** 本例中的所有数据，包括缺陷规律、两个腔体的应力范围和噪声，都是为说明这一模式而虚构的。它们仅用于演示和帮助理解方法，并非实验结果。</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>设想有两个根据工艺条件预测晶圆缺陷率的模型。模型 A 以腔体名称和配方编号为输入。模型 B 使用驱动缺陷的物理量，这里是一个简单的应力比。两个模型都在一个腔体上训练，然后用于另一个温度更高的腔体。</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-transfer</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "示意示例：学习物理比值的模型可以迁移到新腔体；学习旧腔体设置的模型则不能。"</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">"font.sans-serif"</span>] <span class="op">=</span> [<span class="st">"Noto Sans CJK SC"</span>, <span class="st">"Noto Sans CJK JP"</span>, <span class="st">"DejaVu Sans"</span>]</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">"axes.unicode_minus"</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> true_defect_rate(stress_ratio):</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 应力比接近 1 时缺陷急剧上升（示意规律）</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">100</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span><span class="dv">12</span> <span class="op">*</span> (stress_ratio <span class="op">-</span> <span class="fl">0.8</span>)))</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="co"># 腔体 1（训练）：应力比 0.4 至 0.85</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> rng.uniform(<span class="fl">0.4</span>, <span class="fl">0.85</span>, <span class="dv">200</span>)</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> true_defect_rate(s1) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">3</span>, s1.size)</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="co"># 腔体 2（新腔体，温度更高）：应力比 0.6 至 1.0</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> rng.uniform(<span class="fl">0.6</span>, <span class="fl">1.0</span>, <span class="dv">200</span>)</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> true_defect_rate(s2) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">3</span>, s2.size)</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="co"># 模型 A：学习腔体 1 的平均缺陷率（代表"腔体 + 配方"类特征）</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>pred_A <span class="op">=</span> np.full_like(y2, y1.mean())</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="co"># 模型 B：用物理比值在腔体 1 上拟合逻辑曲线</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>logit <span class="op">=</span> np.log(np.clip(y1, <span class="dv">1</span>, <span class="dv">99</span>) <span class="op">/</span> (<span class="dv">100</span> <span class="op">-</span> np.clip(y1, <span class="dv">1</span>, <span class="dv">99</span>)))</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>coef <span class="op">=</span> np.polyfit(s1, logit, <span class="dv">1</span>)</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>pred_B <span class="op">=</span> <span class="dv">100</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(coef[<span class="dv">0</span>] <span class="op">*</span> s2 <span class="op">+</span> coef[<span class="dv">1</span>])))</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>err <span class="op">=</span> <span class="kw">lambda</span> p: np.mean(np.<span class="bu">abs</span>(p <span class="op">-</span> y2))</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>ax.scatter(s2, y2, s<span class="op">=</span><span class="dv">8</span>, color<span class="op">=</span><span class="st">"#1f3b63"</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">"腔体 2，实测"</span>)</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> np.argsort(s2)</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>ax.plot(s2[order], pred_B[order], color<span class="op">=</span><span class="st">"#0e9488"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"模型 B，物理特征（误差 </span><span class="sc">{</span>err(pred_B)<span class="sc">:.1f}</span><span class="ss">）"</span>)</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>ax.plot(s2[order], pred_A[order], color<span class="op">=</span><span class="st">"#e08a00"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"模型 A，仅用设置（误差 </span><span class="sc">{</span>err(pred_A)<span class="sc">:.1f}</span><span class="ss">）"</span>)</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"应力比（施加应力 / 材料极限）"</span>)</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"缺陷率（任意单位）"</span>)</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>模型 A 记住了第一个腔体。模型 B 学到了一种可以迁移的关系，因为它的输入在两个腔体中含义相同。这是全书的核心思想，后续章节会用真实的物理反复回到这一点：第 <span class="co">[</span><span class="ot">-@sec-two-answers</span><span class="co">]</span> 章讨论量测方法，第 <span class="co">[</span><span class="ot">-@sec-slip</span><span class="co">]</span> 章讨论热滑移。</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>*要点：有物理含义的特征可以迁移；设置名称不能。*</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## 明确界定人与 AI 的决策权</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>许多组织把 AI 作为推荐引擎引入，却从未决定由谁负责接受、拒绝或推翻它的建议。结果可想而知：工程师悄悄忽略他们不信任的模型，管理者期望工作量立即下降，操作员照着自己并不完全理解的输出去做。这些都不健康，也都无法规模化。</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>一种实用的结构把 AI 的参与分为三个层级：</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 层级 <span class="pp">|</span> AI 做什么 <span class="pp">|</span> 谁来决策 <span class="pp">|</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1. 支持 <span class="pp">|</span> 可视化并排定优先级 <span class="pp">|</span> 由人做决定 <span class="pp">|</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2. 建议 <span class="pp">|</span> 提出行动建议：扣批、配方复核、设备检查、增加抽样 <span class="pp">|</span> 由人审核并记录决策 <span class="pp">|</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3. 自动 <span class="pp">|</span> 在预先批准的范围内对低风险决策采取行动 <span class="pp">|</span> 由系统执行，人工复核例外情况 <span class="pp">|</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>这样可以避免在完全自动化和纯人工判断之间做非此即彼的选择。现实的目标是受监督的自主，决策权按决策类型逐一赢得（第 <span class="co">[</span><span class="ot">-@sec-decision-authority</span><span class="co">]</span> 章）。</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>*要点：在模型上线之前，先决定每个决策归谁负责。*</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## 把 AI 当作管理体系，而不是一次性项目</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>上线时表现良好的模型，可能随着设备升级、配方变更、检测阈值调整或产品组合变化而变得不可靠。半导体制造是动态的，因此围绕 AI 的治理也必须是动态的。这意味着要事先明确：</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**归属：** 谁对模型的决策负责。</span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**复核频率和重新训练的触发条件：** 例如维护事件、配方变更或新产品导入之后。</span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**数据质量检查：** 包括量测方法是否发生了变化（第 <span class="co">[</span><span class="ot">-@sec-two-answers</span><span class="co">]</span> 章）。</span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**升级处理规则：** 模型不确定或超出适用范围时怎么办。</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**准确率以外的衡量指标：** 工程周期时间、误报负担、避免的漏检，以及不同团队之间的决策一致性。</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>AI 还必须存在于工程师日常工作的地方，即 SPC 评审、MES 处置、质量关卡和客户工程流程之中，而不是一个没人打开的独立看板。</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>*要点：没有负责人和复核周期的模型，会在无声中退化。*</span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="fu">## 五步框架</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>在规划物理信息 AI 的部署时，我采用五个步骤：</span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**定义要改进的物理决策。**</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**梳理证据链：** 工艺、量测、检测、产品历史和工程知识。</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**设定决策边界：** 可视化、建议还是自动化，以及哪些环节必须保留人工复核。</span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**衡量准确率以外的运营影响。**</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**部署后持续治理：** 通过归属、复核和退役规则。</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>这个框架刻意保持简单。它不取代技术层面的 AI 方法，而是帮助管理者在实施前后提出更好的问题。</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="fu">## 更大的转变在组织层面</span></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>AI 原生的半导体企业并不是一个工程师更少的工厂。它需要更强的工程师、更好的管理者和更清晰的组织学习。AI 把工程师的角色从数据筛查者转变为问题定义者、模型监督者、例外解释者和决策架构师。</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>它也改变了管理者的角色。技术管理者必须把工艺物理、数据科学、生产现实和商业优先级连接起来，并在诉求不同的群体之间建立信任：数据科学家要模型性能，工程师要物理可信度，生产要稳定，客户要保证。这与牛津大学赛德商学院 Kejia Hu 关于人与算法交互的研究相呼应：她把这一挑战概括为，在算法进入组织决策时重新定位人的角色、重新设计业务流程、重新思考商业模式。她提出的 AI 转型四层级框架，从自动化和个性化延伸到运营创新和商业模式创新 <span class="co">[</span><span class="ot">@hu2027navigating</span><span class="co">]</span>。</span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>根据我的经验，工程师开始信任一个模型，不是在它的准确率提高之后，而是在它解释了一个他们早已理解的问题之后。</span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>工业 4.0 把工厂连接了起来。下一个挑战是让它在技术上智能、在运营上可信、在管理上可问责。这更多取决于我们如何把 AI 融入真实的工程决策工作，而不是算法本身。</span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="fu">## 要点</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据是必要的，但你要改进的是决策。</span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>物理应进入模型的输入、约束和测试。</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>有物理含义的特征可以迁移；设置名称不能。</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>在上线之前，决定每个 AI 参与的决策归谁负责。</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>把 AI 当作管理体系来治理，而不是一个项目。</span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## 课堂练习</span></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a>**习题**</span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>选择你熟悉的某个制造过程中的一个决策（例如某道量测工序之后的批次放行）。列出工程师目前使用的证据，并标出哪些可以被模型直接使用。</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>在上面的示例中，把腔体 2 的应力范围改为 0.4 至 0.85（与腔体 1 相同）。现在两个模型相比如何？解释为什么随机划分训练集和测试集会掩盖模型 A 的弱点。</span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>针对 AI 参与的三个层级，各举一个晶圆厂中的决策实例，并说明一个决策升级到更高层级之前必须满足哪些条件。</span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>为一个模型起草治理计划：负责人、复核频率、三个重新训练的触发条件和两条升级处理规则。</span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a>**延伸阅读**</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a>本书所依托的统计过程控制和实验设计，参见 Montgomery 的著作 <span class="co">[</span><span class="ot">@montgomery2019sqc; @montgomery2017doe</span><span class="co">]</span>。</span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a>*本章扩展自* AI-Native Manufacturing Notes *专栏的一期* <span class="co">[</span><span class="ot">@hu2026physics</span><span class="co">]</span>。</span>
+</code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>反馈问题</a></li></ul></div></div></div></footer></body></html>
