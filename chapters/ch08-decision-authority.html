@@ -466,9 +466,22 @@ window.Quarto = {
 </section>
 <section id="a-worked-example-a-confident-recommendation-that-breaks-the-physics" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="a-worked-example-a-confident-recommendation-that-breaks-the-physics"><span class="header-section-number">8.3</span> A worked example: a confident recommendation that breaks the physics</h2>
-<p><em>The data in this example are fictional, built to show the pattern.</em></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About the numbers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Published values:</strong> the critical value of <span class="math inline">\(v/G\)</span>, about 0.13 mm²/(min·K) (Voronkov, 1982; Voronkov and Falster, 1998).</p>
+<p><strong>Illustrative values:</strong> the width of the defect-free window (±5 percent), the axial temperature gradient (3.0 K/mm at the center, 8 percent higher at the edge) and the three pulling speeds. Real windows and gradient profiles depend on the hot zone and must come from each puller’s own simulation and qualification data. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
+</div>
+</div>
 <p>During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed <span class="math inline">\(v\)</span> to the axial temperature gradient <span class="math inline">\(G\)</span> at the interface. This is the Voronkov criterion. Above a critical value, roughly <span class="math inline">\(\xi_t \approx 0.13\)</span> mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.</p>
-<p>The difficulty is that <span class="math inline">\(G\)</span> is not uniform: in this fictional puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different <span class="math inline">\(v/G\)</span> at every radius.</p>
+<p>The difficulty is that <span class="math inline">\(G\)</span> is not uniform: in this illustrative puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different <span class="math inline">\(v/G\)</span> at every radius.</p>
 <p>Suppose a model trained to improve throughput recommends raising the pulling speed by 6 percent, and its throughput prediction is excellent. A level-2 system does not stop at the prediction. It checks the recommendation against the physical constraint across the radius.</p>
 <div id="cell-fig-voronkov" class="cell" data-execution_count="1">
 <details class="code-fold">
@@ -477,15 +490,15 @@ window.Quarto = {
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>xi_t <span class="op">=</span> <span class="fl">0.13</span>                                  <span class="co"># mm^2/(min K), approximate critical value</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>window <span class="op">=</span> (<span class="fl">0.95</span> <span class="op">*</span> xi_t, <span class="fl">1.05</span> <span class="op">*</span> xi_t)          <span class="co"># defect-free window (fictional width)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>window <span class="op">=</span> (<span class="fl">0.95</span> <span class="op">*</span> xi_t, <span class="fl">1.05</span> <span class="op">*</span> xi_t)          <span class="co"># defect-free window (illustrative width)</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">100</span>)                   <span class="co"># normalized radius</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> <span class="fl">2.50</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> <span class="fl">0.08</span> <span class="op">*</span> r<span class="op">**</span><span class="dv">2</span>)                 <span class="co"># K/mm, fictional gradient profile</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> <span class="fl">3.00</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> <span class="fl">0.08</span> <span class="op">*</span> r<span class="op">**</span><span class="dv">2</span>)                 <span class="co"># K/mm, illustrative gradient profile</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>candidates <span class="op">=</span> {<span class="st">"current speed"</span>: <span class="fl">0.335</span>, <span class="st">"AI recommendation (+6 %)"</span>: <span class="fl">0.355</span>, <span class="st">"engineer's alternative (+1.5 %)"</span>: <span class="fl">0.340</span>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>candidates <span class="op">=</span> {<span class="st">"current speed"</span>: <span class="fl">0.402</span>, <span class="st">"AI recommendation (+6 %)"</span>: <span class="fl">0.426</span>, <span class="st">"engineer's alternative (+1.5 %)"</span>: <span class="fl">0.408</span>}</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">"#1f3b63"</span>, <span class="st">"#c0392b"</span>, <span class="st">"#0e9488"</span>]</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.6</span>))</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ax.axhspan(<span class="op">*</span>window, color<span class="op">=</span><span class="st">"#0e9488"</span>, alpha<span class="op">=</span><span class="fl">0.12</span>, label<span class="op">=</span><span class="st">"defect-free window (fictional)"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ax.axhspan(<span class="op">*</span>window, color<span class="op">=</span><span class="st">"#0e9488"</span>, alpha<span class="op">=</span><span class="fl">0.12</span>, label<span class="op">=</span><span class="st">"defect-free window (illustrative)"</span>)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>ax.axhline(xi_t, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (name, v), c <span class="kw">in</span> <span class="bu">zip</span>(candidates.items(), colors):</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    ratio <span class="op">=</span> v <span class="op">/</span> G</span>
@@ -510,7 +523,7 @@ window.Quarto = {
 <img src="ch08-decision-authority_files/figure-html/fig-voronkov-output-1.png" width="588" height="336" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voronkov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.1: Fictional puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check.
+Figure&nbsp;8.1: Illustrative puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check.
 </figcaption>
 </figure>
 </div>
@@ -1159,108 +1172,112 @@ engineer's alternative (+1.5 %) v/G from 0.1259 to 0.1360; inside window over 10
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: a confident recommendation that breaks the physics</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>*The data in this example are fictional, built to show the pattern.*</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>The difficulty is that $G$ is not uniform: in this fictional puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different $v/G$ at every radius.</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**Published values:** the critical value of $v/G$, about 0.13 mm²/(min·K) (Voronkov, 1982; Voronkov and Falster, 1998).</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the width of the defect-free window (±5 percent), the axial temperature gradient (3.0 K/mm at the center, 8 percent higher at the edge) and the three pulling speeds. Real windows and gradient profiles depend on the hot zone and must come from each puller's own simulation and qualification data. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>Suppose a model trained to improve throughput recommends raising the pulling speed by 6 percent, and its throughput prediction is excellent. A level-2 system does not stop at the prediction. It checks the recommendation against the physical constraint across the radius.</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.</span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-voronkov</span></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Fictional puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check."</span></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>xi_t <span class="op">=</span> <span class="fl">0.13</span>                                  <span class="co"># mm^2/(min K), approximate critical value</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>window <span class="op">=</span> (<span class="fl">0.95</span> <span class="op">*</span> xi_t, <span class="fl">1.05</span> <span class="op">*</span> xi_t)          <span class="co"># defect-free window (fictional width)</span></span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">100</span>)                   <span class="co"># normalized radius</span></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> <span class="fl">2.50</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> <span class="fl">0.08</span> <span class="op">*</span> r<span class="op">**</span><span class="dv">2</span>)                 <span class="co"># K/mm, fictional gradient profile</span></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>candidates <span class="op">=</span> {<span class="st">"current speed"</span>: <span class="fl">0.335</span>, <span class="st">"AI recommendation (+6 %)"</span>: <span class="fl">0.355</span>, <span class="st">"engineer's alternative (+1.5 %)"</span>: <span class="fl">0.340</span>}</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">"#1f3b63"</span>, <span class="st">"#c0392b"</span>, <span class="st">"#0e9488"</span>]</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.6</span>))</span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>ax.axhspan(<span class="op">*</span>window, color<span class="op">=</span><span class="st">"#0e9488"</span>, alpha<span class="op">=</span><span class="fl">0.12</span>, label<span class="op">=</span><span class="st">"defect-free window (fictional)"</span>)</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>ax.axhline(xi_t, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (name, v), c <span class="kw">in</span> <span class="bu">zip</span>(candidates.items(), colors):</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    ratio <span class="op">=</span> v <span class="op">/</span> G</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    ok <span class="op">=</span> np.<span class="bu">all</span>((ratio <span class="op">&gt;=</span> window[<span class="dv">0</span>]) <span class="op">&amp;</span> (ratio <span class="op">&lt;=</span> window[<span class="dv">1</span>]))</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    ax.plot(r, ratio, color<span class="op">=</span>c, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: v = </span><span class="sc">{</span>v<span class="sc">:.3f}</span><span class="ss"> mm/min, </span><span class="sc">{</span><span class="st">'passes'</span> <span class="cf">if</span> ok <span class="cf">else</span> <span class="st">'fails'</span><span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Normalized radius (center = 0, edge = 1)"</span>)</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"v / G  (mm²/(min·K))"</span>)</span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="fl">0.115</span>, <span class="fl">0.145</span>)</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"lower left"</span>)</span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, v <span class="kw">in</span> candidates.items():</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    ratio <span class="op">=</span> v <span class="op">/</span> G</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    inside <span class="op">=</span> np.mean((ratio <span class="op">&gt;=</span> window[<span class="dv">0</span>]) <span class="op">&amp;</span> (ratio <span class="op">&lt;=</span> window[<span class="dv">1</span>])) <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:30s}</span><span class="ss"> v/G from </span><span class="sc">{</span>ratio<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.4f}</span><span class="ss"> to </span><span class="sc">{</span>ratio<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.4f}</span><span class="ss">; inside window over </span><span class="sc">{</span>inside<span class="sc">:3.0f}</span><span class="ss"> % of the radius"</span>)</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>The model's recommendation would raise throughput, as it predicted. It would also push most of the crystal, from the center outward, out of the window into the vacancy-rich regime, a quality change that the throughput model never saw and that would only show up much later, in defect measurements on finished wafers. The smaller change proposed by the engineer, 1.5 percent, keeps the whole radius inside the window and still gains some speed.</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>Nothing in the model's confidence warned about this. The warning came from a physical constraint that the decision system checked before acting.</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>The difficulty is that $G$ is not uniform: in this illustrative puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different $v/G$ at every radius.</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>Suppose a model trained to improve throughput recommends raising the pulling speed by 6 percent, and its throughput prediction is excellent. A level-2 system does not stop at the prediction. It checks the recommendation against the physical constraint across the radius.</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-voronkov</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check."</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>xi_t <span class="op">=</span> <span class="fl">0.13</span>                                  <span class="co"># mm^2/(min K), approximate critical value</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>window <span class="op">=</span> (<span class="fl">0.95</span> <span class="op">*</span> xi_t, <span class="fl">1.05</span> <span class="op">*</span> xi_t)          <span class="co"># defect-free window (illustrative width)</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">100</span>)                   <span class="co"># normalized radius</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> <span class="fl">3.00</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> <span class="fl">0.08</span> <span class="op">*</span> r<span class="op">**</span><span class="dv">2</span>)                 <span class="co"># K/mm, illustrative gradient profile</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>candidates <span class="op">=</span> {<span class="st">"current speed"</span>: <span class="fl">0.402</span>, <span class="st">"AI recommendation (+6 %)"</span>: <span class="fl">0.426</span>, <span class="st">"engineer's alternative (+1.5 %)"</span>: <span class="fl">0.408</span>}</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">"#1f3b63"</span>, <span class="st">"#c0392b"</span>, <span class="st">"#0e9488"</span>]</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.6</span>))</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>ax.axhspan(<span class="op">*</span>window, color<span class="op">=</span><span class="st">"#0e9488"</span>, alpha<span class="op">=</span><span class="fl">0.12</span>, label<span class="op">=</span><span class="st">"defect-free window (illustrative)"</span>)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>ax.axhline(xi_t, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (name, v), c <span class="kw">in</span> <span class="bu">zip</span>(candidates.items(), colors):</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    ratio <span class="op">=</span> v <span class="op">/</span> G</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    ok <span class="op">=</span> np.<span class="bu">all</span>((ratio <span class="op">&gt;=</span> window[<span class="dv">0</span>]) <span class="op">&amp;</span> (ratio <span class="op">&lt;=</span> window[<span class="dv">1</span>]))</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    ax.plot(r, ratio, color<span class="op">=</span>c, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: v = </span><span class="sc">{</span>v<span class="sc">:.3f}</span><span class="ss"> mm/min, </span><span class="sc">{</span><span class="st">'passes'</span> <span class="cf">if</span> ok <span class="cf">else</span> <span class="st">'fails'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Normalized radius (center = 0, edge = 1)"</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"v / G  (mm²/(min·K))"</span>)</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="fl">0.115</span>, <span class="fl">0.145</span>)</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"lower left"</span>)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, v <span class="kw">in</span> candidates.items():</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>    ratio <span class="op">=</span> v <span class="op">/</span> G</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    inside <span class="op">=</span> np.mean((ratio <span class="op">&gt;=</span> window[<span class="dv">0</span>]) <span class="op">&amp;</span> (ratio <span class="op">&lt;=</span> window[<span class="dv">1</span>])) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:30s}</span><span class="ss"> v/G from </span><span class="sc">{</span>ratio<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.4f}</span><span class="ss"> to </span><span class="sc">{</span>ratio<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.4f}</span><span class="ss">; inside window over </span><span class="sc">{</span>inside<span class="sc">:3.0f}</span><span class="ss"> % of the radius"</span>)</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>*Lesson: before any action runs, check it against every physical constraint it touches, not only the target it was optimized for.*</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>The model's recommendation would raise throughput, as it predicted. It would also push most of the crystal, from the center outward, out of the window into the vacancy-rich regime, a quality change that the throughput model never saw and that would only show up much later, in defect measurements on finished wafers. The smaller change proposed by the engineer, 1.5 percent, keeps the whole radius inside the window and still gains some speed.</span>
 <span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>In crystal growth I learned early that every gain in one parameter is paid for somewhere else; the only question is whether you find out before or after the wafers are sliced.</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>Nothing in the model's confidence warned about this. The warning came from a physical constraint that the decision system checked before acting.</span>
 <span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="fu">## Model confidence is not engineering assurance</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>*Lesson: before any action runs, check it against every physical constraint it touches, not only the target it was optimized for.*</span>
 <span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>A statistically confident prediction does not establish causal validity, and it does not guarantee that an intervention will be safe when manufacturing conditions change. Confidence intervals describe how well the model fits the data it has seen; they say nothing about what happens to a quality attribute the model was never trained on.</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>In crystal growth I learned early that every gain in one parameter is paid for somewhere else; the only question is whether you find out before or after the wafers are sliced.</span>
 <span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>Engineering assurance comes from other evidence:</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## Model confidence is not engineering assurance</span></span>
 <span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics:** the action is consistent with known mechanisms and constraints.</span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Experiment:** the effect of the action has been tested, for example in a designed experiment, not only inferred from history.</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Operating envelope:** the action stays inside the range where it was validated.</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Monitoring:** independent signals would show quickly if the action went wrong.</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fallback:** there is a defined way back to a qualified state.</span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>*Lesson: confidence is a property of the model; assurance is a property of the whole system around it.*</span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## Earned, not assumed</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>A statistically confident prediction does not establish causal validity, and it does not guarantee that an intervention will be safe when manufacturing conditions change. Confidence intervals describe how well the model fits the data it has seen; they say nothing about what happens to a quality attribute the model was never trained on.</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>Engineering assurance comes from other evidence:</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics:** the action is consistent with known mechanisms and constraints.</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Experiment:** the effect of the action has been tested, for example in a designed experiment, not only inferred from history.</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Operating envelope:** the action stays inside the range where it was validated.</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Monitoring:** independent signals would show quickly if the action went wrong.</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fallback:** there is a defined way back to a qualified state.</span>
 <span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>For semiconductor manufacturing, the next frontier of industrial AI is not unrestricted autonomy. It is physics-informed, risk-bounded autonomy, where decision authority is earned through validation, not assumed from predictive performance.</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>*Lesson: confidence is a property of the model; assurance is a property of the whole system around it.*</span>
 <span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>Earning authority works one decision type at a time. A decision whose wrong answer is cheap, visible and reversible should go first; a decision that changes a crystal or a recipe should come much later, with a higher bar of evidence. @sec-first-decision walks one such decision up all three levels.</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="fu">## Earned, not assumed</span></span>
 <span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>For semiconductor manufacturing, the next frontier of industrial AI is not unrestricted autonomy. It is physics-informed, risk-bounded autonomy, where decision authority is earned through validation, not assumed from predictive performance.</span>
 <span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Classify every AI use by level of authority,** and write down what each level requires.</span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Check every proposed action against all the constraints it touches,** not only its target.</span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Separate the model that predicts from the logic that approves.** The approval logic should be simple, readable and testable.</span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep decision records:** what was recommended, what evidence supported it, who approved it, what happened.</span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Define how authority is withdrawn,** automatically, when the evidence no longer holds.</span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A model can be confident and still be wrong about what its action will do.</span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Each level of authority is an engineering system, not a smarter model.</span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Check every action against every constraint it touches.</span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Confidence belongs to the model; assurance belongs to the system.</span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Authority is earned through validation, one decision at a time.</span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>Earning authority works one decision type at a time. A decision whose wrong answer is cheap, visible and reversible should go first; a decision that changes a crystal or a recipe should come much later, with a higher bar of evidence. @sec-first-decision walks one such decision up all three levels.</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Classify every AI use by level of authority,** and write down what each level requires.</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Check every proposed action against all the constraints it touches,** not only its target.</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Separate the model that predicts from the logic that approves.** The approval logic should be simple, readable and testable.</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep decision records:** what was recommended, what evidence supported it, who approved it, what happened.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Define how authority is withdrawn,** automatically, when the evidence no longer holds.</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A model can be confident and still be wrong about what its action will do.</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Each level of authority is an engineering system, not a smarter model.</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Check every action against every constraint it touches.</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Confidence belongs to the model; assurance belongs to the system.</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Authority is earned through validation, one decision at a time.</span>
 <span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, find the largest increase in pulling speed that still passes the physics check. How does the answer change if the gradient profile becomes flatter (replace 0.08 with 0.04)?</span>
-<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Explain in your own words why a model trained only on throughput data cannot detect the problem in its own recommendation.</span>
-<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>For one process you know, list one decision for each of the three levels of authority. What would have to be true before moving each up a level?</span>
-<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Design a decision record for a level-2 action: list the fields you would store, and explain who would read them and when.</span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) What evidence would you require before allowing an AI agent to change a manufacturing process without direct human approval?</span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>V. V. Voronkov, "The mechanism of swirl defects formation in silicon," *Journal of Crystal Growth* 59, 625–643 (1982).</span>
-<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>V. V. Voronkov and R. Falster, "Vacancy-type microdefect formation in Czochralski silicon," *Journal of Crystal Growth* 194, 76–88 (1998).</span>
-<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "Industrial AI: From Predictive Intelligence to Decision Authority," *AI-Native Manufacturing Notes*, LinkedIn, October 30, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/&gt;</span></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, find the largest increase in pulling speed that still passes the physics check. How does the answer change if the gradient profile becomes flatter (replace 0.08 with 0.04)?</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Explain in your own words why a model trained only on throughput data cannot detect the problem in its own recommendation.</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>For one process you know, list one decision for each of the three levels of authority. What would have to be true before moving each up a level?</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Design a decision record for a level-2 action: list the fields you would store, and explain who would read them and when.</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) What evidence would you require before allowing an AI agent to change a manufacturing process without direct human approval?</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>V. V. Voronkov, "The mechanism of swirl defects formation in silicon," *Journal of Crystal Growth* 59, 625–643 (1982).</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>V. V. Voronkov and R. Falster, "Vacancy-type microdefect formation in Czochralski silicon," *Journal of Crystal Growth* 194, 76–88 (1998).</span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023). <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "Industrial AI: From Predictive Intelligence to Decision Authority," *AI-Native Manufacturing Notes*, LinkedIn, October 30, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/&gt;</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
