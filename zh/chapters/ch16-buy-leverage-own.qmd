@@ -1,0 +1,5 @@
+# 购买、借力、自有：架构与开源货架 {#sec-blo}
+
+::: {.callout-note}
+**翻译中。** 本章中文版将在英文版定稿后发布。现在可以先阅读[英文版](https://hhu-gh.github.io/ai-native-manufacturing/chapters/ch16-buy-leverage-own.html)。
+:::
