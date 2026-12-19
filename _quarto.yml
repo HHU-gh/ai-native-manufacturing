@@ -12,6 +12,11 @@ book:
   repo-actions: [issue]
   search: true
   downloads: [pdf, epub]
+  sidebar:
+    tools:
+      - icon: translate
+        text: "中文版"
+        href: https://hhu-gh.github.io/ai-native-manufacturing/zh/
   chapters:
     - index.qmd
     - part: "Part I. Foundations: physics, materials and measurement"
