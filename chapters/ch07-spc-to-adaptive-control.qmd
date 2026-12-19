@@ -30,7 +30,11 @@ Each arrow is a step in authority, not only in technology.
 
 ## A worked example: watching, adjusting, and adjusting wrongly
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Published values:** the EWMA run-to-run controller and its stability condition follow the run-to-run control literature (Sachs et al., 1995; Moyne et al., 2001).
+
+**Illustrative values:** the target, the process gain, the drift, the step changes, the noise and the investigation delay, all in arbitrary units. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 A deposition step has a target thickness of 100 (arbitrary units). Its output depends on a recipe setting, here a process time, with a gain of about 2 units per unit of time. A slow drift pushes the output up, and twice a sudden step change hits the process, for example after maintenance.
 
@@ -43,7 +47,7 @@ Four strategies run on the same 300 runs:
 
 ```{python}
 #| label: fig-r2r
-#| fig-cap: "Fictional data: the same drifting process under four control strategies. A correct run-to-run controller holds target; the same controller with a wrong gain over-corrects and oscillates."
+#| fig-cap: "Illustrative data: the same drifting process under four control strategies. A correct run-to-run controller holds target; the same controller with a wrong gain over-corrects and oscillates."
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -51,7 +55,7 @@ rng = np.random.default_rng(5)
 n, target, b_true = 300, 100.0, 2.0
 noise = rng.normal(0, 0.6, n)
 disturb = 0.02 * np.arange(n) + np.where(np.arange(n) >= 100, 3.0, 0) + np.where(np.arange(n) >= 220, -4.0, 0)
-a0 = 60.0                                     # process offset at u = 0 (fictional)
+a0 = 60.0                                     # process offset at u = 0 (illustrative)
 
 def run(strategy, b_model=2.0, lam=0.4, delay=10):
     u = (target - a0) / b_true               # start on target
