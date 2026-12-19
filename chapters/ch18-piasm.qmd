@@ -1,5 +1,92 @@
 # Toward physics-informed autonomous manufacturing (PIASM) {#sec-piasm}
 
+> **Opening question.** If physics, measurement and decisions are the three threads of this book, what does it take to weave them into a fab that can safely run more of itself?
+
+**Why it matters.** Each chapter so far solved one problem: a drift seen early, a slip margin calculated, a measurement corrected, a sampling decision delegated, a label checked. A fab that collects such solutions one by one gets better, but it does not become autonomous. Autonomy needs the solutions to share a common logic: the same physics, the same trust in measurement, the same rules for who decides. This closing chapter names that logic and sketches the road ahead.
+
 ::: {.callout-note}
-**Coming soon.** The PIASM framework and the road ahead. New chapter.
+This chapter introduces the idea of physics-informed autonomous semiconductor manufacturing (PIASM) at the level of concepts. A detailed description of the framework is being prepared for peer-reviewed publication, and this chapter will be expanded when it appears.
 :::
+
+## What the name means
+
+**Physics-informed.** Physics enters every model as structure, not as decoration: in the features a model uses, the constraints it must respect and the tests it must pass (@sec-physics). Physics-informed machine learning has become a field of its own, from physics-informed neural networks to neural operators [@karniadakis2021piml]. In a fab, physics also has a more practical job. It tells us which part of a model we may trust outside the data it was trained on, which is where every fab eventually needs it.
+
+**Autonomous.** Autonomy here does not mean a factory without people. It means decisions delegated, one type at a time, to systems that have earned the authority to make them, inside limits that people set and can change (@sec-decision-authority). An autonomous decision is bounded, monitored, reversible where possible, and recorded.
+
+**Semiconductor manufacturing.** The setting matters. A fab combines extreme physics, metrology at the edge of what can be measured, long and costly feedback loops, and customers who require traceability for every wafer. These are exactly the conditions under which purely data-driven AI is weakest, and physics-informed AI is most useful.
+
+*Lesson: autonomy is not the absence of people; it is the presence of earned, bounded and recorded delegation.*
+
+## Three threads, one logic
+
+The chapters of this book can be read as three threads.
+
+**Physics: what can change, and how far.** Lattice strain from doping and BOW (@sec-measurement), defect formation in crystal growth (@sec-decision-authority), slip under thermal stress (@sec-slip), flatness and bonding energy (@sec-flatness). In each case physics supplied the model's structure and its limits.
+
+**Measurement: what we actually know.** A number carries its method (@sec-two-answers) and its uncertainty (@sec-uncertainty); a monitor wafer can be the referee when tools and product disagree (@sec-lab); a statistic is a physics decision (@sec-vm). Measurement is the evidence on which every decision rests.
+
+**Decisions: who acts, and on what authority.** From SPC to adaptive control (@sec-spc), the missing link between data and decision (@sec-missing-link), the levels of decision authority (@sec-decision-authority), the first decision to delegate (@sec-first-decision), the organization around it (@sec-org) and the architecture beneath it (@sec-blo).
+
+PIASM is the proposition that these threads must be designed together. A model with good physics but untrusted measurements cannot act. A trusted measurement without a decision rule changes nothing. A decision rule without physics will one day recommend something the process cannot survive.
+
+*Lesson: physics, measurement and decisions are one system; improving one in isolation moves the bottleneck to the next.*
+
+## A worked example: one decision, checked against all three threads
+
+::: {.callout-note title="About the numbers"}
+This example uses no numerical data. It reuses the decision from @sec-first-decision, letting AI choose when to measure, and checks it against questions drawn from the whole book.
+:::
+
+Before any decision is delegated, it can be checked against a short list of questions, one group per thread:
+
+| Thread | Question | For "AI chooses when to measure" |
+|---|---|---|
+| Physics | Do we know which physical mechanisms can move the measured quantity, and how fast? | Yes: drift mechanisms and their rates are known for the step |
+| Physics | Can the model detect when the process leaves the range it was validated on? | Partly: out-of-range inputs flagged; new mechanisms need monitors |
+| Measurement | Is the gauge capable against the process spread, not only the specification? | Must be checked (@sec-uncertainty) |
+| Measurement | Is there an independent referee, such as a monitor wafer, that the model cannot skip? | Yes: mandatory monitors stay in place |
+| Decision | What is the level of authority, and is the wrong answer cheap, visible and reversible? | Bounded autonomy; a skipped measurement can be added back |
+| Decision | Is every decision recorded with its reasons, and reviewed by an owner? | Required before go-live |
+| Decision | Who owns the policy when people change? | Process owner, not the AI team (@sec-org) |
+
+A decision that passes every row is a candidate for delegation. A decision that fails a row has a clear next task, and the task is rarely a better algorithm.
+
+*Lesson: the readiness of a decision for autonomy is a checklist across physics, measurement and governance, not a model score.*
+
+The most valuable people I have worked with could explain both the physics of a process and why a model believed what it believed.
+
+## The road ahead
+
+Several developments outside the fab will shape how quickly this becomes practical.
+
+- **Digital twins with known ground truth.** A digital twin that captures the physics of a process step lets AI be tested on problems whose answer is known (@sec-lab, @sec-testing), and lets new decision rules be tried before they touch a wafer [@tao2019twin].
+- **Self-driving laboratories.** Closed-loop experimentation in materials and chemistry has shown how design, execution and analysis can be automated together [@abolhasani2023sdl]. Process development in fabs is a natural next field.
+- **Risk management for AI.** Frameworks such as the NIST AI Risk Management Framework give a shared language for mapping, measuring and managing AI risk [@nist2023airmf]. Manufacturing will need to make them concrete: what validation evidence is enough for each level of authority.
+- **Standards as training-data infrastructure.** Measurement standards define what numbers mean (@sec-two-answers). As AI consumes more of those numbers, the standards that define methods, uncertainties and data formats become part of the AI's foundation.
+- **People.** The scarcest resource is engineers who understand both the physics of a process and the behavior of a model. Educating them, in industry and in universities, may decide the pace more than any technology.
+
+## What this means for an AI-native fab
+
+- **Design physics, measurement and decisions together,** for each decision considered for delegation.
+- **Delegate one decision type at a time,** starting where a wrong answer is cheap, visible and reversible.
+- **Keep an independent referee** that the autonomous system cannot skip.
+- **Record every delegated decision** and review the record, so autonomy is earned with evidence and can be withdrawn.
+- **Invest in people who speak both languages,** physics and AI.
+
+## Lessons
+
+- Autonomy is earned, bounded and recorded delegation, not the absence of people.
+- Physics, measurement and decisions are one system.
+- A decision's readiness for autonomy is a checklist, not a model score.
+- The pace will be set by validation evidence, standards and people as much as by algorithms.
+
+## For the classroom
+
+**Exercises**
+
+1. Choose one decision from any earlier chapter and check it against the table in the worked example. Which row fails first, and what would it take to pass it?
+2. Explain why a decision rule without physics may be safe inside its training range and unsafe outside it. Give an example from your own field.
+3. Describe an independent referee for an autonomous decision in a process you know. What makes it independent?
+4. Map the four functions of the NIST AI Risk Management Framework (govern, map, measure, manage) onto the levels of decision authority in @sec-decision-authority.
+5. (Discussion) Which decision in a semiconductor fab do you expect to be delegated to bounded autonomy last, and why?
