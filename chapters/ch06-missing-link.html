@@ -453,7 +453,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="a-worked-example-choosing-a-screening-threshold" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="a-worked-example-choosing-a-screening-threshold"><span class="header-section-number">6.3</span> A worked example: choosing a screening threshold</h2>
-<p><em>The data in this example are fictional, built to show the pattern.</em></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About the numbers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Illustrative values:</strong> the share of at-risk wafers (3 percent), the share of wafers outside the validated range (2 percent), the risk-score distributions and the thresholds. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
+</div>
+</div>
 <p>Take the simplest of these decisions: which wafers get a confirmatory BOW measurement after epi. A model gives each wafer a risk score. Above a threshold, the wafer is measured; below it, it moves on. About 3 percent of wafers are truly at risk. A small group, about 2 percent, comes from conditions the model was never validated on, and there its score means little.</p>
 <p>Changing the threshold does not change the model’s accuracy at all. It changes the decision, and with it the two costs that matter on the floor: excursions missed and measurements added.</p>
 <div class="cell" data-execution_count="1">
@@ -464,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">21</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">20000</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Inputs outside the validated range for about 2 % of wafers (fictional); these are riskier</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Inputs outside the validated range for about 2 % of wafers (illustrative); these are riskier</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>out_of_range <span class="op">=</span> rng.random(n) <span class="op">&lt;</span> <span class="fl">0.02</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>at_risk <span class="op">=</span> rng.random(n) <span class="op">&lt;</span> np.where(out_of_range, <span class="fl">0.15</span>, <span class="fl">0.03</span>)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk score: informative inside the validated range, close to uninformative outside it</span></span>
@@ -488,46 +500,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="tbl-threshold" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.1: Fictional data: the same model, four thresholds. Each row is a different decision with a different cost.
+Table&nbsp;6.1: Illustrative data: the same model, four thresholds. Each row is a different decision with a different cost.
 </figcaption>
 <div aria-describedby="tbl-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <style type="text/css">
 </style>
 
-<table id="T_0c17d" class="cell caption-top table table-sm table-striped small">
+<table id="T_114d3" class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_0c17d_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Threshold</th>
-<th id="T_0c17d_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Wafers measured (%)</th>
-<th id="T_0c17d_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">At-risk wafers missed (of 635)</th>
+<th id="T_114d3_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Threshold</th>
+<th id="T_114d3_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Wafers measured (%)</th>
+<th id="T_114d3_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">At-risk wafers missed (of 635)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_0c17d_row0_col0" class="data row0 col0">0.40</td>
-<td id="T_0c17d_row0_col1" class="data row0 col1">27.5</td>
-<td id="T_0c17d_row0_col2" class="data row0 col2">51</td>
+<td id="T_114d3_row0_col0" class="data row0 col0">0.40</td>
+<td id="T_114d3_row0_col1" class="data row0 col1">27.5</td>
+<td id="T_114d3_row0_col2" class="data row0 col2">51</td>
 </tr>
 <tr class="even">
-<td id="T_0c17d_row1_col0" class="data row1 col0">0.50</td>
-<td id="T_0c17d_row1_col1" class="data row1 col1">12.0</td>
-<td id="T_0c17d_row1_col2" class="data row1 col2">105</td>
+<td id="T_114d3_row1_col0" class="data row1 col0">0.50</td>
+<td id="T_114d3_row1_col1" class="data row1 col1">12.0</td>
+<td id="T_114d3_row1_col2" class="data row1 col2">105</td>
 </tr>
 <tr class="odd">
-<td id="T_0c17d_row2_col0" class="data row2 col0">0.50 + measure out-of-range</td>
-<td id="T_0c17d_row2_col1" class="data row2 col1">13.6</td>
-<td id="T_0c17d_row2_col2" class="data row2 col2">50</td>
+<td id="T_114d3_row2_col0" class="data row2 col0">0.50 + measure out-of-range</td>
+<td id="T_114d3_row2_col1" class="data row2 col1">13.6</td>
+<td id="T_114d3_row2_col2" class="data row2 col2">50</td>
 </tr>
 <tr class="even">
-<td id="T_0c17d_row3_col0" class="data row3 col0">0.60</td>
-<td id="T_0c17d_row3_col1" class="data row3 col1">4.4</td>
-<td id="T_0c17d_row3_col2" class="data row3 col2">211</td>
+<td id="T_114d3_row3_col0" class="data row3 col0">0.60</td>
+<td id="T_114d3_row3_col1" class="data row3 col1">4.4</td>
+<td id="T_114d3_row3_col2" class="data row3 col2">211</td>
 </tr>
 <tr class="odd">
-<td id="T_0c17d_row4_col0" class="data row4 col0">0.70</td>
-<td id="T_0c17d_row4_col1" class="data row4 col1">1.8</td>
-<td id="T_0c17d_row4_col2" class="data row4 col2">338</td>
+<td id="T_114d3_row4_col0" class="data row4 col0">0.70</td>
+<td id="T_114d3_row4_col1" class="data row4 col1">1.8</td>
+<td id="T_114d3_row4_col2" class="data row4 col2">338</td>
 </tr>
 </tbody>
 </table>
@@ -1230,133 +1242,135 @@ Table&nbsp;6.1: Fictional data: the same model, four thresholds. Each row is a d
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: choosing a screening threshold</span></span>
 <span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>*The data in this example are fictional, built to show the pattern.*</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>Take the simplest of these decisions: which wafers get a confirmatory BOW measurement after epi. A model gives each wafer a risk score. Above a threshold, the wafer is measured; below it, it moves on. About 3 percent of wafers are truly at risk. A small group, about 2 percent, comes from conditions the model was never validated on, and there its score means little.</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the share of at-risk wafers (3 percent), the share of wafers outside the validated range (2 percent), the risk-score distributions and the thresholds. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>Changing the threshold does not change the model's accuracy at all. It changes the decision, and with it the two costs that matter on the floor: excursions missed and measurements added.</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>Take the simplest of these decisions: which wafers get a confirmatory BOW measurement after epi. A model gives each wafer a risk score. Above a threshold, the wafer is measured; below it, it moves on. About 3 percent of wafers are truly at risk. A small group, about 2 percent, comes from conditions the model was never validated on, and there its score means little.</span>
 <span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-threshold</span></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Fictional data: the same model, four thresholds. Each row is a different decision with a different cost."</span></span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">21</span>)</span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">20000</span></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Inputs outside the validated range for about 2 % of wafers (fictional); these are riskier</span></span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>out_of_range <span class="op">=</span> rng.random(n) <span class="op">&lt;</span> <span class="fl">0.02</span></span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>at_risk <span class="op">=</span> rng.random(n) <span class="op">&lt;</span> np.where(out_of_range, <span class="fl">0.15</span>, <span class="fl">0.03</span>)</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk score: informative inside the validated range, close to uninformative outside it</span></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> np.where(at_risk, rng.normal(<span class="fl">0.70</span>, <span class="fl">0.15</span>, n), rng.normal(<span class="fl">0.30</span>, <span class="fl">0.15</span>, n))</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>score_oor <span class="op">=</span> np.where(out_of_range, rng.normal(<span class="fl">0.35</span>, <span class="fl">0.15</span>, n), score)</span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> thr <span class="kw">in</span> [<span class="fl">0.40</span>, <span class="fl">0.50</span>, <span class="fl">0.60</span>, <span class="fl">0.70</span>]:</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>    flag <span class="op">=</span> score_oor <span class="op">&gt;</span> thr</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>    missed <span class="op">=</span> np.<span class="bu">sum</span>(at_risk <span class="op">&amp;</span> <span class="op">~</span>flag)</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Threshold"</span>: <span class="ss">f"</span><span class="sc">{</span>thr<span class="sc">:.2f}</span><span class="ss">"</span>,</span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Wafers measured (%)"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> flag.mean(), <span class="dv">1</span>),</span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"At-risk wafers missed (of </span><span class="sc">%d</span><span class="st">)"</span> <span class="op">%</span> at_risk.<span class="bu">sum</span>(): <span class="bu">int</span>(missed)})</span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> thr <span class="op">==</span> <span class="fl">0.50</span>:</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>        flag_u <span class="op">=</span> flag <span class="op">|</span> out_of_range            <span class="co"># always measure what the model cannot vouch for</span></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"Threshold"</span>: <span class="st">"0.50 + measure out-of-range"</span>,</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Wafers measured (%)"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> flag_u.mean(), <span class="dv">1</span>),</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"At-risk wafers missed (of </span><span class="sc">%d</span><span class="st">)"</span> <span class="op">%</span> at_risk.<span class="bu">sum</span>(): <span class="bu">int</span>(np.<span class="bu">sum</span>(at_risk <span class="op">&amp;</span> <span class="op">~</span>flag_u))})</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).style.hide(axis<span class="op">=</span><span class="st">"index"</span>).<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>A low threshold misses few at-risk wafers but sends more than a quarter of all wafers to the metrology queue. A high threshold keeps the queue short and lets excursions through. Neither is "right"; the choice depends on what a miss costs compared with a measurement, and that is a business and quality judgment, not a modeling one.</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>Changing the threshold does not change the model's accuracy at all. It changes the decision, and with it the two costs that matter on the floor: excursions missed and measurements added.</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-threshold</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Illustrative data: the same model, four thresholds. Each row is a different decision with a different cost."</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">21</span>)</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">20000</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Inputs outside the validated range for about 2 % of wafers (illustrative); these are riskier</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>out_of_range <span class="op">=</span> rng.random(n) <span class="op">&lt;</span> <span class="fl">0.02</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>at_risk <span class="op">=</span> rng.random(n) <span class="op">&lt;</span> np.where(out_of_range, <span class="fl">0.15</span>, <span class="fl">0.03</span>)</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk score: informative inside the validated range, close to uninformative outside it</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> np.where(at_risk, rng.normal(<span class="fl">0.70</span>, <span class="fl">0.15</span>, n), rng.normal(<span class="fl">0.30</span>, <span class="fl">0.15</span>, n))</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>score_oor <span class="op">=</span> np.where(out_of_range, rng.normal(<span class="fl">0.35</span>, <span class="fl">0.15</span>, n), score)</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> thr <span class="kw">in</span> [<span class="fl">0.40</span>, <span class="fl">0.50</span>, <span class="fl">0.60</span>, <span class="fl">0.70</span>]:</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    flag <span class="op">=</span> score_oor <span class="op">&gt;</span> thr</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    missed <span class="op">=</span> np.<span class="bu">sum</span>(at_risk <span class="op">&amp;</span> <span class="op">~</span>flag)</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Threshold"</span>: <span class="ss">f"</span><span class="sc">{</span>thr<span class="sc">:.2f}</span><span class="ss">"</span>,</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Wafers measured (%)"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> flag.mean(), <span class="dv">1</span>),</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"At-risk wafers missed (of </span><span class="sc">%d</span><span class="st">)"</span> <span class="op">%</span> at_risk.<span class="bu">sum</span>(): <span class="bu">int</span>(missed)})</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> thr <span class="op">==</span> <span class="fl">0.50</span>:</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>        flag_u <span class="op">=</span> flag <span class="op">|</span> out_of_range            <span class="co"># always measure what the model cannot vouch for</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"Threshold"</span>: <span class="st">"0.50 + measure out-of-range"</span>,</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Wafers measured (%)"</span>: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> flag_u.mean(), <span class="dv">1</span>),</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"At-risk wafers missed (of </span><span class="sc">%d</span><span class="st">)"</span> <span class="op">%</span> at_risk.<span class="bu">sum</span>(): <span class="bu">int</span>(np.<span class="bu">sum</span>(at_risk <span class="op">&amp;</span> <span class="op">~</span>flag_u))})</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).style.hide(axis<span class="op">=</span><span class="st">"index"</span>).<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>The extra row shows the second idea of this chapter. Wafers whose inputs fall outside the conditions the model was validated on are measured regardless of their score. That adds a few percent more measurements and roughly halves the misses at that threshold, because those were wafers the model had no business judging in the first place.</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>A low threshold misses few at-risk wafers but sends more than a quarter of all wafers to the metrology queue. A high threshold keeps the queue short and lets excursions through. Neither is "right"; the choice depends on what a miss costs compared with a measurement, and that is a business and quality judgment, not a modeling one.</span>
 <span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>*Lesson: the threshold is a decision, not a model parameter; set it with the people who pay for each kind of error.*</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>The extra row shows the second idea of this chapter. Wafers whose inputs fall outside the conditions the model was validated on are measured regardless of their score. That adds a few percent more measurements and roughly halves the misses at that threshold, because those were wafers the model had no business judging in the first place.</span>
 <span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>I have seen accurate models end up as dashboards nobody opened, because no one had decided which action their output should trigger.</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>*Lesson: the threshold is a decision, not a model parameter; set it with the people who pay for each kind of error.*</span>
 <span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Physics helps define credible actions</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>I have seen accurate models end up as dashboards nobody opened, because no one had decided which action their output should trigger.</span>
 <span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>Physics-informed machine learning combines observations with physical knowledge, such as governing equations and model structure. In semiconductor manufacturing, that knowledge can rule out solutions that are physically implausible.</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="fu">## Physics helps define credible actions</span></span>
 <span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>Embedding physics does not automatically make a recommendation reliable. Boundary conditions may be uncertain, important mechanisms may be missing, and the actual state of the equipment may differ from the assumed one. The practical question is whether the physical information improves *this* decision: does it reduce implausible recommendations, identify operating limits, or hold up under conditions that matter in production?</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>Physics-informed machine learning combines observations with physical knowledge, such as governing equations and model structure. In semiconductor manufacturing, that knowledge can rule out solutions that are physically implausible.</span>
 <span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>Nor does every use case need a physics-informed neural network. A calibrated engineering model, a statistical method or a simple hybrid may be enough (@sec-measurement). The method should follow the decision and the evidence available.</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>Embedding physics does not automatically make a recommendation reliable. Boundary conditions may be uncertain, important mechanisms may be missing, and the actual state of the equipment may differ from the assumed one. The practical question is whether the physical information improves *this* decision: does it reduce implausible recommendations, identify operating limits, or hold up under conditions that matter in production?</span>
 <span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>*Lesson: use as much physics as the decision needs, and test that it helps.*</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>Nor does every use case need a physics-informed neural network. A calibrated engineering model, a statistical method or a simple hybrid may be enough (@sec-measurement). The method should follow the decision and the evidence available.</span>
 <span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Make uncertainty change the workflow</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>*Lesson: use as much physics as the decision needs, and test that it helps.*</span>
 <span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>Uncertainty is useful only when it changes what happens next:</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="fu">## Make uncertainty change the workflow</span></span>
 <span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a recommendation inside the validated operating range goes to engineering review;</span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>an unfamiliar input pattern triggers an additional measurement;</span>
-<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>missing or inconsistent data make the system withhold its recommendation and fall back to the established procedure.</span>
-<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>These responses should be designed before deployment. A confidence score alone is not enough; the team must test whether the uncertainty estimates are calibrated and whether unfamiliar conditions are actually detected.</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>Uncertainty is useful only when it changes what happens next:</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a recommendation inside the validated operating range goes to engineering review;</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>an unfamiliar input pattern triggers an additional measurement;</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>missing or inconsistent data make the system withhold its recommendation and fall back to the established procedure.</span>
 <span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>This also makes human responsibility concrete. Who can approve the action? Who can override it? Who investigates when the model and the measurement disagree? The NIST AI Risk Management Framework addresses exactly these points: evaluation, monitoring and post-deployment response, including override and recovery.</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>These responses should be designed before deployment. A confidence score alone is not enough; the team must test whether the uncertainty estimates are calibrated and whether unfamiliar conditions are actually detected.</span>
 <span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>*Lesson: decide in advance what the system does when it is unsure.*</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>This also makes human responsibility concrete. Who can approve the action? Who can override it? Who investigates when the model and the measurement disagree? The NIST AI Risk Management Framework addresses exactly these points: evaluation, monitoring and post-deployment response, including override and recovery.</span>
 <span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="fu">## Measure decisions and outcomes together</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>*Lesson: decide in advance what the system does when it is unsure.*</span>
 <span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>Model error remains important, but it is only one layer of evaluation:</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Measure decisions and outcomes together</span></span>
 <span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Layer <span class="pp">|</span> What to measure <span class="pp">|</span></span>
-<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model <span class="pp">|</span> Prediction error, calibration, out-of-range detection <span class="pp">|</span></span>
-<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decision <span class="pp">|</span> Missed excursions, unnecessary holds, added measurements, time to disposition <span class="pp">|</span></span>
-<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Operation <span class="pp">|</span> Yield, rework, cycle time, total cost against a defined baseline <span class="pp">|</span></span>
-<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>These measures can conflict. A conservative screen may cut missed excursions while creating an unacceptable inspection queue. Faster disposition may be valuable even when prediction accuracy barely changes.</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>Model error remains important, but it is only one layer of evaluation:</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Layer <span class="pp">|</span> What to measure <span class="pp">|</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model <span class="pp">|</span> Prediction error, calibration, out-of-range detection <span class="pp">|</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decision <span class="pp">|</span> Missed excursions, unnecessary holds, added measurements, time to disposition <span class="pp">|</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Operation <span class="pp">|</span> Yield, rework, cycle time, total cost against a defined baseline <span class="pp">|</span></span>
 <span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>Operational claims also need an evaluation design that accounts for product mix, equipment maintenance and other process changes. Otherwise a favorable trend may be credited to AI when its cause lies elsewhere.</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>These measures can conflict. A conservative screen may cut missed excursions while creating an unacceptable inspection queue. Faster disposition may be valuable even when prediction accuracy barely changes.</span>
 <span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>*Lesson: a better model is not the goal; a better decision, measured in production, is.*</span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>Operational claims also need an evaluation design that accounts for product mix, equipment maintenance and other process changes. Otherwise a favorable trend may be credited to AI when its cause lies elsewhere.</span>
 <span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="fu">## Build autonomy through evidence</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>*Lesson: a better model is not the goal; a better decision, measured in production, is.*</span>
 <span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>A practical progression:</span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="fu">## Build autonomy through evidence</span></span>
 <span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Shadow mode:** the model runs, its outputs are recorded, nobody acts on them.</span>
-<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Engineer-reviewed recommendations:** people decide, and the system records what they decided and why.</span>
-<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Bounded automation:** where evidence supports it, the system acts within a documented operating envelope.</span>
-<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>Each step needs predefined acceptance criteria, monitoring and a fallback procedure. Some decisions may stay under engineering approval for good, because their consequences or their uncertainty justify it. @sec-decision-authority and @sec-first-decision develop this further.</span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>A practical progression:</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Shadow mode:** the model runs, its outputs are recorded, nobody acts on them.</span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Engineer-reviewed recommendations:** people decide, and the system records what they decided and why.</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Bounded automation:** where evidence supports it, the system acts within a documented operating envelope.</span>
 <span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>For manufacturing leaders, the implication is direct: sponsor a better decision, specify how its value will be measured, and make ownership clear.</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>Each step needs predefined acceptance criteria, monitoring and a fallback procedure. Some decisions may stay under engineering approval for good, because their consequences or their uncertainty justify it. @sec-decision-authority and @sec-first-decision develop this further.</span>
 <span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>For manufacturing leaders, the implication is direct: sponsor a better decision, specify how its value will be measured, and make ownership clear.</span>
 <span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Write the decision down before the model:** deadline, actions, costs of error, owner.</span>
-<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep screening and control separate.** A useful association is not a proven lever.</span>
-<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Set thresholds with the people who pay for errors,** and revisit them when costs change.</span>
-<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Route the unfamiliar to people or measurement,** never to an automatic decision.</span>
-<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Evaluate at three layers:** model, decision and operation.</span>
-<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Write the decision down before the model:** deadline, actions, costs of error, owner.</span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep screening and control separate.** A useful association is not a proven lever.</span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Set thresholds with the people who pay for errors,** and revisit them when costs change.</span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Route the unfamiliar to people or measurement,** never to an automatic decision.</span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Evaluate at three layers:** model, decision and operation.</span>
 <span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Design the decision first; the model follows.</span>
-<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A pattern good enough to screen with is not yet a lever to pull.</span>
-<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The threshold is a decision, not a model parameter.</span>
-<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Decide in advance what the system does when it is unsure.</span>
-<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A better decision, measured in production, is the goal.</span>
-<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Design the decision first; the model follows.</span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A pattern good enough to screen with is not yet a lever to pull.</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The threshold is a decision, not a model parameter.</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Decide in advance what the system does when it is unsure.</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A better decision, measured in production, is the goal.</span>
 <span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
 <span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Pick one AI or analytics project you know. Fill in the decision table at the start of this chapter. Which cells were never discussed?</span>
-<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>In the worked example, suppose a miss costs 200 times as much as a measurement. Which threshold minimizes the total cost? What if it costs 20 times as much?</span>
-<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Change the share of at-risk wafers from 3 percent to 0.5 percent. What happens to the share of measured wafers that are truly at risk, and why does this matter for engineers' trust in the alarm?</span>
-<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Describe a case where a correlation is useful for screening but would be harmful as a control rule.</span>
-<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Where is the biggest gap between an AI prediction and a manufacturing action: measurement confidence, process understanding, workflow integration, or decision ownership?</span>
-<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Pick one AI or analytics project you know. Fill in the decision table at the start of this chapter. Which cells were never discussed?</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>In the worked example, suppose a miss costs 200 times as much as a measurement. Which threshold minimizes the total cost? What if it costs 20 times as much?</span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Change the share of at-risk wafers from 3 percent to 0.5 percent. What happens to the share of measured wafers that are truly at risk, and why does this matter for engineers' trust in the alarm?</span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Describe a case where a correlation is useful for screening but would be harmful as a control rule.</span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Where is the biggest gap between an AI prediction and a manufacturing action: measurement confidence, process understanding, workflow integration, or decision ownership?</span>
 <span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>G. E. Karniadakis et al., "Physics-informed machine learning," *Nature Reviews Physics* 3, 422–440 (2021). <span class="ot">&lt;https://doi.org/10.1038/s42254-021-00314-5&gt;</span></span>
-<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), especially the MEASURE and MANAGE functions. <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
-<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "From AI Models to Manufacturing Decisions: The Missing Link," *AI-Native Manufacturing Notes*, LinkedIn, October 18, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/from-ai-models-manufacturing-decisions-missing-link-hiroshi-hu--evzrc/&gt;</span></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>G. E. Karniadakis et al., "Physics-informed machine learning," *Nature Reviews Physics* 3, 422–440 (2021). <span class="ot">&lt;https://doi.org/10.1038/s42254-021-00314-5&gt;</span></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NIST, *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1 (2023), especially the MEASURE and MANAGE functions. <span class="ot">&lt;https://doi.org/10.6028/NIST.AI.100-1&gt;</span></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "From AI Models to Manufacturing Decisions: The Missing Link," *AI-Native Manufacturing Notes*, LinkedIn, October 18, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/from-ai-models-manufacturing-decisions-missing-link-hiroshi-hu--evzrc/&gt;</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
