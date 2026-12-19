@@ -1,5 +1,160 @@
 # What an autonomous lab taught me about metrology {#sec-lab}
 
-::: {.callout-note}
-**Coming soon.** Lessons from an autonomous materials laboratory, with a worked example from 300 mm wafer geometry.
+> **Opening question.** In a laboratory where robots move samples and AI chooses the next experiment, which part of the loop does everything else depend on?
+
+**Why it matters.** Autonomous laboratories and fabs share a weakness: every automated decision trusts the measurement it is given. If the measurement drifts, the whole loop drifts with it, faster and more confidently than any human team would. Making measurement trustworthy is the first job of autonomy, not the last.
+
+## A visit to a self-driving laboratory
+
+I recently visited an AI-driven autonomous materials laboratory at a national research institute in Singapore. Such self-driving laboratories bring together artificial intelligence, materials science and high-throughput experimentation [@abolhasani2023sdl]. AI models propose the next experiment, automated systems prepare and process the material, instruments characterize it, and the results go straight back into the model. The closed loop turns weeks of trial and error into a continuous, data-driven cycle.
+
+Seeing it in person made the idea concrete:
+
+- an automated guided vehicle moved samples between stations with no one pushing a trolley;
+- a robot arm picked up samples and loaded them into instruments;
+- camera coverage across the lab let every step be watched and traced;
+- a digital twin of the lab mirrored what was happening on the floor in real time.
+
+Each piece has a counterpart in a semiconductor fab. The vehicle is our overhead transport. The robot arm is the wafer handler inside every tool. The cameras are our equipment monitoring and fault detection and classification (FDC). The digital twin is the piece most fabs are still building [@tao2019twin].
+
+Walking out, one thought stayed with me. In a closed loop, the measurement is the one thing every other step trusts without question. An autonomous lab is only as good as its metrology. So is a 300 mm fab, where a single geometry tool's numbers feed the manufacturing execution system, statistical process control and the decision to hold or release every lot.
+
+*Lesson: an autonomous loop is only as trustworthy as the measurement at its center.*
+
+## From a lab visit to a fab question
+
+That connects directly to my own work: an adaptive process control platform built around geometry analysis for double-sided interferometric wafer metrology. The platform turns wafer thickness, flatness and shape data into decisions: hold or release a lot, check or trust a tool, adjust or leave a process.
+
+What does it take for metrology, and the control built on it, to become autonomous: a system that decides what to measure, when to check itself and what an anomaly means, not only one that measures faster? My answer so far has three parts: a physics-correct engine, a trustworthy decision layer, and a digital twin in which both can be tested before anything touches production.
+
+## 1. Start with physics, not with AI
+
+Autonomy built on the wrong numbers only automates mistakes faster. The first layer is therefore a deterministic analysis engine:
+
+- global flatness and shape metrics (GBIR, GFLR, BOW, warp) computed from front- and back-surface maps;
+- a power-spectral-density pipeline that splits each wafer into global shape, mid-spatial and nanotopography bands.
+
+On a reference dataset from a double-sided geometry tool, the engine reproduced the tool's own GBIR exactly and its flatness metrics to within 0.35 percent [@hu2026lab]. The spectral view added something the scalar metrics hide. The thickness map carried about 17 times less nanotopography-band roughness than either surface, because the shape that front and back share cancels out. Sharp ring peaks in the spectrum turned out to be an instrument signature, not wafer topography. A naive model would have learned them as "process."
+
+*Lesson: before an algorithm decides anything, it must know which part of the signal is the wafer and which part is the tool.*
+
+## 2. Keep AI out of the decision loop, and put it where it helps
+
+On a production line, a summary that is sometimes creative is worse than none. The production summary is therefore fully rule-based: limit checks, repeatability against the tool's precision specification and robust outlier screening. It is deterministic, auditable and needs no external service.
+
+A language model is optional. It may explain results in plain language under one strict guardrail: it never sees or writes a number. It works only with placeholders such as "wafer W3, metric M2, fact F7," and the software fills in the verified values. Any output containing a number that did not come from the engine is rejected, and the rule-based summary is used instead.
+
+*Lesson: autonomy does not mean handing judgment to a model; it means placing each kind of intelligence where its failure modes are acceptable.*
+
+## 3. The digital twin: where autonomy may fail safely
+
+In a fab, a twin's most valuable job is to let us rehearse decisions we cannot afford to test live: monitor-wafer frequencies, SPC rules, dispatch policies. I built two levels, both in simulation:
+
+- **A tool-and-systems twin.** A virtual geometry tool feeds stand-ins for the execution, SPC, FDC, yield and data-management systems. Faults are injected (an upstream polishing excursion, chuck contamination, calibration drift, light-source degradation) to see which system catches each one.
+- **A fleet twin.** Several tools share a bay, a stocker and overhead transport. Each tool is modeled station by station: load ports, robot, aligner, measurement chamber. Lots are dispatched, maintenance and alarms happen, and monitor wafers check that the tools stay matched.
+
+What makes a twin valuable is that it knows the ground truth. A real fab never knows for certain whether a held lot was truly bad. The twin does, so every hold can be scored as correct or false. That is exactly what is needed to tune an autonomous system.
+
+## A worked example: a drift that product SPC cannot see
+
+::: {.callout-note title="About the numbers"}
+**Values from my own study:** the twin results that a slow calibration drift is invisible to product SPC and reaches about 215 nm before a 24-hour monitor catches it, but only about 36 nm with a 4-hour monitor [@hu2026lab]. The drift rate of 9 nm per hour is derived from them.
+
+**Illustrative values:** the lot-to-lot thickness variation (1.5 µm), the monitor-wafer repeatability (10 nm), the time of drift onset and the lot schedule. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
+
+A geometry tool measures the thickness of product lots every two hours. Lot-to-lot thickness varies naturally by about 1.5 µm. Just after the monitor wafer at hour 24, the tool's calibration begins to drift at 9 nm per hour. A reference monitor wafer, whose true thickness is known, is measured with a repeatability of 10 nm.
+
+```{python}
+#| label: fig-drift-hidden
+#| fig-cap: "Illustrative data: the same tool drift seen by the product control chart (top) and by monitor wafers (bottom). The drift hides inside natural lot-to-lot variation; only the reference wafer sees it."
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(4)
+hours = np.arange(0, 96, 2.0)                   # product lot every 2 h
+onset, rate = 24.1, 0.009                       # h, um per hour (9 nm/h); starts just after a monitor
+def offset(t):
+    return np.where(t >= onset, (t - onset) * rate, 0.0)
+
+sigma_lot, sigma_mon = 1.5, 0.010               # um
+product = 775.0 + rng.normal(0, sigma_lot, hours.size) + offset(hours)
+ucl, lcl = 775.0 + 3 * sigma_lot, 775.0 - 3 * sigma_lot
+
+def monitor_detect(interval):
+    times = np.arange(0, 96 + interval, interval)
+    reading = offset(times) + rng.normal(0, sigma_mon, times.size)
+    hit = np.flatnonzero((times > onset) & (reading > 3 * sigma_mon))
+    return times, reading, (times[hit[0]] if hit.size else None)
+
+t24, r24, d24 = monitor_detect(24.0)
+t4, r4, d4 = monitor_detect(4.0)
+
+fig, axes = plt.subplots(2, 1, figsize=(6.4, 5), sharex=True)
+axes[0].plot(hours, product, "o-", ms=3, lw=0.8, color="#1f3b63", label="product lots")
+axes[0].axhline(ucl, color="#e08a00", ls="--", lw=1, label="product control limits")
+axes[0].axhline(lcl, color="#e08a00", ls="--", lw=1)
+axes[0].axvline(onset, color="#888888", lw=0.8)
+axes[0].set_ylabel("Thickness (µm)")
+axes[0].legend(fontsize=7.5, loc="upper left")
+axes[1].plot(t4, r4 * 1e3, "s-", ms=3, lw=0.8, color="#0e9488", label="monitor wafer every 4 h")
+axes[1].plot(t24, r24 * 1e3, "D", ms=6, color="#c0392b", label="monitor wafer every 24 h")
+axes[1].axhline(3 * sigma_mon * 1e3, color="#e08a00", ls="--", lw=1, label="monitor alarm limit")
+axes[1].axvline(onset, color="#888888", lw=0.8)
+axes[1].set_ylabel("Monitor reading offset (nm)")
+axes[1].set_xlabel("Hour")
+axes[1].legend(fontsize=7.5, loc="upper left")
+plt.tight_layout()
+plt.show()
+
+alarms = np.flatnonzero((product > ucl) | (product < lcl))
+print(f"Product chart alarms after drift onset: {np.sum(hours[alarms] > onset)}")
+for name, d in [("24 h monitor", d24), ("4 h monitor", d4)]:
+    print(f"{name}: drift detected at hour {d:.0f}, offset {float(offset(d))*1e3:.0f} nm")
+```
+
+The product chart stays quiet. The drift is real, but it is small compared with the natural variation between lots, so it hides in plain sight. Only the reference wafer, whose true value is known, reveals it. The longer the monitor interval, the further the drift has gone before anyone knows, and every lot measured in between carries the error into SPC, disposition and, possibly, a customer's incoming inspection.
+
+The twin found a second effect. With a chuck contamination fault, every reading is slightly high, so product SPC starts holding perfectly good lots until the next monitor wafer reveals that the tool, not the process, is at fault. Monitoring more often cuts these false holds but costs tool time. That is a trade-off a twin can quantify, so nobody has to guess (@sec-first-decision).
+
+*Lesson: a tool drift is invisible to product data; only a known reference can see it.*
+
+Whenever a tool and the product data disagreed, the monitor wafer was the referee I trusted most.
+
+## Towards autonomous metrology and process control
+
+A self-driving laboratory shows what a closed loop looks like when every piece works together. For metrology in a fab, I see a practical path in four steps:
+
+1. **Physics-correct measurement:** a deterministic engine with traceable results.
+2. **Trustworthy interpretation:** rule-based decisions in production; AI that explains but cannot invent.
+3. **A twin calibrated to the real fleet:** station timings from tool logs, noise from gauge studies, faults from history.
+4. **Closed-loop policies proven in the twin first:** adaptive monitor frequency, tool-versus-process diagnosis, matching-aware dispatch, with engineers approving each step into production (@sec-decision-authority).
+
+None of this replaces the metrology engineer. It changes the job from reacting to alarms to designing the policies the system follows, and verifying them in a twin before they reach the fab.
+
+## What this means for an AI-native fab
+
+- **Treat measurement as the foundation of autonomy,** and invest in it first.
+- **Separate tool signal from wafer signal** before any model learns from the data.
+- **Keep production decisions deterministic and auditable;** let language models explain, never supply numbers.
+- **Keep reference wafers and correlated equipment signals** as the only reliable view of tool health.
+- **Use a twin with known ground truth** to score holds, tune monitoring and rehearse policies.
+
+## Lessons
+
+- An autonomous loop is only as trustworthy as its measurement.
+- Know which part of the signal is the wafer and which is the tool.
+- Place each kind of intelligence where its failure modes are acceptable.
+- A tool drift is invisible to product data; only a known reference can see it.
+
+## For the classroom
+
+**Exercises**
+
+1. In the worked example, reduce the lot-to-lot variation from 1.5 µm to 0.1 µm. When does the product chart start to see the drift? What does this tell you about which processes can rely on product SPC for tool health?
+2. Change the monitor interval to 8 hours and to 12 hours. Plot the drift size at detection against the interval and compare it with the cost of the extra monitor wafers.
+3. Design an experiment that tells a tool fault from a process change using only product wafers and one reference wafer.
+4. Explain why a thickness map can contain far less short-wavelength roughness than either surface map of the same wafer.
+5. (Discussion) What would you allow an autonomous metrology system to decide on its own, and what should always stay with an engineer?
+
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026lab].
