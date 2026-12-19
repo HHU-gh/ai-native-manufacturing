@@ -1,0 +1,28 @@
+# 术语表（中文 / English） {#sec-glossary}
+
+本表是中文版的术语基准。正文中术语首次出现时附英文，之后只用中文；晶圆参数名称保留英文。
+
+| 中文 | English | 简要定义 |
+|---|---|---|
+| 体微缺陷 | Bulk micro defect (BMD) | 晶圆内部的氧沉淀，可吸除金属沾污 |
+| 洁净区 | Denuded zone | 晶圆表面附近无沉淀的区域，器件在此制作 |
+| 外延 | Epitaxy (epi) | 在晶圆上生长一层薄的单晶层 |
+| 混合键合 | Hybrid bonding | 晶圆或芯片之间铜对铜与介质的直接键合 |
+| 激光散射层析 | Laser scattering tomography (LST) | 利用散射光无损统计晶圆内部缺陷的方法 |
+| 量测 | Metrology | 对晶圆和工艺特性的测量 |
+| 择优腐蚀 | Preferential etching | 使晶体缺陷显现为蚀坑的化学腐蚀 |
+| 滑移 | Slip | 晶体在热应力或机械应力下的塑性变形 |
+| 临界分切应力 | Critical resolved shear stress (CRSS) | 位错开始滑移时的切应力 |
+| 虚拟量测 | Virtual metrology | 用工艺数据预测量测结果，而非实际测量 |
+| 翘曲 / 弯曲度 | Warpage / BOW | 晶圆或衬底的面外变形；参数名保留 BOW |
+| 统计过程控制 | Statistical process control (SPC) | 用统计方法监控过程是否处于受控状态 |
+| 制造执行系统 | Manufacturing execution system (MES) | 记录和管理生产批次与流程的系统 |
+| 批次间控制 | Run-to-run (R2R) control | 根据上一批次的量测结果调整下一批次的工艺参数 |
+| 量测系统分析 / 量具重复性与再现性 | Measurement system analysis (MSA) / Gauge R&R | 评估量测误差中重复性与再现性所占比例的方法 |
+| 不确定度 | Measurement uncertainty | 表征可合理赋予被测量的值的分散性的参数 |
+| 决策权 | Decision authority | AI 可在何种范围内建议、执行或自主行动 |
+| 数字孪生 | Digital twin | 反映实际工艺或设备行为的计算模型 |
+| 监控片 | Monitor wafer | 定期运行、用于监控设备状态的测试晶圆 |
+| 不合格品报告 | Nonconformance report (NCR) | 记录不符合要求的产品及其处置的报告 |
+| 纠正与预防措施 | Corrective and preventive action (CAPA) | 消除问题根因并防止再发生的措施 |
+| 物理信息驱动的自主半导体制造 | Physics-informed autonomous semiconductor manufacturing (PIASM) | 本书第 18 章讨论的概念 |
