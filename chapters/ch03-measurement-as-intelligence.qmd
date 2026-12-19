@@ -42,22 +42,22 @@ The objective is not to remove engineers from decisions. It is to extend their a
 ## A worked example: predicting BOW after epi
 
 ::: {.callout-note title="About the numbers"}
-**Published values:** the boron lattice contraction coefficient $\beta = 5.19\times10^{-24}$ cm³ (Holloway and McCarthy, 1993); Stoney's relation between film stress and curvature (Stoney, 1909); standard 300 mm wafer dimensions.
+**Published values:** the boron lattice contraction coefficient $\beta = 5.19\times10^{-24}$ cm³ [@holloway1993boron]; Stoney's relation between film stress and curvature [@stoney1909]; standard 300 mm wafer dimensions.
 
 **Illustrative values:** the doping and thickness ranges of the 300 wafers, the amount of strain relaxation (up to 20 percent) and the measurement scatter (1.5 µm). Holloway and McCarthy observed relaxation only above about $5\times10^{19}$ cm⁻³ in 10 µm layers, so the relaxation in this example is an assumption for teaching, not a measured effect. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
 
 @sec-epi explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.
 
-For a thin film on a much thicker substrate, Stoney's equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius $r$ is approximately
+For a thin film on a much thicker substrate, Stoney's equation links film stress to wafer curvature [@stoney1909]. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius $r$ is approximately
 
 $$
 \Delta\text{BOW} \approx \frac{3\,\varepsilon\,h_f\,r^2}{h_s^2},
 $$
 
-where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.
+where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ [@holloway1993boron] (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.
 
-For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.
+For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it [@lin1988stress]. Treat the formula as an order-of-magnitude first guess.
 
 The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (@sec-epi), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 illustrative wafers:
 
@@ -166,9 +166,4 @@ For an intelligent metrology system this means three things:
 4. For one measurement in a process you know, write down how it is used today, and one way it could be used to predict or recommend. What would you need to validate first?
 5. (Discussion) When should a metrology system move from detecting deviations to recommending, or even carrying out, corrective actions?
 
-**Sources and further reading**
-
-- H. Holloway and S. L. McCarthy, "Determination of the lattice contraction of boron-doped silicon," *Journal of Applied Physics* 73, 103–111 (1993). <https://doi.org/10.1063/1.353886>
-- G. G. Stoney, "The tension of metallic films deposited by electrolysis," *Proceedings of the Royal Society of London A* 82, 172–175 (1909).
-- US Patent 4,769,689, "Stress relief in epitaxial wafers": heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <https://patents.google.com/patent/US4769689>
-- H. Hu, "From Measurement to Intelligence: Rethinking Semiconductor Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 10, 2026. <https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/>
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026measurement].
