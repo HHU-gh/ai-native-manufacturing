@@ -8,3 +8,4 @@ Every chapter follows the same structure:
 4. **What this means for an AI-native fab:** three to five practical rules.
 5. **Lessons:** one line each.
 6. **For the classroom:** 3 to 5 exercises, a dataset and further reading.
+7. **Citations:** every source is cited in the text in IEEE style, from the shared reference list (`references.bib`).
