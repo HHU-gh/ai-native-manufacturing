@@ -31,5 +31,5 @@ After many years in wafer manufacturing, I have seen AI projects fail because da
 Hiroshi (Hao) Hu is a physicist (Ph.D.) and semiconductor technology executive working on 300 mm silicon, epitaxy and SOI, with a D.Sc. (Tech) and an EMBA. He is an IEEE Senior Member and an adjunct professor at Fudan University, and writes about physics-informed AI and AI-native manufacturing.
 
 ::: {.callout-note}
-This is a living draft. Chapters marked *coming soon* are planned and will be added over 2027. Suggestions and corrections are welcome through the repository's issue tracker.
+This is a living draft: every chapter is written, and all of them will be revised. A Chinese edition is in preparation at [hhu-gh.github.io/ai-native-manufacturing/zh](https://hhu-gh.github.io/ai-native-manufacturing/zh/). Suggestions and corrections are welcome through the repository's issue tracker.
 :::
