@@ -139,7 +139,7 @@ I learned this matching laser scattering tomography tools: two instruments looki
 2. Reduce the number of reference wafers from 12 to 4. How does the uncertainty of the bridge factor change? How many reference wafers would you keep in practice, and why?
 3. Explain in your own words why a detection limit makes two methods disagree even when both are "correct".
 4. Design a data record for one BMD measurement that would let a model use it safely: list every field you would store.
-5. (Discussion) Lee Siang chuah asked on LinkedIn whether physics-informed AI could combine both methods, the precipitation physics and each instrument's detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.
+5. (Discussion) A reader asked whether physics-informed AI could combine both methods, the precipitation physics and each instrument's detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.
 
 **Sources and further reading**
 
