@@ -714,7 +714,106 @@
     "href": "chapters/ch09-first-decision.html",
     "title": "9  The first decision: letting AI choose when to measure",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. A worked example of earning decision authority in 300 mm wafer metrology.",
+    "text": "9.1 Start with the measurement, not the process\nWhy it matters. The first autonomous decision sets the tone for every one that follows. If it goes wrong in a costly way, trust is lost for years. If it is chosen well, it builds a record that later, harder decisions can stand on.\nChapter 8 argued that decision authority must be earned through validation, not assumed from predictive performance. The obvious follow-up is: earned how, and for which decision first?\nMy answer is to start with a decision about the measurement, not the process.\nA process adjustment changes the wafer. If it is wrong, the cost lands in yield, and it may not show for days. A measurement-policy decision changes only how often we look. If it errs in the safe direction, the cost is tool time. That asymmetry makes it the natural first rung.\nSo this chapter takes one decision, the monitor-wafer frequency on a double-sided wafer geometry tool, and walks it up the three levels of authority.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#why-monitor-frequency-is-the-right-first-candidate",
+    "href": "chapters/ch09-first-decision.html#why-monitor-frequency-is-the-right-first-candidate",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.2 Why monitor frequency is the right first candidate",
+    "text": "9.2 Why monitor frequency is the right first candidate\nIt has four properties that most process interventions lack:\n\nThe physics is understood. Calibration offset, chuck contamination and light-source degradation are known drift mechanisms, and each leaves a signature.\nThe action is reversible within one cycle. A wrong interval is corrected at the next monitor.\nThere is a safe default. If anything fails, the system reverts to the fixed schedule.\nThe value is measurable. In my digital twin of a wafer geometry line, a 24-hour monitor let a simulated drift reach about 215 nm before detection, while a 4-hour monitor caught it at 36 nm. Every extra monitor also costs tool time, and late detection of a tool fault caused false holds of good lots.\n\nA fixed schedule is a compromise chosen once and rarely revisited. An adaptive one can tighten when risk rises, after maintenance, a stage-temperature excursion or a product-mix change, and relax when the tool has been stable.\nLesson: the best first autonomous decision is one whose wrong answer is cheap, visible and reversible.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#a-worked-example-fixed-versus-adaptive-monitoring",
+    "href": "chapters/ch09-first-decision.html#a-worked-example-fixed-versus-adaptive-monitoring",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.3 A worked example: fixed versus adaptive monitoring",
+    "text": "9.3 A worked example: fixed versus adaptive monitoring\nThe data in this example are fictional, built to show the pattern; the 24-hour and 4-hour anchors follow the twin results above.\nOver 180 days, a fictional geometry tool develops drifts at random times. Drifts are much more likely in the two days after preventive maintenance (PM), which happens every two weeks. Once a drift starts, it grows at about 9 nm per hour, the rate implied by the twin’s anchors, until a monitor wafer catches it.\nThree policies are compared:\n\nFixed 24 h: today’s schedule.\nFixed 4 h: the safest schedule, and the most expensive.\nAdaptive: a monitor right after every PM or stage-temperature alarm, then 4 h for the next 48 hours, 24 h otherwise. It never runs longer than 24 h and never shorter than 4 h, so it can never be worse than today’s practice.\n\n\n\nCode\nimport numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(9)\nhours = 180 * 24\nrate = 9.0                                        # nm per hour of drift growth (fictional)\npm_times = np.arange(0, hours, 14 * 24)           # PM every two weeks\nalarm_times = np.sort(rng.choice(hours, 6, replace=False))   # stage-temperature alarms\nrisk_events = np.sort(np.concatenate([pm_times, alarm_times]))\n\ndef high_risk(t):\n    prev = risk_events[risk_events &lt;= t]\n    return prev.size &gt; 0 and t - prev[-1] &lt; 48\n\n# Drift onsets: 70 % within 48 h after a risk event, the rest at random (fictional)\nonsets, near = [], []\nfor e in risk_events:\n    if rng.random() &lt; 0.7:\n        onsets.append(e + rng.uniform(0, 48)); near.append(True)\nfor o in rng.uniform(0, hours, 4):\n    onsets.append(o); near.append(False)\nonsets, near = np.array(onsets), np.array(near)\n\ndef schedule(policy):\n    t, times = 0.0, []\n    while t &lt; hours:\n        times.append(t)\n        if policy == \"fixed24\": t += 24\n        elif policy == \"fixed4\": t += 4\n        else:\n            step = 4 if high_risk(t) else 24\n            upcoming = risk_events[risk_events &gt; t]          # a PM or alarm always triggers a monitor\n            t = min(t + step, upcoming[0]) if upcoming.size else t + step\n    return np.array(times)\n\nrows = []\nfor name, pol in [(\"Fixed 24 h\", \"fixed24\"), (\"Fixed 4 h\", \"fixed4\"), (\"Adaptive 4-24 h\", \"adaptive\")]:\n    mons = schedule(pol)\n    sizes = np.array([(mons[mons &gt; o][0] - o) * rate if np.any(mons &gt; o) else np.nan for o in onsets])\n    rows.append({\"Policy\": name,\n                 \"Monitors in 180 days\": len(mons),\n                 \"Mean drift at detection, after PM or alarm (nm)\": round(np.nanmean(sizes[near])),\n                 \"Mean drift at detection, at random times (nm)\": round(np.nanmean(sizes[~near])),\n                 \"Worst drift at detection (nm)\": round(np.nanmax(sizes))})\npd.DataFrame(rows).style.hide(axis=\"index\")\n\n\n\n\nTable 9.1: Fictional 180-day simulation: drift size at detection and monitor cost for three monitoring policies.\n\n\n\n\n\n\n\n\nPolicy\nMonitors in 180 days\nMean drift at detection, after PM or alarm (nm)\nMean drift at detection, at random times (nm)\nWorst drift at detection (nm)\n\n\n\n\nFixed 24 h\n180\n110\n141\n191\n\n\nFixed 4 h\n1080\n18\n15\n33\n\n\nAdaptive 4-24 h\n376\n16\n134\n191\n\n\n\n\n\n\n\n\nThe fixed 4-hour schedule catches every drift small, at six times the monitor cost of today’s schedule. The adaptive policy spends extra monitors only where drifts are likely. For drifts that start after maintenance or an alarm, which are most of them, it is as good as the 4-hour schedule, at about a third of its cost. For the rare drift that starts at a random time, it is no better than today, but also no worse, because the 24-hour ceiling still applies.\nThat last column is the honest limit of the policy: it is only as good as its knowledge of when risk is high. If drifts begin to appear at random times more often, the policy’s advantage shrinks, which is exactly what a weekly policy report should reveal (exercise 1).\nThis is a simple rule, not a learned model, and that is deliberate: at this stage the value comes from deciding when risk is high, which the physics and the maintenance log already tell us. A model can refine the risk estimate later, once the rule has earned trust.\nLesson: spend measurements where the physics says drift is likely, and keep a ceiling so the worst case never gets worse.\nEvery fab I know has monitor schedules that were set years ago and never questioned since.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#level-1-advisory-the-agent-recommends-engineers-decide",
+    "href": "chapters/ch09-first-decision.html#level-1-advisory-the-agent-recommends-engineers-decide",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.4 Level 1, advisory: the agent recommends, engineers decide",
+    "text": "9.4 Level 1, advisory: the agent recommends, engineers decide\nThe agent proposes the next monitor time and states why, for example: “stage temperature up 0.3 °C since PM; recommend a monitor in 6 h instead of 24 h.” Engineers keep the fixed schedule and log whether they would have followed the advice.\nEvidence required to move up (all values are illustrative starting points; each fab should calibrate them from its own gauge studies and twin):\n\nPhysics traceability. Every recommendation points to a named drift mechanism or equipment signal, never an unexplained score.\nShadow performance. Over 8 weeks, the recommendations would have caught every real and injected drift at least as early as the fixed schedule, at no more than 10 percent extra monitor time.\nTwin replay. The policy passes the full fault library in the twin (drift, chuck contamination, light-source degradation, upstream polishing excursion), scored against ground truth.\nCredible explanations. Engineers agree with the stated reason in at least 80 percent of reviewed cases.\n\nNothing is automated yet. What is being built is a track record.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#level-2-human-supervised-the-agent-acts-an-engineer-approves",
+    "href": "chapters/ch09-first-decision.html#level-2-human-supervised-the-agent-acts-an-engineer-approves",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.5 Level 2, human-supervised: the agent acts, an engineer approves",
+    "text": "9.5 Level 2, human-supervised: the agent acts, an engineer approves\nThe recommendation becomes a scheduled action that an engineer approves or rejects with one click. The point of this level is to measure the approval rate and, above all, the reasons for rejection.\nEvidence required to move up:\n\nApproval rate above 90 percent over 12 weeks, with every rejection reason classified.\nNo missed excursion. No drift is found later, by a fixed monitor, a downstream signal or a customer return, that the adaptive policy should have caught.\nTool-time budget respected. Total monitor time stays within the agreed envelope.\nRejections close the loop. Each one either exposes a policy gap, which is fixed and re-tested in the twin, or reflects an engineer’s preference, which is recorded.\n\nLesson: at level 2, the rejections are worth more than the approvals.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#level-3-bounded-autonomy-the-agent-acts-within-an-envelope",
+    "href": "chapters/ch09-first-decision.html#level-3-bounded-autonomy-the-agent-acts-within-an-envelope",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.6 Level 3, bounded autonomy: the agent acts within an envelope",
+    "text": "9.6 Level 3, bounded autonomy: the agent acts within an envelope\nThe agent now sets the monitor interval on its own, inside hard limits that engineers define:\n\nInterval bounds: never longer than 24 h, never shorter than 4 h.\nTool-time budget: no more than 5 percent of weekly tool capacity spent on monitors.\nMandatory triggers it cannot override: a monitor after every PM, alarm recovery or chuck clean.\nA deterministic core: the decision comes from a rule-based risk model. A language model may explain the choice, but it never sees or writes a number.\n\nHow authority is withdrawn matters as much as how it is granted. The agent drops back to level 2 automatically if:\n\na drift is found that the policy should have caught;\nthe drift model’s inputs leave their validated range, such as a new tool type or product mix;\nthe twin and the real fleet disagree on station timings or noise by more than 10 percent.\n\nThe engineer’s role changes too. It moves from choosing a schedule to owning the envelope and reviewing a weekly policy report.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#the-evidence-ladder-at-a-glance",
+    "href": "chapters/ch09-first-decision.html#the-evidence-ladder-at-a-glance",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.7 The evidence ladder at a glance",
+    "text": "9.7 The evidence ladder at a glance\n\n\n\n\n\n\n\n\n\n\nLevel 1: Advisory\nLevel 2: Supervised\nLevel 3: Bounded autonomy\n\n\n\n\nWho acts\nEngineer\nAgent, after engineer approval\nAgent, within an envelope\n\n\nEntry evidence\nPhysics-traceable recommendations\nShadow record and twin replay passed\nHigh approval rate, no missed excursions, budget held\n\n\nKey metric\nAgreement with engineers\nRejection reasons\nDetection delay versus tool time\n\n\nFalls back when\nNot applicable\nRejection rate rises\nMissed drift, inputs out of range, twin–fleet mismatch\n\n\n\nThe same ladder applies to process interventions such as epi recipe offsets or polishing adjustments. The evidence bar rises with the cost and irreversibility of a wrong action, which is exactly why I would not start there.\nNone of this makes the metrology engineer less important. It moves the work from reacting to alarms to defining envelopes, auditing evidence, and deciding when authority is granted or withdrawn.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch09-first-decision.html#what-this-means-for-an-ai-native-fab",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.8 What this means for an AI-native fab",
+    "text": "9.8 What this means for an AI-native fab\n\nChoose the first autonomous decision for its cheap, visible, reversible failure mode, not for its headline value.\nBound it so it can never be worse than today’s practice.\nWrite the evidence for each level before starting, and the triggers that take authority away.\nKeep the decision core deterministic and readable; let language models explain, not decide numbers.\nReport the policy weekly: monitors used, drifts caught, size at detection.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#lessons",
+    "href": "chapters/ch09-first-decision.html#lessons",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.9 Lessons",
+    "text": "9.9 Lessons\n\nThe best first autonomous decision is cheap, visible and reversible when wrong.\nSpend measurements where drift is likely; keep a ceiling on the worst case.\nAt level 2, rejections are worth more than approvals.\nAuthority must be withdrawn as automatically as it is granted.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch09-first-decision.html#for-the-classroom",
+    "href": "chapters/ch09-first-decision.html#for-the-classroom",
+    "title": "9  The first decision: letting AI choose when to measure",
+    "section": "9.10 For the classroom",
+    "text": "9.10 For the classroom\nExercises\n\nIn the worked example, change the share of drifts that start shortly after a risk event from 70 percent to 30 percent. How much of the adaptive policy’s advantage remains, and why?\nAdd a third interval: 8 hours for the 48 to 96 hours after a PM. Does it improve the trade-off?\nWrite the one-page “policy card” for the adaptive policy: decision, physics, envelope, safe default, fallback triggers, owner.\nName one other measurement-policy decision in a fab that has the four properties listed in this chapter.\n(Discussion) If an agent could change one thing on your metrology tools without asking, would you let it set monitor frequency? If not, what would you trust it with first?\n\nSources and further reading\n\nH. Hu, “The First Decision I Would Let AI Make on Its Own,” AI-Native Manufacturing Notes, LinkedIn, October 31, 2026.\nH. Hu, “What an Autonomous Lab Taught Me About Metrology,” AI-Native Manufacturing Notes, LinkedIn, October 2, 2026: source of the digital-twin results (215 nm and 36 nm). https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/\nNIST, Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (2023). https://doi.org/10.6028/NIST.AI.100-1",
     "crumbs": [
       "Part II. From prediction to decision",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>The first decision: letting AI choose when to measure</span>"
