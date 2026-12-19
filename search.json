@@ -417,7 +417,84 @@
     "href": "chapters/ch05-uncertainty.html",
     "title": "5  Uncertainty: what a number really says",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. Measurement uncertainty, gauge studies and tool matching, and how uncertainty should travel into AI models. New chapter.",
+    "text": "5.1 A measurement is an estimate\nWhy it matters. Every model in this book learns from measurements. If part of what it learns is the noise of the gauge, or the offset between two tools, it will be confidently wrong in ways no amount of data can fix. Uncertainty is not a footnote to a measurement. It is part of the measurement, and it sets a hard limit on what any model built from it can achieve.\nMetrology has a precise vocabulary for this. The measurand is the quantity we intend to measure, such as the BOW of one wafer under defined conditions. The measured value is the tool’s estimate of it. The measurement uncertainty is a parameter that characterizes the spread of values that could reasonably be attributed to the measurand [1]. The Guide to the Expression of Uncertainty in Measurement (GUM) sets out how to evaluate it: list every source, estimate each as a standard uncertainty, either from repeated observations (Type A) or from other information such as calibration certificates and specifications (Type B), and combine them [2].\nFor a wafer geometry tool, typical sources include:\nThe result is reported as a value with an uncertainty, for example BOW = 12.4 µm ± 1.2 µm (expanded uncertainty, coverage factor k = 2). The second number tells a reader, or a model, how much of the first number to believe.\nLesson: a measured value without its uncertainty is half a measurement.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html#a-measurement-is-an-estimate",
+    "href": "chapters/ch05-uncertainty.html#a-measurement-is-an-estimate",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "",
+    "text": "repeatability: the same wafer, loaded again on the same tool, gives a slightly different value;\nreproducibility: a second tool, or the same tool after a service, gives a different value again;\nmethod: reference plane, edge exclusion, filtering and fitting choices change what the number means (Chapter 4);\nthe wafer itself: gravity sag, chucking, temperature and the time since the last process step.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html#gauge-studies-how-much-of-the-spread-is-the-tool",
+    "href": "chapters/ch05-uncertainty.html#gauge-studies-how-much-of-the-spread-is-the-tool",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "5.2 Gauge studies: how much of the spread is the tool?",
+    "text": "5.2 Gauge studies: how much of the spread is the tool?\nManufacturing uses a practical shortcut to the full uncertainty budget: the gauge repeatability and reproducibility (gauge R&R) study. A set of parts that spans the process range is measured several times, by several tools or operators, and the total observed variation is split into parts by analysis of variance [3], [4]:\n\\[\n\\sigma^2_{\\text{observed}} = \\sigma^2_{\\text{part}} + \\underbrace{\\sigma^2_{\\text{repeatability}} + \\sigma^2_{\\text{reproducibility}}}_{\\sigma^2_{\\text{GRR}}}.\n\\]\nTwo ratios summarize the result. The precision-to-tolerance ratio compares the gauge spread with the specification width, P/T = 6σGRR/(USL − LSL). The %GRR compares it with the total observed variation. A common industry guideline treats values below 10% as acceptable, 10 to 30% as conditionally acceptable depending on the application, and above 30% as unacceptable [4]. The number of distinct categories, ndc = 1.41 σpart/σGRR, estimates how many groups of parts the gauge can reliably tell apart; at least 5 is the usual requirement [4].\nThe two ratios answer different questions. P/T asks whether the gauge can sort good wafers from bad against a specification. %GRR asks whether it can see the process vary. A gauge can pass the first and fail the second, and the second is the one that matters for AI, because a model learns from variation, not from pass or fail.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html#a-worked-example-three-questions-about-one-tool",
+    "href": "chapters/ch05-uncertainty.html#a-worked-example-three-questions-about-one-tool",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "5.3 A worked example: three questions about one tool",
+    "text": "5.3 A worked example: three questions about one tool\n\n\n\n\n\n\nNoteAbout the numbers\n\n\n\nIllustrative values: the wafer-to-wafer spread, repeatability, tool offset and the downstream relationship below are chosen for demonstration and a clear understanding of the method; they are not experimental results. The acceptance guidelines (10% and 30% for %GRR, ndc ≥ 5) are those published in the AIAG MSA reference manual [4], and the BOW specification of ±40 µm is a typical customer limit used for illustration.\n\n\nTake a fleet of two BOW tools, A and B. We ask three questions: is the gauge good enough, what does its noise do to a model, and should tool B be corrected to tool A?\n\n5.3.1 1. The gauge study\nTen wafers spanning the process range are each measured three times on each tool.\n\n\nCode\nimport numpy as np, pandas as pd\n\nrng = np.random.default_rng(5)\nn_w, n_t, n_r = 10, 2, 3\ntrue_bow = rng.normal(10, 4.0, n_w)            # wafer-to-wafer spread, um\ntool_off = np.array([0.0, 1.2])                # tool B reads 1.2 um higher\nsd_rep = 0.6                                   # repeatability, um\ny = (true_bow[:, None, None] + tool_off[None, :, None]\n     + rng.normal(0, sd_rep, (n_w, n_t, n_r)))\n\n# Two-way crossed ANOVA (wafer x tool) with replication\ngm = y.mean()\nmw, mt, mwt = y.mean(axis=(1, 2)), y.mean(axis=(0, 2)), y.mean(axis=2)\nss_w = n_t * n_r * ((mw - gm) ** 2).sum()\nss_t = n_w * n_r * ((mt - gm) ** 2).sum()\nss_wt = n_r * ((mwt - mw[:, None] - mt[None, :] + gm) ** 2).sum()\nss_e = ((y - mwt[:, :, None]) ** 2).sum()\nms_w, ms_t = ss_w / (n_w - 1), ss_t / (n_t - 1)\nms_wt = ss_wt / ((n_w - 1) * (n_t - 1))\nms_e = ss_e / (n_w * n_t * (n_r - 1))\n\nv_rep = ms_e\nv_wt = max((ms_wt - ms_e) / n_r, 0)\nv_tool = max((ms_t - ms_wt) / (n_w * n_r), 0)\nv_part = max((ms_w - ms_wt) / (n_t * n_r), 0)\nv_grr = v_rep + v_tool + v_wt\nv_tot = v_grr + v_part\n\nsd = lambda v: np.sqrt(v)\nrows = [\n    (\"Repeatability\", sd(v_rep)),\n    (\"Reproducibility (tool + interaction)\", sd(v_tool + v_wt)),\n    (\"Gauge R&R\", sd(v_grr)),\n    (\"Wafer-to-wafer\", sd(v_part)),\n    (\"Total observed\", sd(v_tot)),\n]\ntbl = pd.DataFrame(rows, columns=[\"Source\", \"Std. dev. (µm)\"])\ntbl[\"% of total variation\"] = 100 * tbl[\"Std. dev. (µm)\"] / sd(v_tot)\ntbl.style.hide(axis=\"index\").format(precision=2)\n\n\n\n\nTable 5.1: Illustrative gauge R&R for BOW: 10 wafers, 2 tools, 3 repeats, analyzed by two-way ANOVA.\n\n\n\n\n\n\n\n\nSource\nStd. dev. (µm)\n% of total variation\n\n\n\n\nRepeatability\n0.57\n14.16\n\n\nReproducibility (tool + interaction)\n0.89\n22.21\n\n\nGauge R&R\n1.05\n26.34\n\n\nWafer-to-wafer\n3.85\n96.47\n\n\nTotal observed\n4.00\n100.00\n\n\n\n\n\n\n\n\n\n\nP/T = 7.9%   %GRR = 26.3%   ndc = 5.2\n\n\nAgainst a ±40 µm specification, P/T is small: the gauge sorts good from bad easily. Against the process spread, %GRR is about 26%, in the conditional band, and the larger part of it comes from the offset between the two tools, not from repeatability. The ndc of about 5 is at the edge of what the guideline accepts. For a pass-or-fail decision this tool fleet is fine. As a source of training data, it needs attention: a model that mixes readings from A and B will learn part of the tool difference as if it were the process.\nLesson: a gauge good enough for the specification may not be good enough for a model.\n\n\n5.3.2 2. What noise does to a model\nNow suppose an AI model uses measured BOW after epi to predict a downstream quantity (here, an overlay-related distortion at the customer, in arbitrary units) with a true linear sensitivity of 0.50 per µm. What happens to the learned sensitivity as gauge noise grows?\n\n\nCode\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(11)\nn, beta, sd_x = 2000, 0.50, 4.0\nx_true = rng.normal(10, sd_x, n)\ny_true = beta * x_true\nnoise = np.linspace(0, 4, 17)\n\nslopes, theory = [], []\nfor s in noise:                                   # noise on the input X\n    x_meas = x_true + rng.normal(0, s, n)\n    y_obs = y_true + rng.normal(0, 0.3, n)\n    slopes.append(np.polyfit(x_meas, y_obs, 1)[0])\n    theory.append(beta * sd_x**2 / (sd_x**2 + s**2))\n\nfloors = []\nfor s in noise:                                   # noise on the label Y\n    y_meas = y_true + rng.normal(0, s, n)\n    resid = y_meas - y_true                       # even the perfect model\n    floors.append(np.sqrt(np.mean(resid**2)))\n\nfig, ax = plt.subplots(1, 2, figsize=(8, 3.2))\nax[0].plot(noise, slopes, \"o\", label=\"learned slope\")\nax[0].plot(noise, theory, \"-\", label=r\"$\\beta\\,\\sigma_x^2/(\\sigma_x^2+\\sigma_u^2)$\")\nax[0].axhline(beta, ls=\":\", c=\"gray\"); ax[0].set_ylim(0, 0.6)\nax[0].set_xlabel(\"gauge noise on input BOW (µm)\"); ax[0].set_ylabel(\"learned sensitivity\")\nax[0].legend(fontsize=8)\nax[1].plot(noise, floors, \"o-\")\nax[1].set_xlabel(\"gauge noise on label (units)\"); ax[1].set_ylabel(\"RMSE of a perfect model\")\nfig.tight_layout(); plt.show()\n\n\n\n\n\n\n\n\nFigure 5.1: Illustrative simulation: noise in the input measurement shrinks the slope a model learns (left); noise in the label sets a floor under the error any model can reach (right).\n\n\n\n\n\nThe left panel shows a classic result from measurement-error statistics: noise in an input does not just add scatter, it biases the fitted slope toward zero by the reliability ratio σx²/(σx² + σu²) [5]. With the gauge R&R of the example (σGRR ≈ 1.0 µm against a process spread of about 4 µm), the learned sensitivity is about 7% too small. Collecting more data does not fix this; the bias stays, it just becomes more precise. A model used to decide a correction will then under-correct, every time.\nThe right panel shows the other side. Noise in the label does not bias the slope, but it puts a floor under the error. Even a perfect model cannot score better than the gauge that measured its validation data. A validation error below the label’s repeatability is not a triumph; it is a sign of leakage or overfitting.\nLesson: input noise makes a model timid; label noise makes its score dishonest. Both are fixed at the gauge, not in the algorithm.\n\n\n5.3.3 3. Tool matching: should B be corrected to A?\nThirty wafers from a routine week, which cover a narrower range than the gauge-study set, are measured once on each tool. Because both tools have error, ordinary least squares, which assumes the x-axis is exact, underestimates the slope. Deming regression, which allows error in both variables, is the appropriate fit when the ratio of the two error variances is known from the gauge study [6].\n\n\nCode\nrng = np.random.default_rng(23)\nw = rng.normal(10, 1.5, 30)\na = w + rng.normal(0, 0.6, 30)\nb = 1.2 + 1.00 * w + rng.normal(0, 0.6, 30)\n\ndef deming(x, y, lam=1.0):\n    mx, my = x.mean(), y.mean()\n    sxx, syy = ((x - mx)**2).mean(), ((y - my)**2).mean()\n    sxy = ((x - mx) * (y - my)).mean()\n    slope = (syy - lam*sxx + np.sqrt((syy - lam*sxx)**2 + 4*lam*sxy**2)) / (2*sxy)\n    return slope, my - slope * mx\n\ns_ols, i_ols = np.polyfit(a, b, 1)\ns_dem, i_dem = deming(a, b)\nd = b - a\noff, se = d.mean(), d.std(ddof=1) / np.sqrt(len(d))\npd.DataFrame([\n    (\"True relationship\", 1.00, 1.20),\n    (\"Ordinary least squares\", s_ols, i_ols),\n    (\"Deming regression\", s_dem, i_dem),\n    (\"Mean difference B − A\", np.nan, off),\n], columns=[\"Fit\", \"Slope\", \"Offset (µm)\"]).style.hide(axis=\"index\").format(precision=2, na_rep=\"–\")\n\n\n\n\nTable 5.2: Illustrative tool matching: 30 wafers measured on tools A and B. Ordinary least squares understates the slope; Deming regression recovers it.\n\n\n\n\n\n\n\n\nFit\nSlope\nOffset (µm)\n\n\n\n\nTrue relationship\n1.00\n1.20\n\n\nOrdinary least squares\n0.80\n3.10\n\n\nDeming regression\n1.03\n0.85\n\n\nMean difference B − A\n–\n1.16\n\n\n\n\n\n\n\n\n\n\nMean offset 1.16 um, 95% interval ±0.39 um\n\n\nOrdinary least squares reports a slope of 0.80 and an offset of 3.1 µm, which would suggest that the tools disagree more at one end of the range than the other. That is an artifact: the narrow range and the noise on tool A shrink the slope, exactly as in the attenuation example. Deming regression gives a slope consistent with 1, so the tools differ by a constant offset of about 1.2 µm, well outside its own uncertainty. A correction of tool B by that offset is justified, on three conditions: the offset is stable over time (check it on a reference wafer at every calibration), it is the same across the range (the slope test above), and the correction is recorded, so that every corrected value carries the information that it was corrected and by how much. A correction applied silently is a new method that nobody knows about (Chapter 4).\nLesson: correct a tool only when the difference is stable, explained and recorded.\nWhenever a result surprised me, my first step was to measure the same wafer again, on another tool if I could.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html#how-uncertainty-should-travel-into-ai-models",
+    "href": "chapters/ch05-uncertainty.html#how-uncertainty-should-travel-into-ai-models",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "5.4 How uncertainty should travel into AI models",
+    "text": "5.4 How uncertainty should travel into AI models\nThe three examples point to one design principle: uncertainty is data, and it should travel with the measurement into every model.\n\nStore the uncertainty and the method with each value. Tool, recipe, reference plane, edge exclusion, calibration state and the gauge study that applies (Chapter 3).\nCheck gauge capability against the process spread, not only the specification, before using a measurement as a model input or label.\nMatch or label tools. Either correct tools to a common reference with a recorded, stable correction, or give the model the tool identity so it does not mistake a tool offset for a process change.\nCorrect for attenuation where a model’s sensitivity drives a correction: use errors-in-variables methods, or average repeated measurements on the training set to raise the reliability ratio.\nNever accept a validation error below the label’s repeatability without finding out why.\nReport predictions with uncertainty, combining model uncertainty and measurement uncertainty, so that a decision rule can take both into account (Chapter 8).",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch05-uncertainty.html#what-this-means-for-an-ai-native-fab",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "5.5 What this means for an AI-native fab",
+    "text": "5.5 What this means for an AI-native fab\n\nGauge studies are training-data qualification. Run them for the process spread a model will see, and repeat them after every tool service.\nTool identity is a feature until tools are matched and the matching is recorded.\nA model’s ceiling is set by the gauge. Budget for better measurement before budgeting for a bigger model.\nUncertainty belongs in the data model, not in a separate report that nobody joins to the data.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html#lessons",
+    "href": "chapters/ch05-uncertainty.html#lessons",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "5.6 Lessons",
+    "text": "5.6 Lessons\n\nA measured value without its uncertainty is half a measurement.\nA gauge good enough for the specification may not be good enough for a model.\nInput noise makes a model timid; label noise makes its score dishonest.\nCorrect a tool only when the difference is stable, explained and recorded.",
+    "crumbs": [
+      "Part I. Foundations: physics, materials and measurement",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch05-uncertainty.html#for-the-classroom",
+    "href": "chapters/ch05-uncertainty.html#for-the-classroom",
+    "title": "5  Uncertainty: what a number really says",
+    "section": "5.7 For the classroom",
+    "text": "5.7 For the classroom\nExercises\n\nIn the gauge study, set the tool offset to zero and rerun. How do %GRR and ndc change, and what does that say about where to spend improvement effort?\nUsing the reliability ratio, how many repeated measurements per wafer would you need to bring the attenuation of the learned sensitivity below 2%?\nA virtual metrology model reports a validation RMSE of 0.4 µm for a label measured with a repeatability of 0.6 µm. List three possible explanations.\nExplain why ordinary least squares understates the slope in tool matching, and when the difference matters in practice.\n(Discussion) Should an AI model be given the tool identity as an input, or should tools always be matched first? Argue both sides.\n\n\n\n\n\n\n\n[1] Joint Committee for Guides in Metrology, “International vocabulary of metrology – basic and general concepts and associated terms (VIM), 3rd edition,” BIPM, JCGM 200:2012, 2012.\n\n\n[2] Joint Committee for Guides in Metrology, “Evaluation of measurement data – guide to the expression of uncertainty in measurement,” BIPM, JCGM 100:2008, 2008.\n\n\n[3] D. C. Montgomery, Introduction to Statistical Quality Control, 8th ed. Hoboken, NJ, USA: Wiley, 2019.\n\n\n[4] Automotive Industry Action Group, Measurement systems analysis: Reference manual, 4th ed. Southfield, MI, USA: AIAG, 2010.\n\n\n[5] W. A. Fuller, Measurement error models. New York, NY, USA: Wiley, 1987. doi: 10.1002/9780470316665.\n\n\n[6] W. E. Deming, Statistical adjustment of data. New York, NY, USA: Wiley, 1943.",
     "crumbs": [
       "Part I. Foundations: physics, materials and measurement",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Uncertainty: what a number really says</span>"
@@ -1231,7 +1308,95 @@
     "href": "chapters/ch14-last-millimeter.html",
     "title": "14  The last millimeter: AI inspection at packaging",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. Wrong and displaced labels, traceability and zero false accepts at the final packaging step. New chapter.",
+    "text": "14.1 What the label has to do\nWhy it matters. Most of this book is about nanometers: flatness, thickness, stress and the physics behind them. But the customer’s first contact with a wafer is a box and its label. A wrong lot ID or a label the customer’s scanner cannot read at incoming inspection turns a good lot into a quality incident, and the containment it triggers can cost far more than the wafers inside. The last millimeter deserves the same engineering discipline as the first nanometer.\nA wafer box label is a small piece of traceability infrastructure. The industry standard for it, SEMI T3, sets a common format, content, size and location for printed, machine-readable labels on wafer boxes, so that data can move between suppliers’ and customers’ traceability systems [1]. The labels carry two bar code symbols with their human-readable text. For 300 mm front-opening shipping boxes (FOSBs), the standard provides two identical labels, one on the box and one on the outer bag, and it advises against placing labels on the top or bottom of a box, because boxes are stacked [1], [2].\nSo a label can fail in two different ways, and they need different checks.\nWrong label: the content is wrong. Another lot’s label, two labels swapped between boxes, the wrong customer template, a wrong quantity or date. The label may be perfectly printed and perfectly placed, and still be wrong.\nDisplaced label: the content is right, the label is not. Offset, tilted, on the wrong face, wrinkled, partly under the shrink film, or missing. Every character may be correct, and the customer’s scanner still fails.\nLesson: a label can be wrong in what it says or in where it is; each failure needs its own check.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#what-each-check-needs",
+    "href": "chapters/ch14-last-millimeter.html#what-each-check-needs",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.2 What each check needs",
+    "text": "14.2 What each check needs\n\n\n\n\n\n\n\n\nFailure\nWhat catches it\nWhat it needs\n\n\n\n\nAnother lot’s label, swapped labels\nRead the bar codes and the printed text, compare both with the MES record for the box\nEvery box carries an ID the station can look up; MES is the reference, not the label\n\n\nWrong customer template\nCompare the label layout and fields with the customer’s template\nCustomer templates stored as data, with versions\n\n\nBar code and text disagree\nRead both independently and compare\nReliable optical character recognition (OCR) on the printed text, not only the bar code\n\n\nPoor print quality\nGrade the symbol against a print-quality standard\nA grading method such as ISO/IEC 15415 for two-dimensional symbols [3]\n\n\nOffset, tilt, wrong face, missing\nLocate the label in an image and check its position against a placement rule\nA fixed box position and a picture, not only a scan\n\n\nLabel under film, glare, wrinkles\nCheck readability through the film as the customer will see it\nLighting designed for shrink film; inspection after wrapping\n\n\n\nReading a bar code alone catches only part of the first row. The rest needs a picture, a rule and a reference.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#where-ai-fits",
+    "href": "chapters/ch14-last-millimeter.html#where-ai-fits",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.3 Where AI fits",
+    "text": "14.3 Where AI fits\nRule-based machine vision has done code reading and position checks for decades. Deep learning adds two things that matter here. First, OCR that keeps working when print quality, fonts or lighting vary, which reduces false rejects. Second, defect classification for appearance problems that are hard to write as rules, such as a wrinkle across a symbol or a corner lifted under the film.\nWhat is available today falls into three broad categories, based on public product information:\n\nAI smart cameras and code readers that combine code reading, deep-learning OCR and placement checks in one configured device, often set up from a small number of sample images. They suit a station with a fixed task and little custom logic.\nSmart cameras with built-in AI checks for labeling errors from a growing range of suppliers, including regional suppliers with strong local support, which matters for a station that must be serviced quickly.\nEdge AI computers from industrial PC makers, running models a team trains and maintains itself. They handle logic too custom for a configured camera, at the cost of more validation work and a clearer need for an owner (Chapter 15).\n\nThe choice between them is a buy-or-own decision of the kind described in Chapter 16: the camera, the reader and the OCR model are things to buy; the placement rules, the customer templates and the link to the MES record are things to own.\nLesson: the AI is rarely the hard part; the reference data, the fixture and the decision rule are.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#zero-false-accepts",
+    "href": "chapters/ch14-last-millimeter.html#zero-false-accepts",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.4 Zero false accepts",
+    "text": "14.4 Zero false accepts\nAt this station the two kinds of error are not equally costly. A false reject stops a good box and costs a few minutes of an operator’s time. A false accept lets a wrong or unreadable label reach a customer. The usual design rule is therefore zero false accepts, with false rejects kept low enough that operators keep trusting the station.\n“Zero” needs care. A station that has missed none of the bad boxes it was tested on has not been shown to miss none in production. It has only been shown to miss fewer than some upper bound, and that bound depends on how many bad boxes it saw.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#a-worked-example-how-many-bad-boxes-does-a-test-need",
+    "href": "chapters/ch14-last-millimeter.html#a-worked-example-how-many-bad-boxes-does-a-test-need",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.5 A worked example: how many bad boxes does a test need?",
+    "text": "14.5 A worked example: how many bad boxes does a test need?\n\n\n\n\n\n\nNoteAbout the numbers\n\n\n\nIllustrative values: the annual box volume, the rate of label errors at the source, the false reject rate and the time per manual check are chosen for demonstration and a clear understanding of the method; they are not experimental results. The statistical bound is the standard exact binomial result for zero observed events and its approximation, the “rule of three” [4].\n\n\nIf a station misses none of n deliberately bad boxes, the 95% upper bound on its true miss rate p solves (1 − p)n = 0.05. For large n this gives p ≈ 3/n, the rule of three [4]. The bound tells us how many bad boxes a validation test must contain, and what that means in escapes per year.\n\n\nCode\nimport numpy as np, pandas as pd\n\nboxes_per_year = 50_000      # illustrative volume\nsource_error = 1 / 2_000     # illustrative rate of wrong or displaced labels before the check\nbad_per_year = boxes_per_year * source_error\n\nrows = []\nfor n in [30, 100, 300, 1_000, 3_000]:\n    p_exact = 1 - 0.05 ** (1 / n)          # exact 95% upper bound, zero misses\n    rows.append({\n        \"Seeded bad boxes, all caught\": n,\n        \"Claimable miss rate (95% bound)\": f\"{100 * p_exact:.2f}%\",\n        \"Rule of three, 3/n\": f\"{100 * 3 / n:.2f}%\",\n        \"Escapes per year, upper bound\": round(bad_per_year * p_exact, 2),\n    })\npd.DataFrame(rows).style.hide(axis=\"index\").format(precision=2)\n\n\n\n\nTable 14.1: Illustrative: the miss rate a station can claim after catching every one of n seeded bad boxes, and what it means for escapes per year.\n\n\n\n\n\n\n\n\nSeeded bad boxes, all caught\nClaimable miss rate (95% bound)\nRule of three, 3/n\nEscapes per year, upper bound\n\n\n\n\n30\n9.50%\n10.00%\n2.38\n\n\n100\n2.95%\n3.00%\n0.74\n\n\n300\n0.99%\n1.00%\n0.25\n\n\n1000\n0.30%\n0.30%\n0.07\n\n\n3000\n0.10%\n0.10%\n0.02\n\n\n\n\n\n\n\n\n\n\nBad labels reaching the station per year: 25\nFalse rejects at 0.5%: 250 per year, about 1.0 per working day, 12.5 operator-hours per year\n\n\nThree conclusions follow.\n\nA supplier demonstration proves little. Thirty bad samples, all caught, still allow a miss rate near 10%. To claim better than 0.1%, a test needs about 3,000 bad boxes with none missed. In practice that means building a library of deliberately bad boxes, covering every failure in the table above, and replaying it, including with images collected over time.\nEven a weak bound beats sampling. With 25 bad labels a year reaching the station, a sampling plan that inspects one box in ten will on average let about 22 of them through. A station validated to a 1% miss rate lets through fewer than one.\nFalse rejects are cheap if they stay rare. At 0.5%, about one box a day goes to manual review, a few minutes each. The real cost of false rejects is trust: if operators see a dozen a shift, they start overriding the station, and the false accept rate climbs with them.\n\nLesson: zero false accepts is a claim with an upper bound; the size of the test sets the bound.\nI have seen it happen: a correct label, slightly offset and partly under the shrink film, failed at the customer’s incoming scan. Sampling would not have caught it, which is why every box needs an automatic check.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#making-it-work-on-the-floor",
+    "href": "chapters/ch14-last-millimeter.html#making-it-work-on-the-floor",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.6 Making it work on the floor",
+    "text": "14.6 Making it work on the floor\nThe successful stations share a few design choices, most of them unrelated to the AI model:\n\nA fixed box position with a mechanical stop, so the placement rule is a measurement, not a guess.\nLighting designed for shrink film, and inspection after wrapping, because that is what the customer’s scanner sees.\nCustomer templates stored as data, with versions and an owner, so a template change is a controlled change and not a retraining project.\nMES as the reference. The station checks the label against the record; it never trusts the label to describe itself.\nEvery decision stored with its image, so a customer query months later can be answered with evidence, and failed images become new test cases.\nInterlock, not advice. A box that fails cannot move to shipping until a person clears it, and the clearance is recorded. This is an advisory model inside a level-2 decision (Chapter 8).",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch14-last-millimeter.html#what-this-means-for-an-ai-native-fab",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.7 What this means for an AI-native fab",
+    "text": "14.7 What this means for an AI-native fab\n\nTreat the last check as part of the quality system, with the same rigor as metrology: a validation plan, a test library, an owner.\nSpecify zero false accepts with a bound, and size the validation test to support it.\nTest suppliers on your own deliberately bad boxes, not on their demonstration samples.\nBuy the camera and the OCR; own the rules, the templates and the link to the MES.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#lessons",
+    "href": "chapters/ch14-last-millimeter.html#lessons",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.8 Lessons",
+    "text": "14.8 Lessons\n\nA label can be wrong in what it says or in where it is; each needs its own check.\nThe AI is rarely the hard part; reference data, fixture and decision rule are.\nZero false accepts is a claim with an upper bound; the size of the test sets the bound.\nEvery box needs an automatic check; sampling cannot protect against rare errors.",
+    "crumbs": [
+      "Part III. Physics-first worked examples",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch14-last-millimeter.html#for-the-classroom",
+    "href": "chapters/ch14-last-millimeter.html#for-the-classroom",
+    "title": "14  The last millimeter: AI inspection at packaging",
+    "section": "14.9 For the classroom",
+    "text": "14.9 For the classroom\nExercises\n\nUsing the exact formula, how many seeded bad boxes, all caught, are needed to claim a miss rate below 0.05% at 95% confidence? What if one bad box was missed?\nDesign a library of deliberately bad boxes for a label station. List at least eight distinct failure cases and how you would create each one safely.\nA station’s false reject rate rises from 0.5% to 4% after a change of shrink film. Describe how you would investigate, and what you would do in the meantime.\nCompare a configured AI smart camera with an edge AI computer running your own model for this station. Which would you choose, and what would make you change your mind?\n(Discussion) Should a label station ever be allowed to clear a box on its own after a failed read and a successful second read? Argue both sides.\n\n\n\n\n\n\n\n[1] SEMI, “SEMI T3 – specification for wafer box labels,” SEMI, SEMI T3-1213 (Reapproved 0124), 2024.\n\n\n[2] SEMI, “SEMI M45 – specification for 300 mm wafer shipping system,” SEMI, SEMI M45, 2010.\n\n\n[3] ISO/IEC, “Automatic identification and data capture techniques – bar code symbol print quality test specification – two-dimensional symbols,” International Organization for Standardization, ISO/IEC 15415:2024, 2024.\n\n\n[4] J. A. Hanley and A. Lippman-Hand, “If nothing goes wrong, is everything all right? Interpreting zero numerators,” JAMA, vol. 249, no. 13, pp. 1743–1745, 1983, doi: 10.1001/jama.1983.03330370053031.",
     "crumbs": [
       "Part III. Physics-first worked examples",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>The last millimeter: AI inspection at packaging</span>"
@@ -1528,7 +1693,73 @@
     "href": "chapters/ch18-piasm.html",
     "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. The PIASM framework and the road ahead. New chapter.",
+    "text": "18.1 What the name means\nWhy it matters. Each chapter so far solved one problem: a drift seen early, a slip margin calculated, a measurement corrected, a sampling decision delegated, a label checked. A fab that collects such solutions one by one gets better, but it does not become autonomous. Autonomy needs the solutions to share a common logic: the same physics, the same trust in measurement, the same rules for who decides. This closing chapter names that logic and sketches the road ahead.\nPhysics-informed. Physics enters every model as structure, not as decoration: in the features a model uses, the constraints it must respect and the tests it must pass (Chapter 1). Physics-informed machine learning has become a field of its own, from physics-informed neural networks to neural operators [1]. In a fab, physics also has a more practical job. It tells us which part of a model we may trust outside the data it was trained on, which is where every fab eventually needs it.\nAutonomous. Autonomy here does not mean a factory without people. It means decisions delegated, one type at a time, to systems that have earned the authority to make them, inside limits that people set and can change (Chapter 8). An autonomous decision is bounded, monitored, reversible where possible, and recorded.\nSemiconductor manufacturing. The setting matters. A fab combines extreme physics, metrology at the edge of what can be measured, long and costly feedback loops, and customers who require traceability for every wafer. These are exactly the conditions under which purely data-driven AI is weakest, and physics-informed AI is most useful.\nLesson: autonomy is not the absence of people; it is the presence of earned, bounded and recorded delegation.",
+    "crumbs": [
+      "Part V. Outlook",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html#three-threads-one-logic",
+    "href": "chapters/ch18-piasm.html#three-threads-one-logic",
+    "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
+    "section": "18.2 Three threads, one logic",
+    "text": "18.2 Three threads, one logic\nThe chapters of this book can be read as three threads.\nPhysics: what can change, and how far. Lattice strain from doping and BOW (Chapter 3), defect formation in crystal growth (Chapter 8), slip under thermal stress (Chapter 11), flatness and bonding energy (Chapter 12). In each case physics supplied the model’s structure and its limits.\nMeasurement: what we actually know. A number carries its method (Chapter 4) and its uncertainty (Chapter 5); a monitor wafer can be the referee when tools and product disagree (Chapter 13); a statistic is a physics decision (Chapter 10). Measurement is the evidence on which every decision rests.\nDecisions: who acts, and on what authority. From SPC to adaptive control (Chapter 7), the missing link between data and decision (Chapter 6), the levels of decision authority (Chapter 8), the first decision to delegate (Chapter 9), the organization around it (Chapter 15) and the architecture beneath it (Chapter 16).\nPIASM is the proposition that these threads must be designed together. A model with good physics but untrusted measurements cannot act. A trusted measurement without a decision rule changes nothing. A decision rule without physics will one day recommend something the process cannot survive.\nLesson: physics, measurement and decisions are one system; improving one in isolation moves the bottleneck to the next.",
+    "crumbs": [
+      "Part V. Outlook",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html#a-worked-example-one-decision-checked-against-all-three-threads",
+    "href": "chapters/ch18-piasm.html#a-worked-example-one-decision-checked-against-all-three-threads",
+    "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
+    "section": "18.3 A worked example: one decision, checked against all three threads",
+    "text": "18.3 A worked example: one decision, checked against all three threads\n\n\n\n\n\n\nNoteAbout the numbers\n\n\n\nThis example uses no numerical data. It reuses the decision from Chapter 9, letting AI choose when to measure, and checks it against questions drawn from the whole book.\n\n\nBefore any decision is delegated, it can be checked against a short list of questions, one group per thread:\n\n\n\n\n\n\n\n\nThread\nQuestion\nFor “AI chooses when to measure”\n\n\n\n\nPhysics\nDo we know which physical mechanisms can move the measured quantity, and how fast?\nYes: drift mechanisms and their rates are known for the step\n\n\nPhysics\nCan the model detect when the process leaves the range it was validated on?\nPartly: out-of-range inputs flagged; new mechanisms need monitors\n\n\nMeasurement\nIs the gauge capable against the process spread, not only the specification?\nMust be checked (Chapter 5)\n\n\nMeasurement\nIs there an independent referee, such as a monitor wafer, that the model cannot skip?\nYes: mandatory monitors stay in place\n\n\nDecision\nWhat is the level of authority, and is the wrong answer cheap, visible and reversible?\nBounded autonomy; a skipped measurement can be added back\n\n\nDecision\nIs every decision recorded with its reasons, and reviewed by an owner?\nRequired before go-live\n\n\nDecision\nWho owns the policy when people change?\nProcess owner, not the AI team (Chapter 15)\n\n\n\nA decision that passes every row is a candidate for delegation. A decision that fails a row has a clear next task, and the task is rarely a better algorithm.\nLesson: the readiness of a decision for autonomy is a checklist across physics, measurement and governance, not a model score.\nThe most valuable people I have worked with could explain both the physics of a process and why a model believed what it believed.",
+    "crumbs": [
+      "Part V. Outlook",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html#the-road-ahead",
+    "href": "chapters/ch18-piasm.html#the-road-ahead",
+    "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
+    "section": "18.4 The road ahead",
+    "text": "18.4 The road ahead\nSeveral developments outside the fab will shape how quickly this becomes practical.\n\nDigital twins with known ground truth. A digital twin that captures the physics of a process step lets AI be tested on problems whose answer is known (Chapter 13, Chapter 17), and lets new decision rules be tried before they touch a wafer [2].\nSelf-driving laboratories. Closed-loop experimentation in materials and chemistry has shown how design, execution and analysis can be automated together [3]. Process development in fabs is a natural next field.\nRisk management for AI. Frameworks such as the NIST AI Risk Management Framework give a shared language for mapping, measuring and managing AI risk [4]. Manufacturing will need to make them concrete: what validation evidence is enough for each level of authority.\nStandards as training-data infrastructure. Measurement standards define what numbers mean (Chapter 4). As AI consumes more of those numbers, the standards that define methods, uncertainties and data formats become part of the AI’s foundation.\nPeople. The scarcest resource is engineers who understand both the physics of a process and the behavior of a model. Educating them, in industry and in universities, may decide the pace more than any technology.",
+    "crumbs": [
+      "Part V. Outlook",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch18-piasm.html#what-this-means-for-an-ai-native-fab",
+    "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
+    "section": "18.5 What this means for an AI-native fab",
+    "text": "18.5 What this means for an AI-native fab\n\nDesign physics, measurement and decisions together, for each decision considered for delegation.\nDelegate one decision type at a time, starting where a wrong answer is cheap, visible and reversible.\nKeep an independent referee that the autonomous system cannot skip.\nRecord every delegated decision and review the record, so autonomy is earned with evidence and can be withdrawn.\nInvest in people who speak both languages, physics and AI.",
+    "crumbs": [
+      "Part V. Outlook",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html#lessons",
+    "href": "chapters/ch18-piasm.html#lessons",
+    "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
+    "section": "18.6 Lessons",
+    "text": "18.6 Lessons\n\nAutonomy is earned, bounded and recorded delegation, not the absence of people.\nPhysics, measurement and decisions are one system.\nA decision’s readiness for autonomy is a checklist, not a model score.\nThe pace will be set by validation evidence, standards and people as much as by algorithms.",
+    "crumbs": [
+      "Part V. Outlook",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch18-piasm.html#for-the-classroom",
+    "href": "chapters/ch18-piasm.html#for-the-classroom",
+    "title": "18  Toward physics-informed autonomous manufacturing (PIASM)",
+    "section": "18.7 For the classroom",
+    "text": "18.7 For the classroom\nExercises\n\nChoose one decision from any earlier chapter and check it against the table in the worked example. Which row fails first, and what would it take to pass it?\nExplain why a decision rule without physics may be safe inside its training range and unsafe outside it. Give an example from your own field.\nDescribe an independent referee for an autonomous decision in a process you know. What makes it independent?\nMap the four functions of the NIST AI Risk Management Framework (govern, map, measure, manage) onto the levels of decision authority in Chapter 8.\n(Discussion) Which decision in a semiconductor fab do you expect to be delegated to bounded autonomy last, and why?\n\n\n\n\n\n\n\n[1] G. E. Karniadakis, I. G. Kevrekidis, L. Lu, P. Perdikaris, S. Wang, and L. Yang, “Physics-informed machine learning,” Nature Reviews Physics, vol. 3, no. 6, pp. 422–440, 2021, doi: 10.1038/s42254-021-00314-5.\n\n\n[2] F. Tao, H. Zhang, A. Liu, and A. Y. C. Nee, “Digital twin in industry: State-of-the-art,” IEEE Transactions on Industrial Informatics, vol. 15, no. 4, pp. 2405–2415, 2019, doi: 10.1109/TII.2018.2873186.\n\n\n[3] M. Abolhasani and E. Kumacheva, “The rise of self-driving labs in chemical and materials sciences,” Nature Synthesis, vol. 2, no. 6, pp. 483–492, 2023, doi: 10.1038/s44160-022-00231-0.\n\n\n[4] National Institute of Standards and Technology, “Artificial intelligence risk management framework (AI RMF 1.0),” National Institute of Standards; Technology, Gaithersburg, MD, USA, NIST AI 100-1, 2023. doi: 10.6028/NIST.AI.100-1.",
     "crumbs": [
       "Part V. Outlook",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Toward physics-informed autonomous manufacturing (PIASM)</span>"

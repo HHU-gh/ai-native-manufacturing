@@ -62,10 +62,30 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -112,7 +132,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -349,15 +401,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-measurement-is-an-estimate" id="toc-a-measurement-is-an-estimate" class="nav-link active" data-scroll-target="#a-measurement-is-an-estimate"><span class="header-section-number">5.1</span> A measurement is an estimate</a></li>
+  <li><a href="#gauge-studies-how-much-of-the-spread-is-the-tool" id="toc-gauge-studies-how-much-of-the-spread-is-the-tool" class="nav-link" data-scroll-target="#gauge-studies-how-much-of-the-spread-is-the-tool"><span class="header-section-number">5.2</span> Gauge studies: how much of the spread is the tool?</a></li>
+  <li><a href="#a-worked-example-three-questions-about-one-tool" id="toc-a-worked-example-three-questions-about-one-tool" class="nav-link" data-scroll-target="#a-worked-example-three-questions-about-one-tool"><span class="header-section-number">5.3</span> A worked example: three questions about one tool</a>
+  <ul class="collapse">
+  <li><a href="#the-gauge-study" id="toc-the-gauge-study" class="nav-link" data-scroll-target="#the-gauge-study"><span class="header-section-number">5.3.1</span> 1. The gauge study</a></li>
+  <li><a href="#what-noise-does-to-a-model" id="toc-what-noise-does-to-a-model" class="nav-link" data-scroll-target="#what-noise-does-to-a-model"><span class="header-section-number">5.3.2</span> 2. What noise does to a model</a></li>
+  <li><a href="#tool-matching-should-b-be-corrected-to-a" id="toc-tool-matching-should-b-be-corrected-to-a" class="nav-link" data-scroll-target="#tool-matching-should-b-be-corrected-to-a"><span class="header-section-number">5.3.3</span> 3. Tool matching: should B be corrected to A?</a></li>
+  </ul></li>
+  <li><a href="#how-uncertainty-should-travel-into-ai-models" id="toc-how-uncertainty-should-travel-into-ai-models" class="nav-link" data-scroll-target="#how-uncertainty-should-travel-into-ai-models"><span class="header-section-number">5.4</span> How uncertainty should travel into AI models</a></li>
+  <li><a href="#what-this-means-for-an-ai-native-fab" id="toc-what-this-means-for-an-ai-native-fab" class="nav-link" data-scroll-target="#what-this-means-for-an-ai-native-fab"><span class="header-section-number">5.5</span> What this means for an AI-native fab</a></li>
+  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons"><span class="header-section-number">5.6</span> Lessons</a></li>
+  <li><a href="#for-the-classroom" id="toc-for-the-classroom" class="nav-link" data-scroll-target="#for-the-classroom"><span class="header-section-number">5.7</span> For the classroom</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch01-physics-not-just-data.html">Part I. Foundations: physics, materials and measurement</a></li><li class="breadcrumb-item"><a href="../chapters/ch05-uncertainty.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Uncertainty: what a number really says</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-uncertainty" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Uncertainty: what a number really says</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-uncertainty" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Uncertainty: what a number really says</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -374,23 +443,357 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<blockquote class="blockquote">
+<p><strong>Opening question.</strong> A metrology tool reports BOW = 12.4 µm. How much of that number is the wafer, how much is the tool, and what happens when an AI model is trained on thousands of such numbers?</p>
+</blockquote>
+<p><strong>Why it matters.</strong> Every model in this book learns from measurements. If part of what it learns is the noise of the gauge, or the offset between two tools, it will be confidently wrong in ways no amount of data can fix. Uncertainty is not a footnote to a measurement. It is part of the measurement, and it sets a hard limit on what any model built from it can achieve.</p>
+<section id="a-measurement-is-an-estimate" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="a-measurement-is-an-estimate"><span class="header-section-number">5.1</span> A measurement is an estimate</h2>
+<p>Metrology has a precise vocabulary for this. The <strong>measurand</strong> is the quantity we intend to measure, such as the BOW of one wafer under defined conditions. The <strong>measured value</strong> is the tool’s estimate of it. The <strong>measurement uncertainty</strong> is a parameter that characterizes the spread of values that could reasonably be attributed to the measurand <span class="citation" data-cites="jcgm2012vim"><a href="#ref-jcgm2012vim" role="doc-biblioref">[1]</a></span>. The <em>Guide to the Expression of Uncertainty in Measurement</em> (GUM) sets out how to evaluate it: list every source, estimate each as a standard uncertainty, either from repeated observations (Type A) or from other information such as calibration certificates and specifications (Type B), and combine them <span class="citation" data-cites="jcgm2008gum"><a href="#ref-jcgm2008gum" role="doc-biblioref">[2]</a></span>.</p>
+<p>For a wafer geometry tool, typical sources include:</p>
+<ul>
+<li><strong>repeatability:</strong> the same wafer, loaded again on the same tool, gives a slightly different value;</li>
+<li><strong>reproducibility:</strong> a second tool, or the same tool after a service, gives a different value again;</li>
+<li><strong>method:</strong> reference plane, edge exclusion, filtering and fitting choices change what the number means (<a href="ch04-same-wafer-two-answers.html" class="quarto-xref"><span>Chapter 4</span></a>);</li>
+<li><strong>the wafer itself:</strong> gravity sag, chucking, temperature and the time since the last process step.</li>
+</ul>
+<p>The result is reported as a value with an uncertainty, for example BOW = 12.4 µm ± 1.2 µm (expanded uncertainty, coverage factor k = 2). The second number tells a reader, or a model, how much of the first number to believe.</p>
+<p><em>Lesson: a measured value without its uncertainty is half a measurement.</em></p>
+</section>
+<section id="gauge-studies-how-much-of-the-spread-is-the-tool" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="gauge-studies-how-much-of-the-spread-is-the-tool"><span class="header-section-number">5.2</span> Gauge studies: how much of the spread is the tool?</h2>
+<p>Manufacturing uses a practical shortcut to the full uncertainty budget: the gauge repeatability and reproducibility (gauge R&amp;R) study. A set of parts that spans the process range is measured several times, by several tools or operators, and the total observed variation is split into parts by analysis of variance <span class="citation" data-cites="montgomery2019sqc aiag2010msa"><a href="#ref-montgomery2019sqc" role="doc-biblioref">[3]</a>, <a href="#ref-aiag2010msa" role="doc-biblioref">[4]</a></span>:</p>
+<p><span class="math display">\[
+\sigma^2_{\text{observed}} = \sigma^2_{\text{part}} + \underbrace{\sigma^2_{\text{repeatability}} + \sigma^2_{\text{reproducibility}}}_{\sigma^2_{\text{GRR}}}.
+\]</span></p>
+<p>Two ratios summarize the result. The <strong>precision-to-tolerance ratio</strong> compares the gauge spread with the specification width, P/T = 6σ<sub>GRR</sub>/(USL − LSL). The <strong>%GRR</strong> compares it with the total observed variation. A common industry guideline treats values below 10% as acceptable, 10 to 30% as conditionally acceptable depending on the application, and above 30% as unacceptable <span class="citation" data-cites="aiag2010msa"><a href="#ref-aiag2010msa" role="doc-biblioref">[4]</a></span>. The <strong>number of distinct categories</strong>, ndc = 1.41 σ<sub>part</sub>/σ<sub>GRR</sub>, estimates how many groups of parts the gauge can reliably tell apart; at least 5 is the usual requirement <span class="citation" data-cites="aiag2010msa"><a href="#ref-aiag2010msa" role="doc-biblioref">[4]</a></span>.</p>
+<p>The two ratios answer different questions. P/T asks whether the gauge can sort good wafers from bad against a specification. %GRR asks whether it can see the process vary. A gauge can pass the first and fail the second, and the second is the one that matters for AI, because a model learns from variation, not from pass or fail.</p>
+</section>
+<section id="a-worked-example-three-questions-about-one-tool" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="a-worked-example-three-questions-about-one-tool"><span class="header-section-number">5.3</span> A worked example: three questions about one tool</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>About the numbers
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Coming soon.</strong> Measurement uncertainty, gauge studies and tool matching, and how uncertainty should travel into AI models. New chapter.</p>
+<p><strong>Illustrative values:</strong> the wafer-to-wafer spread, repeatability, tool offset and the downstream relationship below are chosen for demonstration and a clear understanding of the method; they are not experimental results. The acceptance guidelines (10% and 30% for %GRR, ndc ≥ 5) are those published in the AIAG MSA reference manual <span class="citation" data-cites="aiag2010msa"><a href="#ref-aiag2010msa" role="doc-biblioref">[4]</a></span>, and the BOW specification of ±40 µm is a typical customer limit used for illustration.</p>
 </div>
 </div>
+<p>Take a fleet of two BOW tools, A and B. We ask three questions: is the gauge good enough, what does its noise do to a model, and should tool B be corrected to tool A?</p>
+<section id="the-gauge-study" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="the-gauge-study"><span class="header-section-number">5.3.1</span> 1. The gauge study</h3>
+<p>Ten wafers spanning the process range are each measured three times on each tool.</p>
+<div class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>n_w, n_t, n_r <span class="op">=</span> <span class="dv">10</span>, <span class="dv">2</span>, <span class="dv">3</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>true_bow <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="fl">4.0</span>, n_w)            <span class="co"># wafer-to-wafer spread, um</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>tool_off <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">1.2</span>])                <span class="co"># tool B reads 1.2 um higher</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sd_rep <span class="op">=</span> <span class="fl">0.6</span>                                   <span class="co"># repeatability, um</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> (true_bow[:, <span class="va">None</span>, <span class="va">None</span>] <span class="op">+</span> tool_off[<span class="va">None</span>, :, <span class="va">None</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>     <span class="op">+</span> rng.normal(<span class="dv">0</span>, sd_rep, (n_w, n_t, n_r)))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Two-way crossed ANOVA (wafer x tool) with replication</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>gm <span class="op">=</span> y.mean()</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>mw, mt, mwt <span class="op">=</span> y.mean(axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>)), y.mean(axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">2</span>)), y.mean(axis<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>ss_w <span class="op">=</span> n_t <span class="op">*</span> n_r <span class="op">*</span> ((mw <span class="op">-</span> gm) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>ss_t <span class="op">=</span> n_w <span class="op">*</span> n_r <span class="op">*</span> ((mt <span class="op">-</span> gm) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>ss_wt <span class="op">=</span> n_r <span class="op">*</span> ((mwt <span class="op">-</span> mw[:, <span class="va">None</span>] <span class="op">-</span> mt[<span class="va">None</span>, :] <span class="op">+</span> gm) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>ss_e <span class="op">=</span> ((y <span class="op">-</span> mwt[:, :, <span class="va">None</span>]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>ms_w, ms_t <span class="op">=</span> ss_w <span class="op">/</span> (n_w <span class="op">-</span> <span class="dv">1</span>), ss_t <span class="op">/</span> (n_t <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ms_wt <span class="op">=</span> ss_wt <span class="op">/</span> ((n_w <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (n_t <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>ms_e <span class="op">=</span> ss_e <span class="op">/</span> (n_w <span class="op">*</span> n_t <span class="op">*</span> (n_r <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>v_rep <span class="op">=</span> ms_e</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>v_wt <span class="op">=</span> <span class="bu">max</span>((ms_wt <span class="op">-</span> ms_e) <span class="op">/</span> n_r, <span class="dv">0</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>v_tool <span class="op">=</span> <span class="bu">max</span>((ms_t <span class="op">-</span> ms_wt) <span class="op">/</span> (n_w <span class="op">*</span> n_r), <span class="dv">0</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>v_part <span class="op">=</span> <span class="bu">max</span>((ms_w <span class="op">-</span> ms_wt) <span class="op">/</span> (n_t <span class="op">*</span> n_r), <span class="dv">0</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>v_grr <span class="op">=</span> v_rep <span class="op">+</span> v_tool <span class="op">+</span> v_wt</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>v_tot <span class="op">=</span> v_grr <span class="op">+</span> v_part</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>sd <span class="op">=</span> <span class="kw">lambda</span> v: np.sqrt(v)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> [</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Repeatability"</span>, sd(v_rep)),</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Reproducibility (tool + interaction)"</span>, sd(v_tool <span class="op">+</span> v_wt)),</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Gauge R&amp;R"</span>, sd(v_grr)),</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Wafer-to-wafer"</span>, sd(v_part)),</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Total observed"</span>, sd(v_tot)),</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>tbl <span class="op">=</span> pd.DataFrame(rows, columns<span class="op">=</span>[<span class="st">"Source"</span>, <span class="st">"Std. dev. (µm)"</span>])</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>tbl[<span class="st">"</span><span class="sc">% o</span><span class="st">f total variation"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> tbl[<span class="st">"Std. dev. (µm)"</span>] <span class="op">/</span> sd(v_tot)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>tbl.style.hide(axis<span class="op">=</span><span class="st">"index"</span>).<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-grr" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: Illustrative gauge R&amp;R for BOW: 10 wafers, 2 tools, 3 repeats, analyzed by two-way ANOVA.
+</figcaption>
+<div aria-describedby="tbl-grr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<style type="text/css">
+</style>
+
+<table id="T_c14f1" class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_c14f1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Source</th>
+<th id="T_c14f1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Std. dev. (µm)</th>
+<th id="T_c14f1_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">% of total variation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_c14f1_row0_col0" class="data row0 col0">Repeatability</td>
+<td id="T_c14f1_row0_col1" class="data row0 col1">0.57</td>
+<td id="T_c14f1_row0_col2" class="data row0 col2">14.16</td>
+</tr>
+<tr class="even">
+<td id="T_c14f1_row1_col0" class="data row1 col0">Reproducibility (tool + interaction)</td>
+<td id="T_c14f1_row1_col1" class="data row1 col1">0.89</td>
+<td id="T_c14f1_row1_col2" class="data row1 col2">22.21</td>
+</tr>
+<tr class="odd">
+<td id="T_c14f1_row2_col0" class="data row2 col0">Gauge R&amp;R</td>
+<td id="T_c14f1_row2_col1" class="data row2 col1">1.05</td>
+<td id="T_c14f1_row2_col2" class="data row2 col2">26.34</td>
+</tr>
+<tr class="even">
+<td id="T_c14f1_row3_col0" class="data row3 col0">Wafer-to-wafer</td>
+<td id="T_c14f1_row3_col1" class="data row3 col1">3.85</td>
+<td id="T_c14f1_row3_col2" class="data row3 col2">96.47</td>
+</tr>
+<tr class="odd">
+<td id="T_c14f1_row4_col0" class="data row4 col0">Total observed</td>
+<td id="T_c14f1_row4_col1" class="data row4 col1">4.00</td>
+<td id="T_c14f1_row4_col2" class="data row4 col2">100.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div id="8c0c4be3" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-stdout">
+<pre><code>P/T = 7.9%   %GRR = 26.3%   ndc = 5.2</code></pre>
+</div>
+</div>
+<p>Against a ±40 µm specification, P/T is small: the gauge sorts good from bad easily. Against the process spread, %GRR is about 26%, in the conditional band, and the larger part of it comes from the offset between the two tools, not from repeatability. The ndc of about 5 is at the edge of what the guideline accepts. For a pass-or-fail decision this tool fleet is fine. As a source of training data, it needs attention: a model that mixes readings from A and B will learn part of the tool difference as if it were the process.</p>
+<p><em>Lesson: a gauge good enough for the specification may not be good enough for a model.</em></p>
+</section>
+<section id="what-noise-does-to-a-model" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="what-noise-does-to-a-model"><span class="header-section-number">5.3.2</span> 2. What noise does to a model</h3>
+<p>Now suppose an AI model uses measured BOW after epi to predict a downstream quantity (here, an overlay-related distortion at the customer, in arbitrary units) with a true linear sensitivity of 0.50 per µm. What happens to the learned sensitivity as gauge noise grows?</p>
+<div id="cell-fig-attenuation" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">11</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>n, beta, sd_x <span class="op">=</span> <span class="dv">2000</span>, <span class="fl">0.50</span>, <span class="fl">4.0</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>x_true <span class="op">=</span> rng.normal(<span class="dv">10</span>, sd_x, n)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>y_true <span class="op">=</span> beta <span class="op">*</span> x_true</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">17</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>slopes, theory <span class="op">=</span> [], []</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> noise:                                   <span class="co"># noise on the input X</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    x_meas <span class="op">=</span> x_true <span class="op">+</span> rng.normal(<span class="dv">0</span>, s, n)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    y_obs <span class="op">=</span> y_true <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.3</span>, n)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    slopes.append(np.polyfit(x_meas, y_obs, <span class="dv">1</span>)[<span class="dv">0</span>])</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    theory.append(beta <span class="op">*</span> sd_x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (sd_x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> s<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>floors <span class="op">=</span> []</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> noise:                                   <span class="co"># noise on the label Y</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    y_meas <span class="op">=</span> y_true <span class="op">+</span> rng.normal(<span class="dv">0</span>, s, n)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    resid <span class="op">=</span> y_meas <span class="op">-</span> y_true                       <span class="co"># even the perfect model</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    floors.append(np.sqrt(np.mean(resid<span class="op">**</span><span class="dv">2</span>)))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.2</span>))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(noise, slopes, <span class="st">"o"</span>, label<span class="op">=</span><span class="st">"learned slope"</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(noise, theory, <span class="st">"-"</span>, label<span class="op">=</span><span class="vs">r"</span><span class="dv">$\b</span><span class="vs">eta</span><span class="ch">\,</span><span class="dv">\s</span><span class="vs">igma_x</span><span class="dv">^</span><span class="vs">2/</span><span class="kw">(</span><span class="dv">\s</span><span class="vs">igma_x</span><span class="dv">^</span><span class="vs">2</span><span class="op">+</span><span class="dv">\s</span><span class="vs">igma_u</span><span class="dv">^</span><span class="vs">2</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].axhline(beta, ls<span class="op">=</span><span class="st">":"</span>, c<span class="op">=</span><span class="st">"gray"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylim(<span class="dv">0</span>, <span class="fl">0.6</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">"gauge noise on input BOW (µm)"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylabel(<span class="st">"learned sensitivity"</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(noise, floors, <span class="st">"o-"</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">"gauge noise on label (units)"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_ylabel(<span class="st">"RMSE of a perfect model"</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-attenuation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-attenuation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch05-uncertainty_files/figure-html/fig-attenuation-output-1.png" width="759" height="297" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-attenuation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Illustrative simulation: noise in the input measurement shrinks the slope a model learns (left); noise in the label sets a floor under the error any model can reach (right).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The left panel shows a classic result from measurement-error statistics: noise in an input does not just add scatter, it biases the fitted slope toward zero by the reliability ratio σ<sub>x</sub>²/(σ<sub>x</sub>² + σ<sub>u</sub>²) <span class="citation" data-cites="fuller1987measurement"><a href="#ref-fuller1987measurement" role="doc-biblioref">[5]</a></span>. With the gauge R&amp;R of the example (σ<sub>GRR</sub> ≈ 1.0 µm against a process spread of about 4 µm), the learned sensitivity is about 7% too small. Collecting more data does not fix this; the bias stays, it just becomes more precise. A model used to decide a correction will then under-correct, every time.</p>
+<p>The right panel shows the other side. Noise in the <em>label</em> does not bias the slope, but it puts a floor under the error. Even a perfect model cannot score better than the gauge that measured its validation data. A validation error below the label’s repeatability is not a triumph; it is a sign of leakage or overfitting.</p>
+<p><em>Lesson: input noise makes a model timid; label noise makes its score dishonest. Both are fixed at the gauge, not in the algorithm.</em></p>
+</section>
+<section id="tool-matching-should-b-be-corrected-to-a" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="tool-matching-should-b-be-corrected-to-a"><span class="header-section-number">5.3.3</span> 3. Tool matching: should B be corrected to A?</h3>
+<p>Thirty wafers from a routine week, which cover a narrower range than the gauge-study set, are measured once on each tool. Because both tools have error, ordinary least squares, which assumes the x-axis is exact, underestimates the slope. Deming regression, which allows error in both variables, is the appropriate fit when the ratio of the two error variances is known from the gauge study <span class="citation" data-cites="deming1943adjustment"><a href="#ref-deming1943adjustment" role="doc-biblioref">[6]</a></span>.</p>
+<div class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">23</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="fl">1.5</span>, <span class="dv">30</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> w <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, <span class="dv">30</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">1.2</span> <span class="op">+</span> <span class="fl">1.00</span> <span class="op">*</span> w <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, <span class="dv">30</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> deming(x, y, lam<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    mx, my <span class="op">=</span> x.mean(), y.mean()</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    sxx, syy <span class="op">=</span> ((x <span class="op">-</span> mx)<span class="op">**</span><span class="dv">2</span>).mean(), ((y <span class="op">-</span> my)<span class="op">**</span><span class="dv">2</span>).mean()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    sxy <span class="op">=</span> ((x <span class="op">-</span> mx) <span class="op">*</span> (y <span class="op">-</span> my)).mean()</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    slope <span class="op">=</span> (syy <span class="op">-</span> lam<span class="op">*</span>sxx <span class="op">+</span> np.sqrt((syy <span class="op">-</span> lam<span class="op">*</span>sxx)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">4</span><span class="op">*</span>lam<span class="op">*</span>sxy<span class="op">**</span><span class="dv">2</span>)) <span class="op">/</span> (<span class="dv">2</span><span class="op">*</span>sxy)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> slope, my <span class="op">-</span> slope <span class="op">*</span> mx</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>s_ols, i_ols <span class="op">=</span> np.polyfit(a, b, <span class="dv">1</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>s_dem, i_dem <span class="op">=</span> deming(a, b)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> b <span class="op">-</span> a</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>off, se <span class="op">=</span> d.mean(), d.std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(<span class="bu">len</span>(d))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>pd.DataFrame([</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"True relationship"</span>, <span class="fl">1.00</span>, <span class="fl">1.20</span>),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Ordinary least squares"</span>, s_ols, i_ols),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Deming regression"</span>, s_dem, i_dem),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Mean difference B − A"</span>, np.nan, off),</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>], columns<span class="op">=</span>[<span class="st">"Fit"</span>, <span class="st">"Slope"</span>, <span class="st">"Offset (µm)"</span>]).style.hide(axis<span class="op">=</span><span class="st">"index"</span>).<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">2</span>, na_rep<span class="op">=</span><span class="st">"–"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-matching" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.2: Illustrative tool matching: 30 wafers measured on tools A and B. Ordinary least squares understates the slope; Deming regression recovers it.
+</figcaption>
+<div aria-describedby="tbl-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<style type="text/css">
+</style>
+
+<table id="T_6a170" class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_6a170_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Fit</th>
+<th id="T_6a170_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Slope</th>
+<th id="T_6a170_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Offset (µm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_6a170_row0_col0" class="data row0 col0">True relationship</td>
+<td id="T_6a170_row0_col1" class="data row0 col1">1.00</td>
+<td id="T_6a170_row0_col2" class="data row0 col2">1.20</td>
+</tr>
+<tr class="even">
+<td id="T_6a170_row1_col0" class="data row1 col0">Ordinary least squares</td>
+<td id="T_6a170_row1_col1" class="data row1 col1">0.80</td>
+<td id="T_6a170_row1_col2" class="data row1 col2">3.10</td>
+</tr>
+<tr class="odd">
+<td id="T_6a170_row2_col0" class="data row2 col0">Deming regression</td>
+<td id="T_6a170_row2_col1" class="data row2 col1">1.03</td>
+<td id="T_6a170_row2_col2" class="data row2 col2">0.85</td>
+</tr>
+<tr class="even">
+<td id="T_6a170_row3_col0" class="data row3 col0">Mean difference B − A</td>
+<td id="T_6a170_row3_col1" class="data row3 col1">–</td>
+<td id="T_6a170_row3_col2" class="data row3 col2">1.16</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div id="5aa3667c" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean offset 1.16 um, 95% interval ±0.39 um</code></pre>
+</div>
+</div>
+<p>Ordinary least squares reports a slope of 0.80 and an offset of 3.1 µm, which would suggest that the tools disagree more at one end of the range than the other. That is an artifact: the narrow range and the noise on tool A shrink the slope, exactly as in the attenuation example. Deming regression gives a slope consistent with 1, so the tools differ by a constant offset of about 1.2 µm, well outside its own uncertainty. A correction of tool B by that offset is justified, on three conditions: the offset is stable over time (check it on a reference wafer at every calibration), it is the same across the range (the slope test above), and the correction is recorded, so that every corrected value carries the information that it was corrected and by how much. A correction applied silently is a new method that nobody knows about (<a href="ch04-same-wafer-two-answers.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
+<p><em>Lesson: correct a tool only when the difference is stable, explained and recorded.</em></p>
+<p>Whenever a result surprised me, my first step was to measure the same wafer again, on another tool if I could.</p>
+</section>
+</section>
+<section id="how-uncertainty-should-travel-into-ai-models" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="how-uncertainty-should-travel-into-ai-models"><span class="header-section-number">5.4</span> How uncertainty should travel into AI models</h2>
+<p>The three examples point to one design principle: uncertainty is data, and it should travel with the measurement into every model.</p>
+<ol type="1">
+<li><strong>Store the uncertainty and the method with each value.</strong> Tool, recipe, reference plane, edge exclusion, calibration state and the gauge study that applies (<a href="ch03-measurement-as-intelligence.html" class="quarto-xref"><span>Chapter 3</span></a>).</li>
+<li><strong>Check gauge capability against the process spread, not only the specification,</strong> before using a measurement as a model input or label.</li>
+<li><strong>Match or label tools.</strong> Either correct tools to a common reference with a recorded, stable correction, or give the model the tool identity so it does not mistake a tool offset for a process change.</li>
+<li><strong>Correct for attenuation</strong> where a model’s sensitivity drives a correction: use errors-in-variables methods, or average repeated measurements on the training set to raise the reliability ratio.</li>
+<li><strong>Never accept a validation error below the label’s repeatability</strong> without finding out why.</li>
+<li><strong>Report predictions with uncertainty,</strong> combining model uncertainty and measurement uncertainty, so that a decision rule can take both into account (<a href="ch08-decision-authority.html" class="quarto-xref"><span>Chapter 8</span></a>).</li>
+</ol>
+</section>
+<section id="what-this-means-for-an-ai-native-fab" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="what-this-means-for-an-ai-native-fab"><span class="header-section-number">5.5</span> What this means for an AI-native fab</h2>
+<ul>
+<li><strong>Gauge studies are training-data qualification.</strong> Run them for the process spread a model will see, and repeat them after every tool service.</li>
+<li><strong>Tool identity is a feature</strong> until tools are matched and the matching is recorded.</li>
+<li><strong>A model’s ceiling is set by the gauge.</strong> Budget for better measurement before budgeting for a bigger model.</li>
+<li><strong>Uncertainty belongs in the data model,</strong> not in a separate report that nobody joins to the data.</li>
+</ul>
+</section>
+<section id="lessons" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="lessons"><span class="header-section-number">5.6</span> Lessons</h2>
+<ul>
+<li>A measured value without its uncertainty is half a measurement.</li>
+<li>A gauge good enough for the specification may not be good enough for a model.</li>
+<li>Input noise makes a model timid; label noise makes its score dishonest.</li>
+<li>Correct a tool only when the difference is stable, explained and recorded.</li>
+</ul>
+</section>
+<section id="for-the-classroom" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="for-the-classroom"><span class="header-section-number">5.7</span> For the classroom</h2>
+<p><strong>Exercises</strong></p>
+<ol type="1">
+<li>In the gauge study, set the tool offset to zero and rerun. How do %GRR and ndc change, and what does that say about where to spend improvement effort?</li>
+<li>Using the reliability ratio, how many repeated measurements per wafer would you need to bring the attenuation of the learned sensitivity below 2%?</li>
+<li>A virtual metrology model reports a validation RMSE of 0.4 µm for a label measured with a repeatability of 0.6 µm. List three possible explanations.</li>
+<li>Explain why ordinary least squares understates the slope in tool matching, and when the difference matters in practice.</li>
+<li>(Discussion) Should an AI model be given the tool identity as an input, or should tools always be matched first? Argue both sides.</li>
+</ol>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-jcgm2012vim" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Joint Committee for Guides in Metrology, <span>“International vocabulary of metrology – basic and general concepts and associated terms (<span>VIM</span>), 3rd edition,”</span> BIPM, JCGM 200:2012, 2012.</div>
+</div>
+<div id="ref-jcgm2008gum" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Joint Committee for Guides in Metrology, <span>“Evaluation of measurement data – guide to the expression of uncertainty in measurement,”</span> BIPM, JCGM 100:2008, 2008.</div>
+</div>
+<div id="ref-montgomery2019sqc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">D. C. Montgomery, <em><span class="nocase">Introduction to Statistical Quality Control</span></em>, 8th ed. Hoboken, NJ, USA: Wiley, 2019.</div>
+</div>
+<div id="ref-aiag2010msa" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Automotive Industry Action Group, <em>Measurement systems analysis: Reference manual</em>, 4th ed. Southfield, MI, USA: AIAG, 2010.</div>
+</div>
+<div id="ref-fuller1987measurement" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">W. A. Fuller, <em>Measurement error models</em>. New York, NY, USA: Wiley, 1987. doi: <a href="https://doi.org/10.1002/9780470316665">10.1002/9780470316665</a>.</div>
+</div>
+<div id="ref-deming1943adjustment" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">W. E. Deming, <em>Statistical adjustment of data</em>. New York, NY, USA: Wiley, 1943.</div>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -932,15 +1335,233 @@ Note
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Uncertainty: what a number really says {#sec-uncertainty}</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>**Coming soon.** Measurement uncertainty, gauge studies and tool matching, and how uncertainty should travel into AI models. New chapter.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Uncertainty: what a number really says {#sec-uncertainty}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Opening question.** A metrology tool reports BOW = 12.4 µm. How much of that number is the wafer, how much is the tool, and what happens when an AI model is trained on thousands of such numbers?</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>**Why it matters.** Every model in this book learns from measurements. If part of what it learns is the noise of the gauge, or the offset between two tools, it will be confidently wrong in ways no amount of data can fix. Uncertainty is not a footnote to a measurement. It is part of the measurement, and it sets a hard limit on what any model built from it can achieve.</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## A measurement is an estimate</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>Metrology has a precise vocabulary for this. The **measurand** is the quantity we intend to measure, such as the BOW of one wafer under defined conditions. The **measured value** is the tool's estimate of it. The **measurement uncertainty** is a parameter that characterizes the spread of values that could reasonably be attributed to the measurand <span class="co">[</span><span class="ot">@jcgm2012vim</span><span class="co">]</span>. The *Guide to the Expression of Uncertainty in Measurement* (GUM) sets out how to evaluate it: list every source, estimate each as a standard uncertainty, either from repeated observations (Type A) or from other information such as calibration certificates and specifications (Type B), and combine them <span class="co">[</span><span class="ot">@jcgm2008gum</span><span class="co">]</span>.</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>For a wafer geometry tool, typical sources include:</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**repeatability:** the same wafer, loaded again on the same tool, gives a slightly different value;</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**reproducibility:** a second tool, or the same tool after a service, gives a different value again;</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**method:** reference plane, edge exclusion, filtering and fitting choices change what the number means (@sec-two-answers);</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**the wafer itself:** gravity sag, chucking, temperature and the time since the last process step.</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>The result is reported as a value with an uncertainty, for example BOW = 12.4 µm ± 1.2 µm (expanded uncertainty, coverage factor k = 2). The second number tells a reader, or a model, how much of the first number to believe.</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>*Lesson: a measured value without its uncertainty is half a measurement.*</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gauge studies: how much of the spread is the tool?</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>Manufacturing uses a practical shortcut to the full uncertainty budget: the gauge repeatability and reproducibility (gauge R&amp;R) study. A set of parts that spans the process range is measured several times, by several tools or operators, and the total observed variation is split into parts by analysis of variance <span class="co">[</span><span class="ot">@montgomery2019sqc; @aiag2010msa</span><span class="co">]</span>:</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>\sigma^2_{\text{observed}} = \sigma^2_{\text{part}} + \underbrace{\sigma^2_{\text{repeatability}} + \sigma^2_{\text{reproducibility}}}_{\sigma^2_{\text{GRR}}}.</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>Two ratios summarize the result. The **precision-to-tolerance ratio** compares the gauge spread with the specification width, P/T = 6σ~GRR~/(USL − LSL). The **%GRR** compares it with the total observed variation. A common industry guideline treats values below 10% as acceptable, 10 to 30% as conditionally acceptable depending on the application, and above 30% as unacceptable [@aiag2010msa]. The **number of distinct categories**, ndc = 1.41 σ~part~/σ~GRR~, estimates how many groups of parts the gauge can reliably tell apart; at least 5 is the usual requirement <span class="co">[</span><span class="ot">@aiag2010msa</span><span class="co">]</span>.</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>The two ratios answer different questions. P/T asks whether the gauge can sort good wafers from bad against a specification. %GRR asks whether it can see the process vary. A gauge can pass the first and fail the second, and the second is the one that matters for AI, because a model learns from variation, not from pass or fail.</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: three questions about one tool</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the wafer-to-wafer spread, repeatability, tool offset and the downstream relationship below are chosen for demonstration and a clear understanding of the method; they are not experimental results. The acceptance guidelines (10% and 30% for %GRR, ndc ≥ 5) are those published in the AIAG MSA reference manual <span class="co">[</span><span class="ot">@aiag2010msa</span><span class="co">]</span>, and the BOW specification of ±40 µm is a typical customer limit used for illustration.</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>Take a fleet of two BOW tools, A and B. We ask three questions: is the gauge good enough, what does its noise do to a model, and should tool B be corrected to tool A?</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1. The gauge study</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>Ten wafers spanning the process range are each measured three times on each tool.</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-grr</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Illustrative gauge R&amp;R for BOW: 10 wafers, 2 tools, 3 repeats, analyzed by two-way ANOVA."</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>n_w, n_t, n_r <span class="op">=</span> <span class="dv">10</span>, <span class="dv">2</span>, <span class="dv">3</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>true_bow <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="fl">4.0</span>, n_w)            <span class="co"># wafer-to-wafer spread, um</span></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>tool_off <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">1.2</span>])                <span class="co"># tool B reads 1.2 um higher</span></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>sd_rep <span class="op">=</span> <span class="fl">0.6</span>                                   <span class="co"># repeatability, um</span></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> (true_bow[:, <span class="va">None</span>, <span class="va">None</span>] <span class="op">+</span> tool_off[<span class="va">None</span>, :, <span class="va">None</span>]</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>     <span class="op">+</span> rng.normal(<span class="dv">0</span>, sd_rep, (n_w, n_t, n_r)))</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Two-way crossed ANOVA (wafer x tool) with replication</span></span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>gm <span class="op">=</span> y.mean()</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>mw, mt, mwt <span class="op">=</span> y.mean(axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>)), y.mean(axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">2</span>)), y.mean(axis<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>ss_w <span class="op">=</span> n_t <span class="op">*</span> n_r <span class="op">*</span> ((mw <span class="op">-</span> gm) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>ss_t <span class="op">=</span> n_w <span class="op">*</span> n_r <span class="op">*</span> ((mt <span class="op">-</span> gm) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>ss_wt <span class="op">=</span> n_r <span class="op">*</span> ((mwt <span class="op">-</span> mw[:, <span class="va">None</span>] <span class="op">-</span> mt[<span class="va">None</span>, :] <span class="op">+</span> gm) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>ss_e <span class="op">=</span> ((y <span class="op">-</span> mwt[:, :, <span class="va">None</span>]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()</span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a>ms_w, ms_t <span class="op">=</span> ss_w <span class="op">/</span> (n_w <span class="op">-</span> <span class="dv">1</span>), ss_t <span class="op">/</span> (n_t <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>ms_wt <span class="op">=</span> ss_wt <span class="op">/</span> ((n_w <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (n_t <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>ms_e <span class="op">=</span> ss_e <span class="op">/</span> (n_w <span class="op">*</span> n_t <span class="op">*</span> (n_r <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>v_rep <span class="op">=</span> ms_e</span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>v_wt <span class="op">=</span> <span class="bu">max</span>((ms_wt <span class="op">-</span> ms_e) <span class="op">/</span> n_r, <span class="dv">0</span>)</span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>v_tool <span class="op">=</span> <span class="bu">max</span>((ms_t <span class="op">-</span> ms_wt) <span class="op">/</span> (n_w <span class="op">*</span> n_r), <span class="dv">0</span>)</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a>v_part <span class="op">=</span> <span class="bu">max</span>((ms_w <span class="op">-</span> ms_wt) <span class="op">/</span> (n_t <span class="op">*</span> n_r), <span class="dv">0</span>)</span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a>v_grr <span class="op">=</span> v_rep <span class="op">+</span> v_tool <span class="op">+</span> v_wt</span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a>v_tot <span class="op">=</span> v_grr <span class="op">+</span> v_part</span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a>sd <span class="op">=</span> <span class="kw">lambda</span> v: np.sqrt(v)</span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> [</span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Repeatability"</span>, sd(v_rep)),</span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Reproducibility (tool + interaction)"</span>, sd(v_tool <span class="op">+</span> v_wt)),</span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Gauge R&amp;R"</span>, sd(v_grr)),</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Wafer-to-wafer"</span>, sd(v_part)),</span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Total observed"</span>, sd(v_tot)),</span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a>tbl <span class="op">=</span> pd.DataFrame(rows, columns<span class="op">=</span>[<span class="st">"Source"</span>, <span class="st">"Std. dev. (µm)"</span>])</span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a>tbl[<span class="st">"</span><span class="sc">% o</span><span class="st">f total variation"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> tbl[<span class="st">"Std. dev. (µm)"</span>] <span class="op">/</span> sd(v_tot)</span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a>tbl.style.hide(axis<span class="op">=</span><span class="st">"index"</span>).<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a>pt <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> <span class="dv">6</span> <span class="op">*</span> sd(v_grr) <span class="op">/</span> <span class="dv">80</span></span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a>grr_pct <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> sd(v_grr) <span class="op">/</span> sd(v_tot)</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>ndc <span class="op">=</span> <span class="fl">1.41</span> <span class="op">*</span> sd(v_part) <span class="op">/</span> sd(v_grr)</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P/T = </span><span class="sc">{</span>pt<span class="sc">:.1f}</span><span class="ss">%   %GRR = </span><span class="sc">{</span>grr_pct<span class="sc">:.1f}</span><span class="ss">%   ndc = </span><span class="sc">{</span>ndc<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a>Against a ±40 µm specification, P/T is small: the gauge sorts good from bad easily. Against the process spread, %GRR is about 26%, in the conditional band, and the larger part of it comes from the offset between the two tools, not from repeatability. The ndc of about 5 is at the edge of what the guideline accepts. For a pass-or-fail decision this tool fleet is fine. As a source of training data, it needs attention: a model that mixes readings from A and B will learn part of the tool difference as if it were the process.</span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a>*Lesson: a gauge good enough for the specification may not be good enough for a model.*</span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2. What noise does to a model</span></span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a>Now suppose an AI model uses measured BOW after epi to predict a downstream quantity (here, an overlay-related distortion at the customer, in arbitrary units) with a true linear sensitivity of 0.50 per µm. What happens to the learned sensitivity as gauge noise grows?</span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-attenuation</span></span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative simulation: noise in the input measurement shrinks the slope a model learns (left); noise in the label sets a floor under the error any model can reach (right)."</span></span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">11</span>)</span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a>n, beta, sd_x <span class="op">=</span> <span class="dv">2000</span>, <span class="fl">0.50</span>, <span class="fl">4.0</span></span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a>x_true <span class="op">=</span> rng.normal(<span class="dv">10</span>, sd_x, n)</span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a>y_true <span class="op">=</span> beta <span class="op">*</span> x_true</span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">17</span>)</span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a>slopes, theory <span class="op">=</span> [], []</span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> noise:                                   <span class="co"># noise on the input X</span></span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a>    x_meas <span class="op">=</span> x_true <span class="op">+</span> rng.normal(<span class="dv">0</span>, s, n)</span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a>    y_obs <span class="op">=</span> y_true <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.3</span>, n)</span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a>    slopes.append(np.polyfit(x_meas, y_obs, <span class="dv">1</span>)[<span class="dv">0</span>])</span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a>    theory.append(beta <span class="op">*</span> sd_x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (sd_x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> s<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a>floors <span class="op">=</span> []</span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> noise:                                   <span class="co"># noise on the label Y</span></span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a>    y_meas <span class="op">=</span> y_true <span class="op">+</span> rng.normal(<span class="dv">0</span>, s, n)</span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>    resid <span class="op">=</span> y_meas <span class="op">-</span> y_true                       <span class="co"># even the perfect model</span></span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a>    floors.append(np.sqrt(np.mean(resid<span class="op">**</span><span class="dv">2</span>)))</span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.2</span>))</span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(noise, slopes, <span class="st">"o"</span>, label<span class="op">=</span><span class="st">"learned slope"</span>)</span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(noise, theory, <span class="st">"-"</span>, label<span class="op">=</span><span class="vs">r"</span><span class="dv">$\b</span><span class="vs">eta</span><span class="ch">\,</span><span class="dv">\s</span><span class="vs">igma_x</span><span class="dv">^</span><span class="vs">2/</span><span class="kw">(</span><span class="dv">\s</span><span class="vs">igma_x</span><span class="dv">^</span><span class="vs">2</span><span class="op">+</span><span class="dv">\s</span><span class="vs">igma_u</span><span class="dv">^</span><span class="vs">2</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].axhline(beta, ls<span class="op">=</span><span class="st">":"</span>, c<span class="op">=</span><span class="st">"gray"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylim(<span class="dv">0</span>, <span class="fl">0.6</span>)</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">"gauge noise on input BOW (µm)"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylabel(<span class="st">"learned sensitivity"</span>)</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(noise, floors, <span class="st">"o-"</span>)</span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">"gauge noise on label (units)"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_ylabel(<span class="st">"RMSE of a perfect model"</span>)</span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a>The left panel shows a classic result from measurement-error statistics: noise in an input does not just add scatter, it biases the fitted slope toward zero by the reliability ratio σ~x~²/(σ~x~² + σ~u~²) <span class="co">[</span><span class="ot">@fuller1987measurement</span><span class="co">]</span>. With the gauge R&amp;R of the example (σ~GRR~ ≈ 1.0 µm against a process spread of about 4 µm), the learned sensitivity is about 7% too small. Collecting more data does not fix this; the bias stays, it just becomes more precise. A model used to decide a correction will then under-correct, every time.</span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>The right panel shows the other side. Noise in the *label* does not bias the slope, but it puts a floor under the error. Even a perfect model cannot score better than the gauge that measured its validation data. A validation error below the label's repeatability is not a triumph; it is a sign of leakage or overfitting.</span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>*Lesson: input noise makes a model timid; label noise makes its score dishonest. Both are fixed at the gauge, not in the algorithm.*</span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3. Tool matching: should B be corrected to A?</span></span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a>Thirty wafers from a routine week, which cover a narrower range than the gauge-study set, are measured once on each tool. Because both tools have error, ordinary least squares, which assumes the x-axis is exact, underestimates the slope. Deming regression, which allows error in both variables, is the appropriate fit when the ratio of the two error variances is known from the gauge study <span class="co">[</span><span class="ot">@deming1943adjustment</span><span class="co">]</span>.</span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-matching</span></span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Illustrative tool matching: 30 wafers measured on tools A and B. Ordinary least squares understates the slope; Deming regression recovers it."</span></span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">23</span>)</span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="fl">1.5</span>, <span class="dv">30</span>)</span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> w <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, <span class="dv">30</span>)</span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">1.2</span> <span class="op">+</span> <span class="fl">1.00</span> <span class="op">*</span> w <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.6</span>, <span class="dv">30</span>)</span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> deming(x, y, lam<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a>    mx, my <span class="op">=</span> x.mean(), y.mean()</span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a>    sxx, syy <span class="op">=</span> ((x <span class="op">-</span> mx)<span class="op">**</span><span class="dv">2</span>).mean(), ((y <span class="op">-</span> my)<span class="op">**</span><span class="dv">2</span>).mean()</span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a>    sxy <span class="op">=</span> ((x <span class="op">-</span> mx) <span class="op">*</span> (y <span class="op">-</span> my)).mean()</span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a>    slope <span class="op">=</span> (syy <span class="op">-</span> lam<span class="op">*</span>sxx <span class="op">+</span> np.sqrt((syy <span class="op">-</span> lam<span class="op">*</span>sxx)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">4</span><span class="op">*</span>lam<span class="op">*</span>sxy<span class="op">**</span><span class="dv">2</span>)) <span class="op">/</span> (<span class="dv">2</span><span class="op">*</span>sxy)</span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> slope, my <span class="op">-</span> slope <span class="op">*</span> mx</span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a>s_ols, i_ols <span class="op">=</span> np.polyfit(a, b, <span class="dv">1</span>)</span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a>s_dem, i_dem <span class="op">=</span> deming(a, b)</span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> b <span class="op">-</span> a</span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a>off, se <span class="op">=</span> d.mean(), d.std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(<span class="bu">len</span>(d))</span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a>pd.DataFrame([</span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"True relationship"</span>, <span class="fl">1.00</span>, <span class="fl">1.20</span>),</span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Ordinary least squares"</span>, s_ols, i_ols),</span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Deming regression"</span>, s_dem, i_dem),</span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Mean difference B − A"</span>, np.nan, off),</span>
+<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1"></a>], columns<span class="op">=</span>[<span class="st">"Fit"</span>, <span class="st">"Slope"</span>, <span class="st">"Offset (µm)"</span>]).style.hide(axis<span class="op">=</span><span class="st">"index"</span>).<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">2</span>, na_rep<span class="op">=</span><span class="st">"–"</span>)</span>
+<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb6-190"><a href="#cb6-190" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean offset </span><span class="sc">{</span>off<span class="sc">:.2f}</span><span class="ss"> um, 95% interval ±</span><span class="sc">{</span><span class="fl">1.96</span><span class="op">*</span>se<span class="sc">:.2f}</span><span class="ss"> um"</span>)</span>
+<span id="cb6-191"><a href="#cb6-191" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1"></a>Ordinary least squares reports a slope of 0.80 and an offset of 3.1 µm, which would suggest that the tools disagree more at one end of the range than the other. That is an artifact: the narrow range and the noise on tool A shrink the slope, exactly as in the attenuation example. Deming regression gives a slope consistent with 1, so the tools differ by a constant offset of about 1.2 µm, well outside its own uncertainty. A correction of tool B by that offset is justified, on three conditions: the offset is stable over time (check it on a reference wafer at every calibration), it is the same across the range (the slope test above), and the correction is recorded, so that every corrected value carries the information that it was corrected and by how much. A correction applied silently is a new method that nobody knows about (@sec-two-answers).</span>
+<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1"></a>*Lesson: correct a tool only when the difference is stable, explained and recorded.*</span>
+<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a>Whenever a result surprised me, my first step was to measure the same wafer again, on another tool if I could.</span>
+<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a><span class="fu">## How uncertainty should travel into AI models</span></span>
+<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a>The three examples point to one design principle: uncertainty is data, and it should travel with the measurement into every model.</span>
+<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Store the uncertainty and the method with each value.** Tool, recipe, reference plane, edge exclusion, calibration state and the gauge study that applies (@sec-measurement).</span>
+<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Check gauge capability against the process spread, not only the specification,** before using a measurement as a model input or label.</span>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Match or label tools.** Either correct tools to a common reference with a recorded, stable correction, or give the model the tool identity so it does not mistake a tool offset for a process change.</span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Correct for attenuation** where a model's sensitivity drives a correction: use errors-in-variables methods, or average repeated measurements on the training set to raise the reliability ratio.</span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Never accept a validation error below the label's repeatability** without finding out why.</span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Report predictions with uncertainty,** combining model uncertainty and measurement uncertainty, so that a decision rule can take both into account (@sec-decision-authority).</span>
+<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gauge studies are training-data qualification.** Run them for the process spread a model will see, and repeat them after every tool service.</span>
+<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Tool identity is a feature** until tools are matched and the matching is recorded.</span>
+<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A model's ceiling is set by the gauge.** Budget for better measurement before budgeting for a bigger model.</span>
+<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Uncertainty belongs in the data model,** not in a separate report that nobody joins to the data.</span>
+<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-219"><a href="#cb6-219" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A measured value without its uncertainty is half a measurement.</span>
+<span id="cb6-220"><a href="#cb6-220" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A gauge good enough for the specification may not be good enough for a model.</span>
+<span id="cb6-221"><a href="#cb6-221" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Input noise makes a model timid; label noise makes its score dishonest.</span>
+<span id="cb6-222"><a href="#cb6-222" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Correct a tool only when the difference is stable, explained and recorded.</span>
+<span id="cb6-223"><a href="#cb6-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-224"><a href="#cb6-224" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb6-225"><a href="#cb6-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-226"><a href="#cb6-226" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb6-227"><a href="#cb6-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-228"><a href="#cb6-228" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the gauge study, set the tool offset to zero and rerun. How do %GRR and ndc change, and what does that say about where to spend improvement effort?</span>
+<span id="cb6-229"><a href="#cb6-229" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Using the reliability ratio, how many repeated measurements per wafer would you need to bring the attenuation of the learned sensitivity below 2%?</span>
+<span id="cb6-230"><a href="#cb6-230" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>A virtual metrology model reports a validation RMSE of 0.4 µm for a label measured with a repeatability of 0.6 µm. List three possible explanations.</span>
+<span id="cb6-231"><a href="#cb6-231" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain why ordinary least squares understates the slope in tool matching, and when the difference matters in practice.</span>
+<span id="cb6-232"><a href="#cb6-232" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Should an AI model be given the tool identity as an input, or should tools always be matched first? Argue both sides.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
