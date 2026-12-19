@@ -1,5 +1,155 @@
 # Wafer flatness and the hybrid bonding era {#sec-flatness}
 
-::: {.callout-note}
-**Coming soon.** Why silicon wafer flatness and BOW matter for 3D integration and hybrid bonding.
+> **Opening question.** When two processed wafers are bonded face to face, copper pad to copper pad, how flat do they need to be, and which kind of flatness matters?
+
+**Why it matters.** AI accelerators increasingly gain performance not only from smaller transistors but from stacking: memory on logic, logic on logic, chiplets bonded at fine pitch. Hybrid bonding joins two surfaces directly, dielectric to dielectric and metal to metal. A bonding void or a misaligned pad can cost a stacked device worth far more than the wafer it started on. Part of that risk is set long before packaging, by the geometry of the silicon wafer.
+
+## From transistor scaling to three-dimensional integration
+
+Traditional scaling improved performance mainly by shrinking transistors. Modern AI systems increasingly depend on a second route: integrating several functional parts into compact, high-bandwidth systems, such as stacked high-bandwidth memory, logic-to-logic stacks and logic-to-memory architectures.
+
+Hybrid bonding is central to this route because it allows very fine-pitch electrical connections through direct dielectric bonding combined with metal-to-metal contact. Successful bonding needs more than precise alignment. The surfaces must be planar, clean and geometrically compatible enough to make reliable contact across the whole bonding area.
+
+In advanced integration, geometry is no longer only a wafer specification. It becomes part of the integration problem.
+
+*Lesson: in a stacked device, wafer geometry is an integration parameter, not only an incoming-material check.*
+
+## Three geometry parameters worth understanding
+
+Flatness is described by several metrics, because no single number captures every relevant feature:
+
+| Metric | What it describes | Standard |
+|---|---|---|
+| **SFQR**, site front-surface referenced least-squares range | Local flatness within each measurement site, relative to a least-squares reference plane | SEMI MF1530 [@semi_mf1530] |
+| **ESFQR**, edge site front-surface referenced least-squares range | Site flatness extended into the near-edge region, using sectors around the whole perimeter | SEMI M67 [@semi_m67] |
+| **ZDD**, Z-height double derivative | Radial curvature of the near-edge profile: how the shape bends, not just how high it is | SEMI M68 [@semi_m68] |
+
+SFQR and ESFQR describe height variation over defined areas; ZDD describes changes in the shape of the edge profile. Alongside them sit the global shape parameters, BOW and warp, and nanotopography, which describes height variation over millimeter-scale distances. These metrics are complementary, not interchangeable.
+
+*Lesson: each flatness metric sees a different length scale; choose the one that matches the physics of the problem.*
+
+## Why geometry matters for hybrid bonding
+
+In wafer-to-wafer hybrid bonding, two processed wafers are aligned and brought into contact. Bonding starts at one point and spreads across the wafer as a bonding wave. Geometry influences several outcomes:
+
+- **Contact.** Global shape and local surface variation influence how readily the two surfaces conform to each other.
+- **Alignment and overlay.** Wafer deformation, process stress and bonding-related distortion shift the relative positions of the pads.
+- **Edge region.** Near-edge geometry influences contact at the periphery and how much of the edge area is usable.
+- **Yield and reliability.** Voids, incomplete bonding or misaligned pads reduce the number of working devices.
+
+An important distinction must be kept. Starting-wafer SFQR, ESFQR and ZDD are not direct measurements of the final bonding interface. The bonding outcome also depends on processed-wafer warpage, dielectric and copper topography after chemical mechanical polishing (CMP), roughness, particles, surface activation and alignment capability. The starting wafer is one input among many, but it is the first one.
+
+## A worked example: which length scales resist bonding?
+
+::: {.callout-note title="About the numbers"}
+**Published values:** the elastic properties of silicon (Young's modulus about 130 GPa along ⟨100⟩, Poisson's ratio about 0.28) [@hopcroft2010young]; the plate-bending energy argument for wafer bow [@turner2002bonding]; the pressure needed to flatten a sinusoidal surface [@johnson1985contact]; surface energies of order 0.1 J/m² for room-temperature hydrophilic bonding [@tong1999bonding].
+
+**Illustrative values:** the BOW of 30 µm, the wavelength range and the three surface energies plotted. The treatment of silicon as isotropic and the simple energy balance are simplifications for teaching. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
 :::
+
+Bonding happens when the energy released by forming the interface exceeds the elastic energy needed to bring the surfaces into contact. The work of adhesion is $W = 2\gamma$, where $\gamma$ is the surface energy. Two very different length scales compete for that budget.
+
+**Global shape.** A wafer of thickness $t$ with BOW $b$ over radius $R$ has curvature $\kappa \approx 2b/R^2$. Flattening it stores a bending energy per unit area of about $D(1+\nu)\kappa^2$, where $D = Et^3/12(1-\nu^2)$ is the plate stiffness. This is the argument Turner and Spearing used to analyze direct bonding of bowed wafers [@turner2002bonding].
+
+**Short wavelengths.** A surface wave of amplitude $\Delta$ and wavelength $\lambda$ on a thick body needs a pressure of $\pi E^*\Delta/\lambda$ to be flattened completely, with $E^* = E/(1-\nu^2)$ [@johnson1985contact]. The elastic energy stored is about $\pi E^*\Delta^2/4\lambda$ per unit area. Setting it equal to $W$ gives a rough critical amplitude, $\Delta_c \approx \sqrt{4\lambda W/\pi E^*}$, above which adhesion alone cannot close the gap.
+
+```{python}
+#| label: fig-bond-scales
+#| fig-cap: "Illustrative estimate: the amplitude of a surface wave that adhesion alone can just close, versus its wavelength, for three surface energies. Global BOW, by contrast, costs almost nothing to flatten."
+import numpy as np
+import matplotlib.pyplot as plt
+
+E, nu = 130e9, 0.28                  # Pa, silicon along <100> (Hopcroft et al.)
+E_star = E / (1 - nu**2)
+t, R = 775e-6, 0.15                  # m, 300 mm wafer
+D = E * t**3 / (12 * (1 - nu**2))    # plate stiffness, N m
+
+# Global shape: energy to flatten a 30 um BOW
+bow = 30e-6
+kappa = 2 * bow / R**2
+U_bow = D * (1 + nu) * kappa**2      # J/m^2
+
+lam = np.logspace(np.log10(5e-5), np.log10(7.5e-4), 100)   # 0.05 to 0.75 mm, below the wafer thickness
+fig, ax = plt.subplots(figsize=(6.2, 3.8))
+for gamma, c in [(0.05, "#1f3b63"), (0.1, "#0e9488"), (0.2, "#1d6fd8")]:
+    W = 2 * gamma
+    delta_c = np.sqrt(4 * lam * W / (np.pi * E_star))
+    ax.plot(lam * 1e3, delta_c * 1e9, color=c, lw=2, label=f"surface energy {gamma} J/m²")
+ax.set_xscale("log"); ax.set_yscale("log")
+ax.set_xlabel("Wavelength of surface variation (mm)")
+ax.set_ylabel("Critical amplitude (nm)")
+ax.legend(fontsize=8)
+ax.grid(True, which="both", alpha=0.25)
+plt.tight_layout()
+plt.show()
+
+print(f"Energy to flatten a {bow*1e6:.0f} um BOW: {U_bow*1e6:.0f} uJ/m^2, "
+      f"about {U_bow / 0.2 * 100:.3f} % of a 0.2 J/m^2 work of adhesion")
+for l in [0.1e-3, 0.3e-3, 0.7e-3]:
+    print(f"Critical amplitude at {l*1e3:.1f} mm wavelength (gamma = 0.1 J/m^2): "
+          f"{np.sqrt(4 * l * 0.2 / (np.pi * E_star)) * 1e9:.0f} nm")
+```
+
+The two numbers tell different stories. Flattening a 30 µm BOW on a full-thickness 300 mm wafer costs only a few hundredths of a percent of the adhesion budget. Global shape does not stop two wafers from touching. It matters for other reasons: the distortion it leaves behind after bonding, and therefore overlay between the pads.
+
+At short wavelengths the budget is tight. Surface variations of a few tens of nanometers over fractions of a millimeter sit close to what adhesion can close. That overlaps the short-wavelength end of nanotopography on the starting wafer and the CMP topography of the processed surface. In this simple picture, that is where voids begin.
+
+::: {.callout-tip title="Note for engineers"}
+The half-space estimate holds for wavelengths well below the wafer thickness; at longer wavelengths the wafer behaves as a bending plate and closes long-wavelength gaps much more easily. Real hybrid bonding surfaces are dielectric films with copper pads recessed by a few nanometers, and the bonding wave adds dynamic effects. The estimate shows which length scales deserve attention, not a pass/fail limit.
+:::
+
+*Lesson: global BOW decides where the pads land; short-wavelength topography decides whether the surfaces touch.*
+
+In my discussions with customers, the hardest question has rarely been whether a wafer meets the flatness specification, but which part of the geometry actually matters for their process.
+
+## The missing connection: from starting wafer to bonding interface
+
+This raises a question for wafer makers: how does the geometry of the incoming substrate influence the geometry and stress of the wafer after hundreds of process steps?
+
+A polished wafer enters device manufacturing with a thickness distribution, site flatness, edge profile and residual shape. Later steps add their own effects: film deposition and thermal stress (@sec-measurement), etching, CMP, thinning and handling, pattern-dependent distortion, and the bonding anneal itself. The final geometry is not determined by the starting wafer alone. It evolves through the entire process history.
+
+That is why wafer geometry should increasingly be treated as a cross-process engineering problem, not only an incoming-material acceptance criterion.
+
+*Lesson: geometry is a history, not a snapshot.*
+
+## From specifications to predictive geometry engineering
+
+Wafer suppliers characterize geometry through SFQR, ESFQR, ZDD, BOW, warp and nanotopography. These measurements remain essential. The next opportunity is to connect them with downstream manufacturing performance, through a physics-informed framework that combines:
+
+- starting-wafer geometry maps and their spatial-frequency content (@sec-vm);
+- wafering and polishing history;
+- film stress and thermal-process information;
+- post-process geometry and distortion measurements;
+- bonding-interface metrology, and actual bonding yield and defects.
+
+Such a framework could help answer questions that specifications alone cannot: which starting-wafer signatures persist after processing, which are amplified or attenuated, which contribute to overlay error, voids or lost edge area, and which should therefore be optimized at the wafer-making stage. These are questions for joint work between wafer suppliers, device makers, equipment providers and packaging specialists. Physics-informed AI and digital twins can help, but their predictions must be validated against independent measurements and real manufacturing outcomes (@sec-missing-link).
+
+*Lesson: a tighter specification creates value only when it improves an outcome the customer cares about.*
+
+## What this means for an AI-native fab
+
+- **Match the metric to the mechanism:** global shape for overlay and distortion, short-wavelength topography for contact and voids, edge metrics for usable area.
+- **Record geometry as maps, not only scalars,** so that spatial-frequency content can travel with the wafer.
+- **Link starting-wafer data to downstream results** through shared identifiers across supplier and customer.
+- **Validate predictive models on bonding outcomes,** not only on geometry measurements.
+- **Set specifications from outcomes,** not from what is easiest to measure.
+
+## Lessons
+
+- In a stacked device, wafer geometry is an integration parameter.
+- Each flatness metric sees a different length scale.
+- Global BOW decides where the pads land; short-wavelength topography decides whether the surfaces touch.
+- Geometry is a history, not a snapshot.
+- A tighter specification creates value only when it improves an outcome.
+
+## For the classroom
+
+**Exercises**
+
+1. Using the worked example, compute the energy needed to flatten the same 30 µm BOW on a wafer thinned to 100 µm. How does the comparison with the work of adhesion change, and why does this matter for thinned wafers in 3D stacks?
+2. For a surface energy of 0.1 J/m², what is the critical amplitude at a wavelength of 0.5 mm? Compare it with a nanotopography or CMP topography value you know, and note the wavelength it refers to.
+3. Explain why SFQR, ESFQR and ZDD can rank the same set of wafers differently.
+4. List the process steps between a polished wafer and a hybrid-bonded stack that can change wafer geometry, and for each, whether it mainly changes global shape or short-wavelength topography.
+5. (Discussion) Are today's wafer flatness specifications sufficient for 3D integration, or should geometry requirements be linked directly to bonding performance and yield?
+
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026flatness].
