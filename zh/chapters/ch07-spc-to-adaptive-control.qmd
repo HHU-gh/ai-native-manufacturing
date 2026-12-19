@@ -1,0 +1,5 @@
+# 从 SPC 到自适应过程控制 {#sec-spc}
+
+::: {.callout-note}
+**翻译中。** 本章中文版将在英文版定稿后发布。现在可以先阅读[英文版](https://hhu-gh.github.io/ai-native-manufacturing/chapters/ch07-spc-to-adaptive-control.html)。
+:::
