@@ -478,15 +478,28 @@ window.Quarto = {
 </section>
 <section id="a-worked-example-predicting-bow-after-epi" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="a-worked-example-predicting-bow-after-epi"><span class="header-section-number">3.3</span> A worked example: predicting BOW after epi</h2>
-<p><em>The data in this example are fictional, built to show the pattern.</em></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About the numbers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Published values:</strong> the boron lattice contraction coefficient <span class="math inline">\(\beta = 5.19\times10^{-24}\)</span> cm³ (Holloway and McCarthy, 1993); Stoney’s relation between film stress and curvature (Stoney, 1909); standard 300 mm wafer dimensions.</p>
+<p><strong>Illustrative values:</strong> the doping and thickness ranges of the 300 wafers, the amount of strain relaxation (up to 20 percent) and the measurement scatter (1.5 µm). Holloway and McCarthy observed relaxation only above about <span class="math inline">\(5\times10^{19}\)</span> cm⁻³ in 10 µm layers, so the relaxation in this example is an assumption for teaching, not a measured effect. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
+</div>
+</div>
 <p><a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a> explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.</p>
 <p>For a thin film on a much thicker substrate, Stoney’s equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius <span class="math inline">\(r\)</span> is approximately</p>
 <p><span class="math display">\[
 \Delta\text{BOW} \approx \frac{3\,\varepsilon\,h_f\,r^2}{h_s^2},
 \]</span></p>
 <p>where <span class="math inline">\(\varepsilon\)</span> is the lattice mismatch, <span class="math inline">\(h_f\)</span> the epi thickness and <span class="math inline">\(h_s\)</span> the substrate thickness. With boron, <span class="math inline">\(\varepsilon \approx \beta N\)</span> (<a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a>), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.</p>
-<p>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at <span class="math inline">\(10^{19}\)</span> cm⁻³ gives a mismatch of about <span class="math inline">\(5\times10^{-5}\)</span> and a predicted BOW change of about 22 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.</p>
-<p>The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (<a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a>), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 fictional wafers:</p>
+<p>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at <span class="math inline">\(10^{19}\)</span> cm⁻³ gives a mismatch of about <span class="math inline">\(5\times10^{-5}\)</span> and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.</p>
+<p>The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (<a href="ch02-silicon-to-epi.html" class="quarto-xref"><span>Chapter 2</span></a>), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 illustrative wafers:</p>
 <ul>
 <li><strong>Data only:</strong> a straight-line fit on raw inputs (doping, epi thickness, substrate thickness).</li>
 <li><strong>Physics only:</strong> the formula above, no fitting.</li>
@@ -500,7 +513,7 @@ window.Quarto = {
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">3</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>beta, r <span class="op">=</span> <span class="fl">5e-24</span>, <span class="fl">0.15</span>                       <span class="co"># cm^3/atom, m</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>beta, r <span class="op">=</span> <span class="fl">5.19e-24</span>, <span class="fl">0.15</span>                    <span class="co"># cm^3/atom (Holloway &amp; McCarthy 1993), m</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make(n, n_lo, n_hi):</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> rng.uniform(np.log10(n_lo), np.log10(n_hi), n)    <span class="co"># boron, cm^-3</span></span>
@@ -508,7 +521,7 @@ window.Quarto = {
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    hs <span class="op">=</span> rng.normal(<span class="fl">775e-6</span>, <span class="fl">5e-6</span>, n)                            <span class="co"># substrate thickness, m</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    eps <span class="op">=</span> beta <span class="op">*</span> N</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    physics <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> eps <span class="op">*</span> hf <span class="op">*</span> r<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> hs<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> <span class="fl">1e6</span>                 <span class="co"># µm</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "true" behavior (fictional): partial relaxation at high strain-thickness, plus scatter</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "true" behavior (illustrative): partial relaxation at high strain-thickness, plus scatter</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    relax <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> (eps <span class="op">*</span> hf <span class="op">/</span> <span class="fl">6e-10</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    true <span class="op">=</span> physics <span class="op">*</span> (<span class="fl">0.8</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> relax) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">1.5</span>, n)</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> N, hf, hs, physics, true</span>
@@ -553,14 +566,14 @@ window.Quarto = {
 <img src="ch03-measurement-as-intelligence_files/figure-html/fig-bow-predict-output-1.png" width="567" height="374" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bow-predict-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: Fictional data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out.
+Figure&nbsp;3.1: Illustrative data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out.
 </figcaption>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Data only                    mean error   3.7 µm on heavier-doped test wafers
-Physics only                 mean error   2.9 µm on heavier-doped test wafers
+<pre><code>Data only                    mean error   3.8 µm on heavier-doped test wafers
+Physics only                 mean error   3.1 µm on heavier-doped test wafers
 Physics + learned residual   mean error   1.6 µm on heavier-doped test wafers</code></pre>
 </div>
 </div>
@@ -611,6 +624,7 @@ Physics + learned residual   mean error   1.6 µm on heavier-doped test wafers</
 </ol>
 <p><strong>Sources and further reading</strong></p>
 <ul>
+<li>H. Holloway and S. L. McCarthy, “Determination of the lattice contraction of boron-doped silicon,” <em>Journal of Applied Physics</em> 73, 103–111 (1993). <a href="https://doi.org/10.1063/1.353886" class="uri">https://doi.org/10.1063/1.353886</a></li>
 <li>G. G. Stoney, “The tension of metallic films deposited by electrolysis,” <em>Proceedings of the Royal Society of London A</em> 82, 172–175 (1909).</li>
 <li>US Patent 4,769,689, “Stress relief in epitaxial wafers”: heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <a href="https://patents.google.com/patent/US4769689" class="uri">https://patents.google.com/patent/US4769689</a></li>
 <li>H. Hu, “From Measurement to Intelligence: Rethinking Semiconductor Metrology,” <em>AI-Native Manufacturing Notes</em>, LinkedIn, October 10, 2026. <a href="https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/" class="uri">https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/</a></li>
@@ -1204,132 +1218,137 @@ Physics + learned residual   mean error   1.6 µm on heavier-doped test wafers</
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: predicting BOW after epi</span></span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>*The data in this example are fictional, built to show the pattern.*</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>@sec-epi explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>For a thin film on a much thicker substrate, Stoney's equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius $r$ is approximately</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>**Published values:** the boron lattice contraction coefficient $\beta = 5.19\times10^{-24}$ cm³ (Holloway and McCarthy, 1993); Stoney's relation between film stress and curvature (Stoney, 1909); standard 300 mm wafer dimensions.</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the doping and thickness ranges of the 300 wafers, the amount of strain relaxation (up to 20 percent) and the measurement scatter (1.5 µm). Holloway and McCarthy observed relaxation only above about $5\times10^{19}$ cm⁻³ in 10 µm layers, so the relaxation in this example is an assumption for teaching, not a measured effect. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>\Delta\text{BOW} \approx \frac{3\,\varepsilon\,h_f\,r^2}{h_s^2},</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>@sec-epi explained that a heavily doped substrate has a slightly smaller crystal spacing than the lightly doped epi layer grown on it. The mismatch puts the layer under stress, and the stress bends the wafer. This is a case where physics gives a useful first prediction before anything is measured after epi.</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>For a thin film on a much thicker substrate, Stoney's equation links film stress to wafer curvature. When film and substrate are both silicon, their elastic moduli cancel, and the change in BOW across a wafer of radius $r$ is approximately</span>
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 22 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>\Delta\text{BOW} \approx \frac{3\,\varepsilon\,h_f\,r^2}{h_s^2},</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (@sec-epi), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 fictional wafers:</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>where $\varepsilon$ is the lattice mismatch, $h_f$ the epi thickness and $h_s$ the substrate thickness. With boron, $\varepsilon \approx \beta N$ (@sec-epi), so every input is already known before the wafer enters the reactor: substrate doping from resistivity, substrate thickness from incoming geometry, epi thickness from the recipe.</span>
 <span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Data only:** a straight-line fit on raw inputs (doping, epi thickness, substrate thickness).</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics only:** the formula above, no fitting.</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics plus learned residual:** the formula as the main feature, with a small correction learned from data for what it leaves out.</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>For a 300 mm wafer 775 µm thick, a 4 µm layer on a substrate doped at $10^{19}$ cm⁻³ gives a mismatch of about $5\times10^{-5}$ and a predicted BOW change of about 23 µm. That is large enough to matter, although real wafers often show less, because part of the strain relaxes and wafer makers use countermeasures against it. Treat the formula as an order-of-magnitude first guess.</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>The physics is not the whole story. Above a certain stress, misfit dislocations relax part of the strain (@sec-epi), and back-surface films, edge effects and tool-to-tool differences add their own share. So the example compares three ways of predicting BOW change on 300 illustrative wafers:</span>
 <span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>All three are trained on wafers with moderate doping and tested on a later group with heavier doping, the situation in which a model is most likely to be wrong.</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bow-predict</span></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Fictional data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out."</span></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">3</span>)</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>beta, r <span class="op">=</span> <span class="fl">5e-24</span>, <span class="fl">0.15</span>                       <span class="co"># cm^3/atom, m</span></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make(n, n_lo, n_hi):</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> rng.uniform(np.log10(n_lo), np.log10(n_hi), n)    <span class="co"># boron, cm^-3</span></span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    hf <span class="op">=</span> rng.uniform(<span class="fl">3e-6</span>, <span class="fl">6e-6</span>, n)                             <span class="co"># epi thickness, m</span></span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    hs <span class="op">=</span> rng.normal(<span class="fl">775e-6</span>, <span class="fl">5e-6</span>, n)                            <span class="co"># substrate thickness, m</span></span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    eps <span class="op">=</span> beta <span class="op">*</span> N</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    physics <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> eps <span class="op">*</span> hf <span class="op">*</span> r<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> hs<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> <span class="fl">1e6</span>                 <span class="co"># µm</span></span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "true" behavior (fictional): partial relaxation at high strain-thickness, plus scatter</span></span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    relax <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> (eps <span class="op">*</span> hf <span class="op">/</span> <span class="fl">6e-10</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    true <span class="op">=</span> physics <span class="op">*</span> (<span class="fl">0.8</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> relax) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">1.5</span>, n)</span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> N, hf, hs, physics, true</span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>N_tr, hf_tr, hs_tr, ph_tr, y_tr <span class="op">=</span> make(<span class="dv">200</span>, <span class="fl">2e18</span>, <span class="fl">1e19</span>)         <span class="co"># training: moderate doping</span></span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>N_te, hf_te, hs_te, ph_te, y_te <span class="op">=</span> make(<span class="dv">100</span>, <span class="fl">1e19</span>, <span class="fl">2.5e19</span>)       <span class="co"># test: heavier doping</span></span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="co"># Data only: linear fit on raw inputs</span></span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="kw">lambda</span> N, hf, hs: np.column_stack([np.ones_like(N), N <span class="op">/</span> <span class="fl">1e19</span>, hf <span class="op">*</span> <span class="fl">1e6</span>, hs <span class="op">*</span> <span class="fl">1e6</span>])</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>c_data, <span class="op">*</span>_ <span class="op">=</span> np.linalg.lstsq(X(N_tr, hf_tr, hs_tr), y_tr, rcond<span class="op">=</span><span class="va">None</span>)</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>p_data <span class="op">=</span> X(N_te, hf_te, hs_te) <span class="op">@</span> c_data</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="co"># Physics only</span></span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>p_phys <span class="op">=</span> ph_te</span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="co"># Physics plus learned residual: correction as a function of strain x thickness</span></span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>s_tr, s_te <span class="op">=</span> beta <span class="op">*</span> N_tr <span class="op">*</span> hf_tr <span class="op">*</span> <span class="fl">1e10</span>, beta <span class="op">*</span> N_te <span class="op">*</span> hf_te <span class="op">*</span> <span class="fl">1e10</span></span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>c_res <span class="op">=</span> np.polyfit(np.column_stack([s_tr])[:, <span class="dv">0</span>], y_tr <span class="op">/</span> ph_tr, <span class="dv">1</span>)</span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>p_hyb <span class="op">=</span> ph_te <span class="op">*</span> np.polyval(c_res, s_te)</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>mae <span class="op">=</span> <span class="kw">lambda</span> p: np.mean(np.<span class="bu">abs</span>(p <span class="op">-</span> y_te))</span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>lim <span class="op">=</span> [<span class="dv">0</span>, <span class="bu">max</span>(y_te.<span class="bu">max</span>(), p_phys.<span class="bu">max</span>(), p_data.<span class="bu">max</span>()) <span class="op">*</span> <span class="fl">1.05</span>]</span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>ax.plot(lim, lim, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>ax.scatter(y_te, p_data, s<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#e08a00"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="ss">f"data only (error </span><span class="sc">{</span>mae(p_data)<span class="sc">:.1f}</span><span class="ss"> µm)"</span>)</span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>ax.scatter(y_te, p_phys, s<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="ss">f"physics only (error </span><span class="sc">{</span>mae(p_phys)<span class="sc">:.1f}</span><span class="ss"> µm)"</span>)</span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>ax.scatter(y_te, p_hyb, s<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#0e9488"</span>, alpha<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span><span class="ss">f"physics + residual (error </span><span class="sc">{</span>mae(p_hyb)<span class="sc">:.1f}</span><span class="ss"> µm)"</span>)</span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(lim)<span class="op">;</span> ax.set_ylim(lim)</span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Measured BOW change after epi (µm)"</span>)</span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Predicted BOW change (µm)"</span>)</span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, p <span class="kw">in</span> [(<span class="st">"Data only"</span>, p_data), (<span class="st">"Physics only"</span>, p_phys), (<span class="st">"Physics + learned residual"</span>, p_hyb)]:</span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:28s}</span><span class="ss"> mean error </span><span class="sc">{</span>mae(p)<span class="sc">:5.1f}</span><span class="ss"> µm on heavier-doped test wafers"</span>)</span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Data only:** a straight-line fit on raw inputs (doping, epi thickness, substrate thickness).</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics only:** the formula above, no fitting.</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physics plus learned residual:** the formula as the main feature, with a small correction learned from data for what it leaves out.</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>All three are trained on wafers with moderate doping and tested on a later group with heavier doping, the situation in which a model is most likely to be wrong.</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bow-predict</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative data: predicting BOW change after epi on wafers with heavier doping than the training set. The physics feature carries the prediction into new territory; a learned residual corrects what it leaves out."</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">3</span>)</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>beta, r <span class="op">=</span> <span class="fl">5.19e-24</span>, <span class="fl">0.15</span>                    <span class="co"># cm^3/atom (Holloway &amp; McCarthy 1993), m</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make(n, n_lo, n_hi):</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> rng.uniform(np.log10(n_lo), np.log10(n_hi), n)    <span class="co"># boron, cm^-3</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    hf <span class="op">=</span> rng.uniform(<span class="fl">3e-6</span>, <span class="fl">6e-6</span>, n)                             <span class="co"># epi thickness, m</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    hs <span class="op">=</span> rng.normal(<span class="fl">775e-6</span>, <span class="fl">5e-6</span>, n)                            <span class="co"># substrate thickness, m</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    eps <span class="op">=</span> beta <span class="op">*</span> N</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    physics <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> eps <span class="op">*</span> hf <span class="op">*</span> r<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> hs<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> <span class="fl">1e6</span>                 <span class="co"># µm</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "true" behavior (illustrative): partial relaxation at high strain-thickness, plus scatter</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    relax <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> (eps <span class="op">*</span> hf <span class="op">/</span> <span class="fl">6e-10</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    true <span class="op">=</span> physics <span class="op">*</span> (<span class="fl">0.8</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> relax) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">1.5</span>, n)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> N, hf, hs, physics, true</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>N_tr, hf_tr, hs_tr, ph_tr, y_tr <span class="op">=</span> make(<span class="dv">200</span>, <span class="fl">2e18</span>, <span class="fl">1e19</span>)         <span class="co"># training: moderate doping</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>N_te, hf_te, hs_te, ph_te, y_te <span class="op">=</span> make(<span class="dv">100</span>, <span class="fl">1e19</span>, <span class="fl">2.5e19</span>)       <span class="co"># test: heavier doping</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="co"># Data only: linear fit on raw inputs</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="kw">lambda</span> N, hf, hs: np.column_stack([np.ones_like(N), N <span class="op">/</span> <span class="fl">1e19</span>, hf <span class="op">*</span> <span class="fl">1e6</span>, hs <span class="op">*</span> <span class="fl">1e6</span>])</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>c_data, <span class="op">*</span>_ <span class="op">=</span> np.linalg.lstsq(X(N_tr, hf_tr, hs_tr), y_tr, rcond<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>p_data <span class="op">=</span> X(N_te, hf_te, hs_te) <span class="op">@</span> c_data</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="co"># Physics only</span></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>p_phys <span class="op">=</span> ph_te</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="co"># Physics plus learned residual: correction as a function of strain x thickness</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>s_tr, s_te <span class="op">=</span> beta <span class="op">*</span> N_tr <span class="op">*</span> hf_tr <span class="op">*</span> <span class="fl">1e10</span>, beta <span class="op">*</span> N_te <span class="op">*</span> hf_te <span class="op">*</span> <span class="fl">1e10</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>c_res <span class="op">=</span> np.polyfit(np.column_stack([s_tr])[:, <span class="dv">0</span>], y_tr <span class="op">/</span> ph_tr, <span class="dv">1</span>)</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>p_hyb <span class="op">=</span> ph_te <span class="op">*</span> np.polyval(c_res, s_te)</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>mae <span class="op">=</span> <span class="kw">lambda</span> p: np.mean(np.<span class="bu">abs</span>(p <span class="op">-</span> y_te))</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>lim <span class="op">=</span> [<span class="dv">0</span>, <span class="bu">max</span>(y_te.<span class="bu">max</span>(), p_phys.<span class="bu">max</span>(), p_data.<span class="bu">max</span>()) <span class="op">*</span> <span class="fl">1.05</span>]</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>ax.plot(lim, lim, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>ax.scatter(y_te, p_data, s<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#e08a00"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="ss">f"data only (error </span><span class="sc">{</span>mae(p_data)<span class="sc">:.1f}</span><span class="ss"> µm)"</span>)</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>ax.scatter(y_te, p_phys, s<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="ss">f"physics only (error </span><span class="sc">{</span>mae(p_phys)<span class="sc">:.1f}</span><span class="ss"> µm)"</span>)</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>ax.scatter(y_te, p_hyb, s<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#0e9488"</span>, alpha<span class="op">=</span><span class="fl">0.8</span>, label<span class="op">=</span><span class="ss">f"physics + residual (error </span><span class="sc">{</span>mae(p_hyb)<span class="sc">:.1f}</span><span class="ss"> µm)"</span>)</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(lim)<span class="op">;</span> ax.set_ylim(lim)</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Measured BOW change after epi (µm)"</span>)</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Predicted BOW change (µm)"</span>)</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
 <span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>The data-only fit is the weakest on the new wafers. It treats doping and thickness as separate straight-line effects, while the physics says they multiply, so it scatters as soon as it leaves the range it was trained on. Physics alone captures the trend but overestimates the most strained wafers, because it does not know about relaxation. The hybrid keeps the physics as its backbone and learns only the correction, so it carries into the heavier-doped range with the smallest error. The further the models are asked to extrapolate, the more the hybrid's advantage grows (exercise 2).</span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>Now the measurement becomes a decision tool. If post-epi BOW can be predicted to within a few micrometers before the wafer enters the reactor, engineers can flag the wafers likely to exceed a BOW limit, adjust the epi recipe or substrate choice for a lot, or measure fewer wafers that are safely inside the limit. Each of those is a recommendation. Each still needs a person, or a validated rule, to act on it.</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, p <span class="kw">in</span> [(<span class="st">"Data only"</span>, p_data), (<span class="st">"Physics only"</span>, p_phys), (<span class="st">"Physics + learned residual"</span>, p_hyb)]:</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:28s}</span><span class="ss"> mean error </span><span class="sc">{</span>mae(p)<span class="sc">:5.1f}</span><span class="ss"> µm on heavier-doped test wafers"</span>)</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>*Lesson: physics makes a measurement predictive; data makes the prediction honest.*</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>The data-only fit is the weakest on the new wafers. It treats doping and thickness as separate straight-line effects, while the physics says they multiply, so it scatters as soon as it leaves the range it was trained on. Physics alone captures the trend but overestimates the most strained wafers, because it does not know about relaxation. The hybrid keeps the physics as its backbone and learns only the correction, so it carries into the heavier-doped range with the smallest error. The further the models are asked to extrapolate, the more the hybrid's advantage grows (exercise 2).</span>
 <span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>In most fabs I have worked with, the geometry data that could have predicted a downstream problem was already in a database; nobody had connected it to the next step.</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>Now the measurement becomes a decision tool. If post-epi BOW can be predicted to within a few micrometers before the wafer enters the reactor, engineers can flag the wafers likely to exceed a BOW limit, adjust the epi recipe or substrate choice for a lot, or measure fewer wafers that are safely inside the limit. Each of those is a recommendation. Each still needs a person, or a validated rule, to act on it.</span>
 <span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Measurement uncertainty travels</span></span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>*Lesson: physics makes a measurement predictive; data makes the prediction honest.*</span>
 <span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>A prediction is only as good as the measurements it is built on. Every number in the example above (resistivity, thickness, BOW) has an uncertainty, and those uncertainties travel into the prediction. Two tools that disagree by a few micrometers on the same wafer, or a change in how a tool fits its reference plane, can look exactly like a process change (@sec-two-answers). @sec-uncertainty treats this in detail.</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>In most fabs I have worked with, the geometry data that could have predicted a downstream problem was already in a database; nobody had connected it to the next step.</span>
 <span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>For an intelligent metrology system this means three things:</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Measurement uncertainty travels</span></span>
 <span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Each measurement carries its method,** tool and recipe version with it.</span>
-<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Each prediction carries its uncertainty,** not only a value.</span>
-<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The system knows its range.** A prediction outside the conditions it was validated on is labeled as such.</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>A prediction is only as good as the measurements it is built on. Every number in the example above (resistivity, thickness, BOW) has an uncertainty, and those uncertainties travel into the prediction. Two tools that disagree by a few micrometers on the same wafer, or a change in how a tool fits its reference plane, can look exactly like a process change (@sec-two-answers). @sec-uncertainty treats this in detail.</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>For an intelligent metrology system this means three things:</span>
 <span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>*Lesson: a number without its uncertainty and its method is not ready for a model.*</span>
-<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Each measurement carries its method,** tool and recipe version with it.</span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Each prediction carries its uncertainty,** not only a value.</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The system knows its range.** A prediction outside the conditions it was validated on is labeled as such.</span>
 <span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Use every measurement twice:** once to pass or fail the wafer, and once to learn about the process.</span>
-<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Start with physics where it exists.** A simple physical relation often predicts better outside the training range than a larger data-only model.</span>
-<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Learn the residual, not the whole problem.** Let data explain what physics leaves out.</span>
-<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep recommendations inside engineering limits** and record who acted on each one.</span>
-<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Close the loop on learning before closing the loop on control.** Check predictions against what really happened, every time.</span>
-<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
-<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A measurement only compared with a limit is used once.</span>
-<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Prediction earns a seat at the table; validation earns the right to act.</span>
-<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Physics makes a measurement predictive; data makes the prediction honest.</span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A number without its uncertainty and method is not ready for a model.</span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
-<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>*Lesson: a number without its uncertainty and its method is not ready for a model.*</span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Use every measurement twice:** once to pass or fail the wafer, and once to learn about the process.</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Start with physics where it exists.** A simple physical relation often predicts better outside the training range than a larger data-only model.</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Learn the residual, not the whole problem.** Let data explain what physics leaves out.</span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep recommendations inside engineering limits** and record who acted on each one.</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Close the loop on learning before closing the loop on control.** Check predictions against what really happened, every time.</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A measurement only compared with a limit is used once.</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Prediction earns a seat at the table; validation earns the right to act.</span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Physics makes a measurement predictive; data makes the prediction honest.</span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A number without its uncertainty and method is not ready for a model.</span>
 <span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Using the formula in this chapter, estimate the BOW change for a 200 mm wafer, 725 µm thick, with a 5 µm epi layer on a substrate doped at $2\times10^{19}$ cm⁻³. Compare it with the 300 mm case and explain the difference.</span>
-<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>In the worked example, move the test wafers to doping between $2.5\times10^{19}$ and $5\times10^{19}$ cm⁻³. How do the three errors change, and why does the hybrid degrade least? Then train on the full range with a random split: what does that hide?</span>
-<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Replace the linear residual with a constant correction factor. When is that good enough?</span>
-<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>For one measurement in a process you know, write down how it is used today, and one way it could be used to predict or recommend. What would you need to validate first?</span>
-<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) When should a metrology system move from detecting deviations to recommending, or even carrying out, corrective actions?</span>
-<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
-<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>G. G. Stoney, "The tension of metallic films deposited by electrolysis," *Proceedings of the Royal Society of London A* 82, 172–175 (1909).</span>
-<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>US Patent 4,769,689, "Stress relief in epitaxial wafers": heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <span class="ot">&lt;https://patents.google.com/patent/US4769689&gt;</span></span>
-<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "From Measurement to Intelligence: Rethinking Semiconductor Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 10, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/&gt;</span></span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Using the formula in this chapter, estimate the BOW change for a 200 mm wafer, 725 µm thick, with a 5 µm epi layer on a substrate doped at $2\times10^{19}$ cm⁻³. Compare it with the 300 mm case and explain the difference.</span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>In the worked example, move the test wafers to doping between $2.5\times10^{19}$ and $5\times10^{19}$ cm⁻³. How do the three errors change, and why does the hybrid degrade least? Then train on the full range with a random split: what does that hide?</span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Replace the linear residual with a constant correction factor. When is that good enough?</span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>For one measurement in a process you know, write down how it is used today, and one way it could be used to predict or recommend. What would you need to validate first?</span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) When should a metrology system move from detecting deviations to recommending, or even carrying out, corrective actions?</span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>**Sources and further reading**</span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Holloway and S. L. McCarthy, "Determination of the lattice contraction of boron-doped silicon," *Journal of Applied Physics* 73, 103–111 (1993). <span class="ot">&lt;https://doi.org/10.1063/1.353886&gt;</span></span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>G. G. Stoney, "The tension of metallic films deposited by electrolysis," *Proceedings of the Royal Society of London A* 82, 172–175 (1909).</span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>US Patent 4,769,689, "Stress relief in epitaxial wafers": heavy boron doping, lattice contraction and BOW in p/p+ epi wafers. <span class="ot">&lt;https://patents.google.com/patent/US4769689&gt;</span></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>H. Hu, "From Measurement to Intelligence: Rethinking Semiconductor Metrology," *AI-Native Manufacturing Notes*, LinkedIn, October 10, 2026. <span class="ot">&lt;https://www.linkedin.com/pulse/from-measurement-intelligence-rethinking-metrology-hiroshi-hu--m4umc/&gt;</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
