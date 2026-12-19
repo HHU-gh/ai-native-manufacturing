@@ -4,7 +4,7 @@ Every chapter follows the same structure:
 
 1. **Opening question** and a plain **why it matters** line.
 2. **The physics or measurement principle**, jargon explained at first use.
-3. **Worked example** with fictional data (marked as fictional) and runnable Python.
+3. **Worked example** with published values cited and illustrative values marked in an "About the numbers" box, and runnable Python.
 4. **What this means for an AI-native fab:** three to five practical rules.
 5. **Lessons:** one line each.
 6. **For the classroom:** 3 to 5 exercises, a dataset and further reading.
