@@ -16,7 +16,7 @@ This book is about closing that gap. It argues that AI becomes trustworthy in a 
 
 1. An opening question and a plain *why it matters* line that anyone can follow.
 2. The physics or measurement principle, with every term explained at first use.
-3. A worked example. **All data in the worked examples are fictional**, built to show the pattern. In the online edition, the Python code runs and can be changed.
+3. A worked example. Each one has a box *About the numbers*: values taken from published sources are cited; all other values are illustrative, chosen for demonstration and a clear understanding of the method, not experimental results. In the online edition, the Python code runs and can be changed.
 4. Practical rules for an AI-native fab, and one-line lessons.
 5. *For the classroom*: exercises, a dataset and further reading.
 
