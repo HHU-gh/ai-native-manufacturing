@@ -8,7 +8,7 @@
 
 After I wrote about letting AI choose when to measure (@sec-first-decision), the best reply came from someone who had already done it.
 
-A former CD-SEM tool engineer described what his team built in 2007 at a high-volume memory fab. The product had been transferred from a sister fab, and its yield was extremely low at the start. Each layer had two measurement plans, a full plan and a short plan. As he recalls, the full plan ran every 48 hours by default, possibly every 24. In between, the short plan ran, and its statistical process control (SPC) charts acted as the sensor. When an out-of-control signal appeared, the system escalated to the full plan.
+A former CD-SEM tool engineer described, in a personal communication in November 2026, what his team built in 2007 at a high-volume memory fab. The product had been transferred from a sister fab, and its yield was extremely low at the start. Each layer had two measurement plans, a full plan and a short plan. As he recalls, the full plan ran every 48 hours by default, possibly every 24. In between, the short plan ran, and its statistical process control (SPC) charts acted as the sensor. When an out-of-control signal appeared, the system escalated to the full plan.
 
 That is adaptive metrology: measure lightly where the process is stable, and heavily where it is uncertain. It ran in production almost twenty years before anyone called it AI.
 
@@ -23,7 +23,7 @@ He told me this from memory, without documents. That is part of the story too.
 The design had three qualities I would still want today:
 
 1. **A safe default.** The scheduled full plan always ran, whatever the short plan said. Adaptivity could only add measurement, never remove the baseline.
-2. **A simple, auditable trigger.** Escalation came from SPC rules (modified Western Electric rules), which any engineer could read and challenge.
+2. **A simple, auditable trigger.** Escalation came from SPC rules (modified Western Electric rules [@westernelectric1956]), which any engineer could read and challenge.
 3. **Low integration cost.** Rather than change tool software, the team created measurement files with different site populations under similar recipe names, and let the SPC automation choose between them.
 
 One design choice deserves more attention than it usually gets. The SPC ran on wafer-level summary statistics, not per site, because per-site charting cost too much automation effort at the time. That choice decides which drifts are caught early.
@@ -173,8 +173,4 @@ The common thread is that the policy's reasoning must live in the system, not in
 4. List three events in a fab that should force a VM model to re-qualify before it is trusted again.
 5. (Discussion) Have you seen a smart sampling or control scheme quietly disappear? What killed it: ownership, tooling, cost or trust?
 
-**Sources and further reading**
-
-- Personal communication from a former fab engineer (recollection, without documents), November 2026, used with permission.
-- Western Electric Company, *Statistical Quality Control Handbook* (1956): the original run rules for control charts.
-- H. Hu, "Adaptive Sampling Isn't New. So Why Doesn't It Stick?," *AI-Native Manufacturing Notes*, LinkedIn, November 7, 2026.
+*This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026sampling]. The 2007 account is a personal communication from a former fab engineer, given from memory and used with permission.
