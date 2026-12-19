@@ -45,20 +45,22 @@ That is why process engineers, metrology engineers and defect specialists need a
 
 ## A small illustration
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Illustrative values:** all data in this example, including the defect law, the stress ranges of the two chambers and the noise, are invented to show the pattern. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 Imagine two models that predict a wafer defect rate from process conditions. Model A uses the chamber name and recipe number as inputs. Model B uses a physical quantity that drives the defect, here a simple stress ratio. Both are trained on one chamber and then applied to a second chamber that runs hotter.
 
 ```{python}
 #| label: fig-transfer
-#| fig-cap: "Fictional example: a model that learns a physical ratio transfers to a new chamber; a model that learns the old chamber's settings does not."
+#| fig-cap: "Illustrative example: a model that learns a physical ratio transfers to a new chamber; a model that learns the old chamber's settings does not."
 import numpy as np
 import matplotlib.pyplot as plt
 
 rng = np.random.default_rng(1)
 
 def true_defect_rate(stress_ratio):
-    # Defects rise sharply once the stress ratio approaches 1 (fictional law)
+    # Defects rise sharply once the stress ratio approaches 1 (illustrative law)
     return 100 / (1 + np.exp(-12 * (stress_ratio - 0.8)))
 
 # Chamber 1 (training): stress ratio 0.4 to 0.85
