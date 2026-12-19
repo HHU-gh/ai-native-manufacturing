@@ -1,5 +1,133 @@
 # The last millimeter: AI inspection at packaging {#sec-packaging}
 
-::: {.callout-note}
-**Coming soon.** Wrong and displaced labels, traceability and zero false accepts at the final packaging step. New chapter.
+> **Opening question.** A 300 mm wafer can pass every nanometer-scale check and still become a customer escape because of one wrong label on its shipping box. Can AI close that gap?
+
+**Why it matters.** Most of this book is about nanometers: flatness, thickness, stress and the physics behind them. But the customer's first contact with a wafer is a box and its label. A wrong lot ID or a label the customer's scanner cannot read at incoming inspection turns a good lot into a quality incident, and the containment it triggers can cost far more than the wafers inside. The last millimeter deserves the same engineering discipline as the first nanometer.
+
+## What the label has to do
+
+A wafer box label is a small piece of traceability infrastructure. The industry standard for it, SEMI T3, sets a common format, content, size and location for printed, machine-readable labels on wafer boxes, so that data can move between suppliers' and customers' traceability systems [@semi_t3]. The labels carry two bar code symbols with their human-readable text. For 300 mm front-opening shipping boxes (FOSBs), the standard provides two identical labels, one on the box and one on the outer bag, and it advises against placing labels on the top or bottom of a box, because boxes are stacked [@semi_t3; @semi_m45].
+
+So a label can fail in two different ways, and they need different checks.
+
+**Wrong label: the content is wrong.** Another lot's label, two labels swapped between boxes, the wrong customer template, a wrong quantity or date. The label may be perfectly printed and perfectly placed, and still be wrong.
+
+**Displaced label: the content is right, the label is not.** Offset, tilted, on the wrong face, wrinkled, partly under the shrink film, or missing. Every character may be correct, and the customer's scanner still fails.
+
+*Lesson: a label can be wrong in what it says or in where it is; each failure needs its own check.*
+
+## What each check needs
+
+| Failure | What catches it | What it needs |
+|---|---|---|
+| Another lot's label, swapped labels | Read the bar codes and the printed text, compare both with the MES record for the box | Every box carries an ID the station can look up; MES is the reference, not the label |
+| Wrong customer template | Compare the label layout and fields with the customer's template | Customer templates stored as data, with versions |
+| Bar code and text disagree | Read both independently and compare | Reliable optical character recognition (OCR) on the printed text, not only the bar code |
+| Poor print quality | Grade the symbol against a print-quality standard | A grading method such as ISO/IEC 15415 for two-dimensional symbols [@iso15415] |
+| Offset, tilt, wrong face, missing | Locate the label in an image and check its position against a placement rule | A fixed box position and a picture, not only a scan |
+| Label under film, glare, wrinkles | Check readability through the film as the customer will see it | Lighting designed for shrink film; inspection after wrapping |
+
+Reading a bar code alone catches only part of the first row. The rest needs a picture, a rule and a reference.
+
+## Where AI fits
+
+Rule-based machine vision has done code reading and position checks for decades. Deep learning adds two things that matter here. First, OCR that keeps working when print quality, fonts or lighting vary, which reduces false rejects. Second, defect classification for appearance problems that are hard to write as rules, such as a wrinkle across a symbol or a corner lifted under the film.
+
+What is available today falls into three broad categories, based on public product information:
+
+- **AI smart cameras and code readers** that combine code reading, deep-learning OCR and placement checks in one configured device, often set up from a small number of sample images. They suit a station with a fixed task and little custom logic.
+- **Smart cameras with built-in AI checks for labeling errors** from a growing range of suppliers, including regional suppliers with strong local support, which matters for a station that must be serviced quickly.
+- **Edge AI computers** from industrial PC makers, running models a team trains and maintains itself. They handle logic too custom for a configured camera, at the cost of more validation work and a clearer need for an owner (@sec-org).
+
+The choice between them is a buy-or-own decision of the kind described in @sec-blo: the camera, the reader and the OCR model are things to buy; the placement rules, the customer templates and the link to the MES record are things to own.
+
+*Lesson: the AI is rarely the hard part; the reference data, the fixture and the decision rule are.*
+
+## Zero false accepts
+
+At this station the two kinds of error are not equally costly. A **false reject** stops a good box and costs a few minutes of an operator's time. A **false accept** lets a wrong or unreadable label reach a customer. The usual design rule is therefore zero false accepts, with false rejects kept low enough that operators keep trusting the station.
+
+"Zero" needs care. A station that has missed none of the bad boxes it was tested on has not been shown to miss none in production. It has only been shown to miss fewer than some upper bound, and that bound depends on how many bad boxes it saw.
+
+## A worked example: how many bad boxes does a test need?
+
+::: {.callout-note title="About the numbers"}
+**Illustrative values:** the annual box volume, the rate of label errors at the source, the false reject rate and the time per manual check are chosen for demonstration and a clear understanding of the method; they are not experimental results. The statistical bound is the standard exact binomial result for zero observed events and its approximation, the "rule of three" [@hanley1983nothing].
 :::
+
+If a station misses none of *n* deliberately bad boxes, the 95% upper bound on its true miss rate *p* solves (1 − *p*)^*n*^ = 0.05. For large *n* this gives *p* ≈ 3/*n*, the rule of three [@hanley1983nothing]. The bound tells us how many bad boxes a validation test must contain, and what that means in escapes per year.
+
+```{python}
+#| label: tbl-zero-fa
+#| tbl-cap: "Illustrative: the miss rate a station can claim after catching every one of n seeded bad boxes, and what it means for escapes per year."
+import numpy as np, pandas as pd
+
+boxes_per_year = 50_000      # illustrative volume
+source_error = 1 / 2_000     # illustrative rate of wrong or displaced labels before the check
+bad_per_year = boxes_per_year * source_error
+
+rows = []
+for n in [30, 100, 300, 1_000, 3_000]:
+    p_exact = 1 - 0.05 ** (1 / n)          # exact 95% upper bound, zero misses
+    rows.append({
+        "Seeded bad boxes, all caught": n,
+        "Claimable miss rate (95% bound)": f"{100 * p_exact:.2f}%",
+        "Rule of three, 3/n": f"{100 * 3 / n:.2f}%",
+        "Escapes per year, upper bound": round(bad_per_year * p_exact, 2),
+    })
+pd.DataFrame(rows).style.hide(axis="index").format(precision=2)
+```
+
+```{python}
+#| echo: false
+fr_rate, minutes = 0.005, 3
+print(f"Bad labels reaching the station per year: {bad_per_year:.0f}")
+print(f"False rejects at 0.5%: {boxes_per_year*fr_rate:.0f} per year, "
+      f"about {boxes_per_year*fr_rate/250:.1f} per working day, "
+      f"{boxes_per_year*fr_rate*minutes/60:.1f} operator-hours per year")
+```
+
+Three conclusions follow.
+
+- **A supplier demonstration proves little.** Thirty bad samples, all caught, still allow a miss rate near 10%. To claim better than 0.1%, a test needs about 3,000 bad boxes with none missed. In practice that means building a library of deliberately bad boxes, covering every failure in the table above, and replaying it, including with images collected over time.
+- **Even a weak bound beats sampling.** With 25 bad labels a year reaching the station, a sampling plan that inspects one box in ten will on average let about 22 of them through. A station validated to a 1% miss rate lets through fewer than one.
+- **False rejects are cheap if they stay rare.** At 0.5%, about one box a day goes to manual review, a few minutes each. The real cost of false rejects is trust: if operators see a dozen a shift, they start overriding the station, and the false accept rate climbs with them.
+
+*Lesson: zero false accepts is a claim with an upper bound; the size of the test sets the bound.*
+
+I have seen it happen: a correct label, slightly offset and partly under the shrink film, failed at the customer's incoming scan. Sampling would not have caught it, which is why every box needs an automatic check.
+
+## Making it work on the floor
+
+The successful stations share a few design choices, most of them unrelated to the AI model:
+
+- **A fixed box position** with a mechanical stop, so the placement rule is a measurement, not a guess.
+- **Lighting designed for shrink film,** and inspection after wrapping, because that is what the customer's scanner sees.
+- **Customer templates stored as data,** with versions and an owner, so a template change is a controlled change and not a retraining project.
+- **MES as the reference.** The station checks the label against the record; it never trusts the label to describe itself.
+- **Every decision stored with its image,** so a customer query months later can be answered with evidence, and failed images become new test cases.
+- **Interlock, not advice.** A box that fails cannot move to shipping until a person clears it, and the clearance is recorded. This is an advisory model inside a level-2 decision (@sec-decision-authority).
+
+## What this means for an AI-native fab
+
+- **Treat the last check as part of the quality system,** with the same rigor as metrology: a validation plan, a test library, an owner.
+- **Specify zero false accepts with a bound,** and size the validation test to support it.
+- **Test suppliers on your own deliberately bad boxes,** not on their demonstration samples.
+- **Buy the camera and the OCR; own the rules, the templates and the link to the MES.**
+
+## Lessons
+
+- A label can be wrong in what it says or in where it is; each needs its own check.
+- The AI is rarely the hard part; reference data, fixture and decision rule are.
+- Zero false accepts is a claim with an upper bound; the size of the test sets the bound.
+- Every box needs an automatic check; sampling cannot protect against rare errors.
+
+## For the classroom
+
+**Exercises**
+
+1. Using the exact formula, how many seeded bad boxes, all caught, are needed to claim a miss rate below 0.05% at 95% confidence? What if one bad box was missed?
+2. Design a library of deliberately bad boxes for a label station. List at least eight distinct failure cases and how you would create each one safely.
+3. A station's false reject rate rises from 0.5% to 4% after a change of shrink film. Describe how you would investigate, and what you would do in the meantime.
+4. Compare a configured AI smart camera with an edge AI computer running your own model for this station. Which would you choose, and what would make you change your mind?
+5. (Discussion) Should a label station ever be allowed to clear a box on its own after a failed read and a successful second read? Argue both sides.
