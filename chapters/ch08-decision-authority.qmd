@@ -30,30 +30,34 @@ These levels represent different engineering requirements, not merely increasing
 
 ## A worked example: a confident recommendation that breaks the physics
 
-*The data in this example are fictional, built to show the pattern.*
+::: {.callout-note title="About the numbers"}
+**Published values:** the critical value of $v/G$, about 0.13 mm²/(min·K) (Voronkov, 1982; Voronkov and Falster, 1998).
+
+**Illustrative values:** the width of the defect-free window (±5 percent), the axial temperature gradient (3.0 K/mm at the center, 8 percent higher at the edge) and the three pulling speeds. Real windows and gradient profiles depend on the hot zone and must come from each puller's own simulation and qualification data. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.
+:::
 
 During crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed $v$ to the axial temperature gradient $G$ at the interface. This is the Voronkov criterion. Above a critical value, roughly $\xi_t \approx 0.13$ mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.
 
-The difficulty is that $G$ is not uniform: in this fictional puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different $v/G$ at every radius.
+The difficulty is that $G$ is not uniform: in this illustrative puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different $v/G$ at every radius.
 
 Suppose a model trained to improve throughput recommends raising the pulling speed by 6 percent, and its throughput prediction is excellent. A level-2 system does not stop at the prediction. It checks the recommendation against the physical constraint across the radius.
 
 ```{python}
 #| label: fig-voronkov
-#| fig-cap: "Fictional puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check."
+#| fig-cap: "Illustrative puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check."
 import numpy as np
 import matplotlib.pyplot as plt
 
 xi_t = 0.13                                  # mm^2/(min K), approximate critical value
-window = (0.95 * xi_t, 1.05 * xi_t)          # defect-free window (fictional width)
+window = (0.95 * xi_t, 1.05 * xi_t)          # defect-free window (illustrative width)
 r = np.linspace(0, 1, 100)                   # normalized radius
-G = 2.50 * (1 + 0.08 * r**2)                 # K/mm, fictional gradient profile
+G = 3.00 * (1 + 0.08 * r**2)                 # K/mm, illustrative gradient profile
 
-candidates = {"current speed": 0.335, "AI recommendation (+6 %)": 0.355, "engineer's alternative (+1.5 %)": 0.340}
+candidates = {"current speed": 0.402, "AI recommendation (+6 %)": 0.426, "engineer's alternative (+1.5 %)": 0.408}
 colors = ["#1f3b63", "#c0392b", "#0e9488"]
 
 fig, ax = plt.subplots(figsize=(6.2, 3.6))
-ax.axhspan(*window, color="#0e9488", alpha=0.12, label="defect-free window (fictional)")
+ax.axhspan(*window, color="#0e9488", alpha=0.12, label="defect-free window (illustrative)")
 ax.axhline(xi_t, color="#888888", lw=0.8, ls="--")
 for (name, v), c in zip(candidates.items(), colors):
     ratio = v / G
