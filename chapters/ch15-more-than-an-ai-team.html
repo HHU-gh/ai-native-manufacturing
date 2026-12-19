@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -349,8 +369,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-better-prediction-is-not-a-smarter-company" id="toc-a-better-prediction-is-not-a-smarter-company" class="nav-link active" data-scroll-target="#a-better-prediction-is-not-a-smarter-company"><span class="header-section-number">15.1</span> A better prediction is not a smarter company</a></li>
+  <li><a href="#three-complementary-responsibilities" id="toc-three-complementary-responsibilities" class="nav-link" data-scroll-target="#three-complementary-responsibilities"><span class="header-section-number">15.2</span> Three complementary responsibilities</a></li>
+  <li><a href="#a-worked-example-who-does-what-when-the-model-raises-an-alarm" id="toc-a-worked-example-who-does-what-when-the-model-raises-an-alarm" class="nav-link" data-scroll-target="#a-worked-example-who-does-what-when-the-model-raises-an-alarm"><span class="header-section-number">15.3</span> A worked example: who does what when the model raises an alarm</a></li>
+  <li><a href="#how-organizations-learn" id="toc-how-organizations-learn" class="nav-link" data-scroll-target="#how-organizations-learn"><span class="header-section-number">15.4</span> How organizations learn</a></li>
+  <li><a href="#what-this-means-for-an-ai-native-fab" id="toc-what-this-means-for-an-ai-native-fab" class="nav-link" data-scroll-target="#what-this-means-for-an-ai-native-fab"><span class="header-section-number">15.5</span> What this means for an AI-native fab</a></li>
+  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons"><span class="header-section-number">15.6</span> Lessons</a></li>
+  <li><a href="#for-the-classroom" id="toc-for-the-classroom" class="nav-link" data-scroll-target="#for-the-classroom"><span class="header-section-number">15.7</span> For the classroom</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -374,23 +406,199 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Coming soon.</strong> Roles, skills and organization for AI-native manufacturing.</p>
-</div>
-</div>
+<blockquote class="blockquote">
+<p><strong>Opening question.</strong> If an AI model makes a better prediction, does the manufacturing company become smarter?</p>
+</blockquote>
+<p><strong>Why it matters.</strong> Many manufacturers have set up AI teams, launched pilots and built agents. Far fewer have changed how decisions are made and how knowledge moves between people, tools and factories. Without that change, each good model stays a local success, and the same problem is solved again, at full cost, somewhere else.</p>
+<section id="a-better-prediction-is-not-a-smarter-company" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="a-better-prediction-is-not-a-smarter-company"><span class="header-section-number">15.1</span> A better prediction is not a smarter company</h2>
+<p>Consider a semiconductor example. An AI model detects an abnormal wafer defect signature, identifies a possible root cause and recommends a corrective action. Three questions follow at once:</p>
+<ul>
+<li>Who validates the physical reasoning behind the recommendation?</li>
+<li>Who decides whether it is safe to implement?</li>
+<li>Who makes sure that what was learned improves future decisions across equipment, processes and factories?</li>
+</ul>
+<p>These are not AI engineering questions. They are organizational questions. Studies of companies that scale AI make the same point: the barriers are rarely the technology, and the companies that succeed redesign roles, decision rights and ways of working around it <span class="citation" data-cites="fountaine2019aiorg davenport2018realworld"><a href="#ref-fountaine2019aiorg" role="doc-biblioref">[1]</a>, <a href="#ref-davenport2018realworld" role="doc-biblioref">[2]</a></span>.</p>
+<p><em>Lesson: models improve predictions; organizations decide whether predictions improve the company.</em></p>
+</section>
+<section id="three-complementary-responsibilities" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="three-complementary-responsibilities"><span class="header-section-number">15.2</span> Three complementary responsibilities</h2>
+<p>An AI-native manufacturing enterprise needs three responsibilities that work together:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Responsibility</th>
+<th>Role</th>
+<th>What it owns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AI leadership</strong></td>
+<td>Define the direction</td>
+<td>Priorities, resources, risk governance and the rules for decision authority (<a href="ch08-decision-authority.html" class="quarto-xref"><span>Chapter 8</span></a>)</td>
+</tr>
+<tr class="even">
+<td><strong>AI center of excellence</strong></td>
+<td>Build the capability</td>
+<td>Shared data foundations, physical models, engineering knowledge and industrial AI agents, made reusable across sites</td>
+</tr>
+<tr class="odd">
+<td><strong>Business and process owners</strong></td>
+<td>Deliver the value</td>
+<td>Validating recommendations, owning operational decisions, turning capabilities into measured improvements</td>
+</tr>
+</tbody>
+</table>
+<p>A similar split appears in the management literature as a “hub-and-spoke” model: a central hub builds common capability and standards, while the business units that own the outcomes do the deployment <span class="citation" data-cites="fountaine2019aiorg"><a href="#ref-fountaine2019aiorg" role="doc-biblioref">[1]</a></span>.</p>
+<p>The aim is not to centralize every AI project. It is to build an organization in which knowledge, models, decisions and feedback continuously reinforce one another.</p>
+<p><em>Lesson: centralize the capability, not the decisions.</em></p>
+</section>
+<section id="a-worked-example-who-does-what-when-the-model-raises-an-alarm" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="a-worked-example-who-does-what-when-the-model-raises-an-alarm"><span class="header-section-number">15.3</span> A worked example: who does what when the model raises an alarm</h2>
+<p>Return to the defect signature. The table assigns each step of the response to the three responsibilities, using four common roles: <strong>R</strong>esponsible (does the work), <strong>A</strong>ccountable (owns the outcome and signs off), <strong>C</strong>onsulted and <strong>I</strong>nformed.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>AI leadership</th>
+<th>AI center of excellence</th>
+<th>Process owner</th>
+<th>Metrology and quality</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model detects the signature and proposes a cause</td>
+<td>I</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Check the physical reasoning and the data behind it</td>
+<td></td>
+<td>C</td>
+<td>A</td>
+<td>R</td>
+</tr>
+<tr class="odd">
+<td>Decide whether to hold lots or change the process</td>
+<td>I</td>
+<td>C</td>
+<td><strong>A, R</strong></td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Carry out and verify the corrective action</td>
+<td></td>
+<td>I</td>
+<td>A, R</td>
+<td>R</td>
+</tr>
+<tr class="odd">
+<td>Record the decision, the evidence and the outcome</td>
+<td></td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Update the model and share the lesson with other sites</td>
+<td>I</td>
+<td><strong>A, R</strong></td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>Review whether this decision type may get more autonomy</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p>Three things stand out:</p>
+<ul>
+<li><strong>The process owner is accountable for the operational decision,</strong> however good the model is. The AI team never owns a hold or a recipe change.</li>
+<li><strong>The center of excellence is accountable for learning across sites.</strong> Without that line, the lesson stays in one fab.</li>
+<li><strong>AI leadership owns the question of autonomy:</strong> whether a decision type moves up a level, as described in <a href="ch09-first-decision.html" class="quarto-xref"><span>Chapter 9</span></a>.</li>
+</ul>
+<p>Many organizations fill in the first four rows and leave the last three blank. Those are the rows that turn a local fix into company knowledge.</p>
+<p><em>Lesson: write down who owns each step before the first alarm, including the steps after the fix.</em></p>
+<p>In my experience, AI projects gained real traction only when a process owner, not the AI team, signed the decision.</p>
+</section>
+<section id="how-organizations-learn" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="how-organizations-learn"><span class="header-section-number">15.4</span> How organizations learn</h2>
+<p>The real transformation is not only in technology. It is in how the organization learns. Four habits make the difference:</p>
+<ul>
+<li><strong>Every AI-supported decision leaves a record:</strong> what was recommended, by which model version, on what evidence, who decided and what happened (<a href="ch06-missing-link.html" class="quarto-xref"><span>Chapter 6</span></a>).</li>
+<li><strong>Outcomes flow back to the models.</strong> A recommendation that was rejected, or that failed, is the most valuable training signal there is.</li>
+<li><strong>Physical knowledge is shared, not only data.</strong> A mechanism understood in one fab, such as a drift signature or a slip condition (<a href="ch11-will-this-wafer-slip.html" class="quarto-xref"><span>Chapter 11</span></a>), is written down in a form other sites can use.</li>
+<li><strong>Roles change on purpose.</strong> Engineers move from screening data to defining problems, supervising models and interpreting exceptions; managers connect process physics, data science, production and customers (<a href="ch01-physics-not-just-data.html" class="quarto-xref"><span>Chapter 1</span></a>).</li>
+</ul>
+<p>This is where AI-enabled manufacturing begins to become AI-native manufacturing.</p>
+<p><em>Lesson: the measure of an AI-native company is how fast a lesson in one place changes decisions everywhere.</em></p>
+</section>
+<section id="what-this-means-for-an-ai-native-fab" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="what-this-means-for-an-ai-native-fab"><span class="header-section-number">15.5</span> What this means for an AI-native fab</h2>
+<ul>
+<li><strong>Separate the three responsibilities</strong> and name a person for each.</li>
+<li><strong>Keep operational accountability with process owners;</strong> make the AI team accountable for capability and cross-site learning.</li>
+<li><strong>Fill in the whole decision table,</strong> including recording, sharing and reviewing autonomy.</li>
+<li><strong>Fund the center of excellence for reuse,</strong> not only for new pilots.</li>
+<li><strong>Measure learning:</strong> how long until a lesson from one site is in use at another.</li>
+</ul>
+</section>
+<section id="lessons" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="lessons"><span class="header-section-number">15.6</span> Lessons</h2>
+<ul>
+<li>Models improve predictions; organizations decide whether predictions improve the company.</li>
+<li>Centralize the capability, not the decisions.</li>
+<li>Write down who owns each step before the first alarm.</li>
+<li>The measure of an AI-native company is how fast a lesson travels.</li>
+</ul>
+</section>
+<section id="for-the-classroom" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="for-the-classroom"><span class="header-section-number">15.7</span> For the classroom</h2>
+<p><strong>Exercises</strong></p>
+<ol type="1">
+<li>Choose an AI use case in a factory you know. Fill in the decision table for it. Which rows had no clear owner?</li>
+<li>Argue for and against making the AI team accountable for a model’s operational outcomes. Where do you land, and why?</li>
+<li>Describe one lesson from a manufacturing incident that should have reached another site but did not. What would have carried it?</li>
+<li>Design two measures of organizational learning that a plant manager could review every month.</li>
+<li>(Discussion) Who should ultimately be accountable for the outcomes of industrial AI: the AI team or the process owner?</li>
+</ol>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026aiteam"><a href="#ref-hu2026aiteam" role="doc-biblioref">[3]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-fountaine2019aiorg" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">T. Fountaine, B. McCarthy, and T. Saleh, <span>“Building the <span>AI</span>-powered organization,”</span> <em>Harvard Business Review</em>, vol. 97, no. 4, pp. 62–73, 2019.</div>
+</div>
+<div id="ref-davenport2018realworld" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">T. H. Davenport and R. Ronanki, <span>“Artificial intelligence for the real world,”</span> <em>Harvard Business Review</em>, vol. 96, no. 1, pp. 108–116, 2018.</div>
+</div>
+<div id="ref-hu2026aiteam" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Hu, <span>“<span>AI</span>-native manufacturing requires more than an <span>AI</span> team,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/ai-native-manufacturing-requires-more-than-ai-team-hiroshi-hu--ew9lc/">https://www.linkedin.com/pulse/ai-native-manufacturing-requires-more-than-ai-team-hiroshi-hu--ew9lc/</a></div>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -934,13 +1142,107 @@ Note
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># AI-native manufacturing needs more than an AI team {#sec-org}</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>**Coming soon.** Roles, skills and organization for AI-native manufacturing.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Opening question.** If an AI model makes a better prediction, does the manufacturing company become smarter?</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>**Why it matters.** Many manufacturers have set up AI teams, launched pilots and built agents. Far fewer have changed how decisions are made and how knowledge moves between people, tools and factories. Without that change, each good model stays a local success, and the same problem is solved again, at full cost, somewhere else.</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## A better prediction is not a smarter company</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Consider a semiconductor example. An AI model detects an abnormal wafer defect signature, identifies a possible root cause and recommends a corrective action. Three questions follow at once:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Who validates the physical reasoning behind the recommendation?</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Who decides whether it is safe to implement?</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Who makes sure that what was learned improves future decisions across equipment, processes and factories?</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>These are not AI engineering questions. They are organizational questions. Studies of companies that scale AI make the same point: the barriers are rarely the technology, and the companies that succeed redesign roles, decision rights and ways of working around it <span class="co">[</span><span class="ot">@fountaine2019aiorg; @davenport2018realworld</span><span class="co">]</span>.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>*Lesson: models improve predictions; organizations decide whether predictions improve the company.*</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three complementary responsibilities</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>An AI-native manufacturing enterprise needs three responsibilities that work together:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Responsibility <span class="pp">|</span> Role <span class="pp">|</span> What it owns <span class="pp">|</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **AI leadership** <span class="pp">|</span> Define the direction <span class="pp">|</span> Priorities, resources, risk governance and the rules for decision authority (@sec-decision-authority) <span class="pp">|</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **AI center of excellence** <span class="pp">|</span> Build the capability <span class="pp">|</span> Shared data foundations, physical models, engineering knowledge and industrial AI agents, made reusable across sites <span class="pp">|</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Business and process owners** <span class="pp">|</span> Deliver the value <span class="pp">|</span> Validating recommendations, owning operational decisions, turning capabilities into measured improvements <span class="pp">|</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>A similar split appears in the management literature as a "hub-and-spoke" model: a central hub builds common capability and standards, while the business units that own the outcomes do the deployment <span class="co">[</span><span class="ot">@fountaine2019aiorg</span><span class="co">]</span>.</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>The aim is not to centralize every AI project. It is to build an organization in which knowledge, models, decisions and feedback continuously reinforce one another.</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>*Lesson: centralize the capability, not the decisions.*</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: who does what when the model raises an alarm</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Return to the defect signature. The table assigns each step of the response to the three responsibilities, using four common roles: **R**esponsible (does the work), **A**ccountable (owns the outcome and signs off), **C**onsulted and **I**nformed.</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Step <span class="pp">|</span> AI leadership <span class="pp">|</span> AI center of excellence <span class="pp">|</span> Process owner <span class="pp">|</span> Metrology and quality <span class="pp">|</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Model detects the signature and proposes a cause <span class="pp">|</span> I <span class="pp">|</span> R <span class="pp">|</span> I <span class="pp">|</span> C <span class="pp">|</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Check the physical reasoning and the data behind it <span class="pp">|</span> <span class="pp">|</span> C <span class="pp">|</span> A <span class="pp">|</span> R <span class="pp">|</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decide whether to hold lots or change the process <span class="pp">|</span> I <span class="pp">|</span> C <span class="pp">|</span> **A, R** <span class="pp">|</span> C <span class="pp">|</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Carry out and verify the corrective action <span class="pp">|</span> <span class="pp">|</span> I <span class="pp">|</span> A, R <span class="pp">|</span> R <span class="pp">|</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Record the decision, the evidence and the outcome <span class="pp">|</span> <span class="pp">|</span> R <span class="pp">|</span> A <span class="pp">|</span> C <span class="pp">|</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Update the model and share the lesson with other sites <span class="pp">|</span> I <span class="pp">|</span> **A, R** <span class="pp">|</span> C <span class="pp">|</span> C <span class="pp">|</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Review whether this decision type may get more autonomy <span class="pp">|</span> **A** <span class="pp">|</span> R <span class="pp">|</span> C <span class="pp">|</span> C <span class="pp">|</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>Three things stand out:</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The process owner is accountable for the operational decision,** however good the model is. The AI team never owns a hold or a recipe change.</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The center of excellence is accountable for learning across sites.** Without that line, the lesson stays in one fab.</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**AI leadership owns the question of autonomy:** whether a decision type moves up a level, as described in @sec-first-decision.</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>Many organizations fill in the first four rows and leave the last three blank. Those are the rows that turn a local fix into company knowledge.</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>*Lesson: write down who owns each step before the first alarm, including the steps after the fix.*</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>In my experience, AI projects gained real traction only when a process owner, not the AI team, signed the decision.</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="fu">## How organizations learn</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>The real transformation is not only in technology. It is in how the organization learns. Four habits make the difference:</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Every AI-supported decision leaves a record:** what was recommended, by which model version, on what evidence, who decided and what happened (@sec-missing-link).</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Outcomes flow back to the models.** A recommendation that was rejected, or that failed, is the most valuable training signal there is.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Physical knowledge is shared, not only data.** A mechanism understood in one fab, such as a drift signature or a slip condition (@sec-slip), is written down in a form other sites can use.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Roles change on purpose.** Engineers move from screening data to defining problems, supervising models and interpreting exceptions; managers connect process physics, data science, production and customers (@sec-physics).</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>This is where AI-enabled manufacturing begins to become AI-native manufacturing.</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>*Lesson: the measure of an AI-native company is how fast a lesson in one place changes decisions everywhere.*</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Separate the three responsibilities** and name a person for each.</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep operational accountability with process owners;** make the AI team accountable for capability and cross-site learning.</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fill in the whole decision table,** including recording, sharing and reviewing autonomy.</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fund the center of excellence for reuse,** not only for new pilots.</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Measure learning:** how long until a lesson from one site is in use at another.</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Models improve predictions; organizations decide whether predictions improve the company.</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Centralize the capability, not the decisions.</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Write down who owns each step before the first alarm.</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The measure of an AI-native company is how fast a lesson travels.</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Choose an AI use case in a factory you know. Fill in the decision table for it. Which rows had no clear owner?</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Argue for and against making the AI team accountable for a model's operational outcomes. Where do you land, and why?</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Describe one lesson from a manufacturing incident that should have reached another site but did not. What would have carried it?</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Design two measures of organizational learning that a plant manager could review every month.</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Who should ultimately be accountable for the outcomes of industrial AI: the AI team or the process owner?</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026aiteam</span><span class="co">]</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

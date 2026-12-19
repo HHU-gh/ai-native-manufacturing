@@ -62,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -113,6 +133,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -349,15 +398,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#from-transistor-scaling-to-three-dimensional-integration" id="toc-from-transistor-scaling-to-three-dimensional-integration" class="nav-link active" data-scroll-target="#from-transistor-scaling-to-three-dimensional-integration"><span class="header-section-number">12.1</span> From transistor scaling to three-dimensional integration</a></li>
+  <li><a href="#three-geometry-parameters-worth-understanding" id="toc-three-geometry-parameters-worth-understanding" class="nav-link" data-scroll-target="#three-geometry-parameters-worth-understanding"><span class="header-section-number">12.2</span> Three geometry parameters worth understanding</a></li>
+  <li><a href="#why-geometry-matters-for-hybrid-bonding" id="toc-why-geometry-matters-for-hybrid-bonding" class="nav-link" data-scroll-target="#why-geometry-matters-for-hybrid-bonding"><span class="header-section-number">12.3</span> Why geometry matters for hybrid bonding</a></li>
+  <li><a href="#a-worked-example-which-length-scales-resist-bonding" id="toc-a-worked-example-which-length-scales-resist-bonding" class="nav-link" data-scroll-target="#a-worked-example-which-length-scales-resist-bonding"><span class="header-section-number">12.4</span> A worked example: which length scales resist bonding?</a></li>
+  <li><a href="#the-missing-connection-from-starting-wafer-to-bonding-interface" id="toc-the-missing-connection-from-starting-wafer-to-bonding-interface" class="nav-link" data-scroll-target="#the-missing-connection-from-starting-wafer-to-bonding-interface"><span class="header-section-number">12.5</span> The missing connection: from starting wafer to bonding interface</a></li>
+  <li><a href="#from-specifications-to-predictive-geometry-engineering" id="toc-from-specifications-to-predictive-geometry-engineering" class="nav-link" data-scroll-target="#from-specifications-to-predictive-geometry-engineering"><span class="header-section-number">12.6</span> From specifications to predictive geometry engineering</a></li>
+  <li><a href="#what-this-means-for-an-ai-native-fab" id="toc-what-this-means-for-an-ai-native-fab" class="nav-link" data-scroll-target="#what-this-means-for-an-ai-native-fab"><span class="header-section-number">12.7</span> What this means for an AI-native fab</a></li>
+  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons"><span class="header-section-number">12.8</span> Lessons</a></li>
+  <li><a href="#for-the-classroom" id="toc-for-the-classroom" class="nav-link" data-scroll-target="#for-the-classroom"><span class="header-section-number">12.9</span> For the classroom</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ch11-will-this-wafer-slip.html">Part III. Physics-first worked examples</a></li><li class="breadcrumb-item"><a href="../chapters/ch12-flatness-hybrid-bonding.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Wafer flatness and the hybrid bonding era</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-flatness" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Wafer flatness and the hybrid bonding era</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-flatness" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Wafer flatness and the hybrid bonding era</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -374,23 +437,239 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<blockquote class="blockquote">
+<p><strong>Opening question.</strong> When two processed wafers are bonded face to face, copper pad to copper pad, how flat do they need to be, and which kind of flatness matters?</p>
+</blockquote>
+<p><strong>Why it matters.</strong> AI accelerators increasingly gain performance not only from smaller transistors but from stacking: memory on logic, logic on logic, chiplets bonded at fine pitch. Hybrid bonding joins two surfaces directly, dielectric to dielectric and metal to metal. A bonding void or a misaligned pad can cost a stacked device worth far more than the wafer it started on. Part of that risk is set long before packaging, by the geometry of the silicon wafer.</p>
+<section id="from-transistor-scaling-to-three-dimensional-integration" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="from-transistor-scaling-to-three-dimensional-integration"><span class="header-section-number">12.1</span> From transistor scaling to three-dimensional integration</h2>
+<p>Traditional scaling improved performance mainly by shrinking transistors. Modern AI systems increasingly depend on a second route: integrating several functional parts into compact, high-bandwidth systems, such as stacked high-bandwidth memory, logic-to-logic stacks and logic-to-memory architectures.</p>
+<p>Hybrid bonding is central to this route because it allows very fine-pitch electrical connections through direct dielectric bonding combined with metal-to-metal contact. Successful bonding needs more than precise alignment. The surfaces must be planar, clean and geometrically compatible enough to make reliable contact across the whole bonding area.</p>
+<p>In advanced integration, geometry is no longer only a wafer specification. It becomes part of the integration problem.</p>
+<p><em>Lesson: in a stacked device, wafer geometry is an integration parameter, not only an incoming-material check.</em></p>
+</section>
+<section id="three-geometry-parameters-worth-understanding" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="three-geometry-parameters-worth-understanding"><span class="header-section-number">12.2</span> Three geometry parameters worth understanding</h2>
+<p>Flatness is described by several metrics, because no single number captures every relevant feature:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>What it describes</th>
+<th>Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SFQR</strong>, site front-surface referenced least-squares range</td>
+<td>Local flatness within each measurement site, relative to a least-squares reference plane</td>
+<td>SEMI MF1530 <span class="citation" data-cites="semi_mf1530"><a href="#ref-semi_mf1530" role="doc-biblioref">[1]</a></span></td>
+</tr>
+<tr class="even">
+<td><strong>ESFQR</strong>, edge site front-surface referenced least-squares range</td>
+<td>Site flatness extended into the near-edge region, using sectors around the whole perimeter</td>
+<td>SEMI M67 <span class="citation" data-cites="semi_m67"><a href="#ref-semi_m67" role="doc-biblioref">[2]</a></span></td>
+</tr>
+<tr class="odd">
+<td><strong>ZDD</strong>, Z-height double derivative</td>
+<td>Radial curvature of the near-edge profile: how the shape bends, not just how high it is</td>
+<td>SEMI M68 <span class="citation" data-cites="semi_m68"><a href="#ref-semi_m68" role="doc-biblioref">[3]</a></span></td>
+</tr>
+</tbody>
+</table>
+<p>SFQR and ESFQR describe height variation over defined areas; ZDD describes changes in the shape of the edge profile. Alongside them sit the global shape parameters, BOW and warp, and nanotopography, which describes height variation over millimeter-scale distances. These metrics are complementary, not interchangeable.</p>
+<p><em>Lesson: each flatness metric sees a different length scale; choose the one that matches the physics of the problem.</em></p>
+</section>
+<section id="why-geometry-matters-for-hybrid-bonding" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="why-geometry-matters-for-hybrid-bonding"><span class="header-section-number">12.3</span> Why geometry matters for hybrid bonding</h2>
+<p>In wafer-to-wafer hybrid bonding, two processed wafers are aligned and brought into contact. Bonding starts at one point and spreads across the wafer as a bonding wave. Geometry influences several outcomes:</p>
+<ul>
+<li><strong>Contact.</strong> Global shape and local surface variation influence how readily the two surfaces conform to each other.</li>
+<li><strong>Alignment and overlay.</strong> Wafer deformation, process stress and bonding-related distortion shift the relative positions of the pads.</li>
+<li><strong>Edge region.</strong> Near-edge geometry influences contact at the periphery and how much of the edge area is usable.</li>
+<li><strong>Yield and reliability.</strong> Voids, incomplete bonding or misaligned pads reduce the number of working devices.</li>
+</ul>
+<p>An important distinction must be kept. Starting-wafer SFQR, ESFQR and ZDD are not direct measurements of the final bonding interface. The bonding outcome also depends on processed-wafer warpage, dielectric and copper topography after chemical mechanical polishing (CMP), roughness, particles, surface activation and alignment capability. The starting wafer is one input among many, but it is the first one.</p>
+</section>
+<section id="a-worked-example-which-length-scales-resist-bonding" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="a-worked-example-which-length-scales-resist-bonding"><span class="header-section-number">12.4</span> A worked example: which length scales resist bonding?</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>About the numbers
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Coming soon.</strong> Why silicon wafer flatness and BOW matter for 3D integration and hybrid bonding.</p>
+<p><strong>Published values:</strong> the elastic properties of silicon (Young’s modulus about 130 GPa along ⟨100⟩, Poisson’s ratio about 0.28) <span class="citation" data-cites="hopcroft2010young"><a href="#ref-hopcroft2010young" role="doc-biblioref">[4]</a></span>; the plate-bending energy argument for wafer bow <span class="citation" data-cites="turner2002bonding"><a href="#ref-turner2002bonding" role="doc-biblioref">[5]</a></span>; the pressure needed to flatten a sinusoidal surface <span class="citation" data-cites="johnson1985contact"><a href="#ref-johnson1985contact" role="doc-biblioref">[6]</a></span>; surface energies of order 0.1 J/m² for room-temperature hydrophilic bonding <span class="citation" data-cites="tong1999bonding"><a href="#ref-tong1999bonding" role="doc-biblioref">[7]</a></span>.</p>
+<p><strong>Illustrative values:</strong> the BOW of 30 µm, the wavelength range and the three surface energies plotted. The treatment of silicon as isotropic and the simple energy balance are simplifications for teaching. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</p>
 </div>
 </div>
+<p>Bonding happens when the energy released by forming the interface exceeds the elastic energy needed to bring the surfaces into contact. The work of adhesion is <span class="math inline">\(W = 2\gamma\)</span>, where <span class="math inline">\(\gamma\)</span> is the surface energy. Two very different length scales compete for that budget.</p>
+<p><strong>Global shape.</strong> A wafer of thickness <span class="math inline">\(t\)</span> with BOW <span class="math inline">\(b\)</span> over radius <span class="math inline">\(R\)</span> has curvature <span class="math inline">\(\kappa \approx 2b/R^2\)</span>. Flattening it stores a bending energy per unit area of about <span class="math inline">\(D(1+\nu)\kappa^2\)</span>, where <span class="math inline">\(D = Et^3/12(1-\nu^2)\)</span> is the plate stiffness. This is the argument Turner and Spearing used to analyze direct bonding of bowed wafers <span class="citation" data-cites="turner2002bonding"><a href="#ref-turner2002bonding" role="doc-biblioref">[5]</a></span>.</p>
+<p><strong>Short wavelengths.</strong> A surface wave of amplitude <span class="math inline">\(\Delta\)</span> and wavelength <span class="math inline">\(\lambda\)</span> on a thick body needs a pressure of <span class="math inline">\(\pi E^*\Delta/\lambda\)</span> to be flattened completely, with <span class="math inline">\(E^* = E/(1-\nu^2)\)</span> <span class="citation" data-cites="johnson1985contact"><a href="#ref-johnson1985contact" role="doc-biblioref">[6]</a></span>. The elastic energy stored is about <span class="math inline">\(\pi E^*\Delta^2/4\lambda\)</span> per unit area. Setting it equal to <span class="math inline">\(W\)</span> gives a rough critical amplitude, <span class="math inline">\(\Delta_c \approx \sqrt{4\lambda W/\pi E^*}\)</span>, above which adhesion alone cannot close the gap.</p>
+<div id="cell-fig-bond-scales" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>E, nu <span class="op">=</span> <span class="fl">130e9</span>, <span class="fl">0.28</span>                  <span class="co"># Pa, silicon along &lt;100&gt; (Hopcroft et al.)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>E_star <span class="op">=</span> E <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> nu<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>t, R <span class="op">=</span> <span class="fl">775e-6</span>, <span class="fl">0.15</span>                  <span class="co"># m, 300 mm wafer</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> E <span class="op">*</span> t<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> (<span class="dv">12</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> nu<span class="op">**</span><span class="dv">2</span>))    <span class="co"># plate stiffness, N m</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Global shape: energy to flatten a 30 um BOW</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>bow <span class="op">=</span> <span class="fl">30e-6</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>kappa <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> bow <span class="op">/</span> R<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>U_bow <span class="op">=</span> D <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> nu) <span class="op">*</span> kappa<span class="op">**</span><span class="dv">2</span>      <span class="co"># J/m^2</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>lam <span class="op">=</span> np.logspace(np.log10(<span class="fl">5e-5</span>), np.log10(<span class="fl">7.5e-4</span>), <span class="dv">100</span>)   <span class="co"># 0.05 to 0.75 mm, below the wafer thickness</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.8</span>))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> gamma, c <span class="kw">in</span> [(<span class="fl">0.05</span>, <span class="st">"#1f3b63"</span>), (<span class="fl">0.1</span>, <span class="st">"#0e9488"</span>), (<span class="fl">0.2</span>, <span class="st">"#1d6fd8"</span>)]:</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> gamma</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    delta_c <span class="op">=</span> np.sqrt(<span class="dv">4</span> <span class="op">*</span> lam <span class="op">*</span> W <span class="op">/</span> (np.pi <span class="op">*</span> E_star))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    ax.plot(lam <span class="op">*</span> <span class="fl">1e3</span>, delta_c <span class="op">*</span> <span class="fl">1e9</span>, color<span class="op">=</span>c, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"surface energy </span><span class="sc">{</span>gamma<span class="sc">}</span><span class="ss"> J/m²"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>ax.set_xscale(<span class="st">"log"</span>)<span class="op">;</span> ax.set_yscale(<span class="st">"log"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Wavelength of surface variation (mm)"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Critical amplitude (nm)"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Energy to flatten a </span><span class="sc">{</span>bow<span class="op">*</span><span class="fl">1e6</span><span class="sc">:.0f}</span><span class="ss"> um BOW: </span><span class="sc">{</span>U_bow<span class="op">*</span><span class="fl">1e6</span><span class="sc">:.0f}</span><span class="ss"> uJ/m^2, "</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"about </span><span class="sc">{</span>U_bow <span class="op">/</span> <span class="fl">0.2</span> <span class="op">*</span> <span class="dv">100</span><span class="sc">:.3f}</span><span class="ss"> % of a 0.2 J/m^2 work of adhesion"</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> [<span class="fl">0.1e-3</span>, <span class="fl">0.3e-3</span>, <span class="fl">0.7e-3</span>]:</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Critical amplitude at </span><span class="sc">{</span>l<span class="op">*</span><span class="fl">1e3</span><span class="sc">:.1f}</span><span class="ss"> mm wavelength (gamma = 0.1 J/m^2): "</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(<span class="dv">4</span> <span class="op">*</span> l <span class="op">*</span> <span class="fl">0.2</span> <span class="op">/</span> (np.pi <span class="op">*</span> E_star)) <span class="op">*</span> <span class="fl">1e9</span><span class="sc">:.0f}</span><span class="ss"> nm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-bond-scales" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bond-scales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch12-flatness-hybrid-bonding_files/figure-html/fig-bond-scales-output-1.png" width="585" height="354" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bond-scales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Illustrative estimate: the amplitude of a surface wave that adhesion alone can just close, versus its wavelength, for three surface energies. Global BOW, by contrast, costs almost nothing to flatten.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Energy to flatten a 30 um BOW: 50 uJ/m^2, about 0.025 % of a 0.2 J/m^2 work of adhesion
+Critical amplitude at 0.1 mm wavelength (gamma = 0.1 J/m^2): 13 nm
+Critical amplitude at 0.3 mm wavelength (gamma = 0.1 J/m^2): 23 nm
+Critical amplitude at 0.7 mm wavelength (gamma = 0.1 J/m^2): 36 nm</code></pre>
+</div>
+</div>
+<p>The two numbers tell different stories. Flattening a 30 µm BOW on a full-thickness 300 mm wafer costs only a few hundredths of a percent of the adhesion budget. Global shape does not stop two wafers from touching. It matters for other reasons: the distortion it leaves behind after bonding, and therefore overlay between the pads.</p>
+<p>At short wavelengths the budget is tight. Surface variations of a few tens of nanometers over fractions of a millimeter sit close to what adhesion can close. That overlaps the short-wavelength end of nanotopography on the starting wafer and the CMP topography of the processed surface. In this simple picture, that is where voids begin.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Note for engineers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The half-space estimate holds for wavelengths well below the wafer thickness; at longer wavelengths the wafer behaves as a bending plate and closes long-wavelength gaps much more easily. Real hybrid bonding surfaces are dielectric films with copper pads recessed by a few nanometers, and the bonding wave adds dynamic effects. The estimate shows which length scales deserve attention, not a pass/fail limit.</p>
+</div>
+</div>
+<p><em>Lesson: global BOW decides where the pads land; short-wavelength topography decides whether the surfaces touch.</em></p>
+<p>In my discussions with customers, the hardest question has rarely been whether a wafer meets the flatness specification, but which part of the geometry actually matters for their process.</p>
+</section>
+<section id="the-missing-connection-from-starting-wafer-to-bonding-interface" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="the-missing-connection-from-starting-wafer-to-bonding-interface"><span class="header-section-number">12.5</span> The missing connection: from starting wafer to bonding interface</h2>
+<p>This raises a question for wafer makers: how does the geometry of the incoming substrate influence the geometry and stress of the wafer after hundreds of process steps?</p>
+<p>A polished wafer enters device manufacturing with a thickness distribution, site flatness, edge profile and residual shape. Later steps add their own effects: film deposition and thermal stress (<a href="ch03-measurement-as-intelligence.html" class="quarto-xref"><span>Chapter 3</span></a>), etching, CMP, thinning and handling, pattern-dependent distortion, and the bonding anneal itself. The final geometry is not determined by the starting wafer alone. It evolves through the entire process history.</p>
+<p>That is why wafer geometry should increasingly be treated as a cross-process engineering problem, not only an incoming-material acceptance criterion.</p>
+<p><em>Lesson: geometry is a history, not a snapshot.</em></p>
+</section>
+<section id="from-specifications-to-predictive-geometry-engineering" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="from-specifications-to-predictive-geometry-engineering"><span class="header-section-number">12.6</span> From specifications to predictive geometry engineering</h2>
+<p>Wafer suppliers characterize geometry through SFQR, ESFQR, ZDD, BOW, warp and nanotopography. These measurements remain essential. The next opportunity is to connect them with downstream manufacturing performance, through a physics-informed framework that combines:</p>
+<ul>
+<li>starting-wafer geometry maps and their spatial-frequency content (<a href="ch10-adaptive-sampling-vm.html" class="quarto-xref"><span>Chapter 10</span></a>);</li>
+<li>wafering and polishing history;</li>
+<li>film stress and thermal-process information;</li>
+<li>post-process geometry and distortion measurements;</li>
+<li>bonding-interface metrology, and actual bonding yield and defects.</li>
+</ul>
+<p>Such a framework could help answer questions that specifications alone cannot: which starting-wafer signatures persist after processing, which are amplified or attenuated, which contribute to overlay error, voids or lost edge area, and which should therefore be optimized at the wafer-making stage. These are questions for joint work between wafer suppliers, device makers, equipment providers and packaging specialists. Physics-informed AI and digital twins can help, but their predictions must be validated against independent measurements and real manufacturing outcomes (<a href="ch06-missing-link.html" class="quarto-xref"><span>Chapter 6</span></a>).</p>
+<p><em>Lesson: a tighter specification creates value only when it improves an outcome the customer cares about.</em></p>
+</section>
+<section id="what-this-means-for-an-ai-native-fab" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="what-this-means-for-an-ai-native-fab"><span class="header-section-number">12.7</span> What this means for an AI-native fab</h2>
+<ul>
+<li><strong>Match the metric to the mechanism:</strong> global shape for overlay and distortion, short-wavelength topography for contact and voids, edge metrics for usable area.</li>
+<li><strong>Record geometry as maps, not only scalars,</strong> so that spatial-frequency content can travel with the wafer.</li>
+<li><strong>Link starting-wafer data to downstream results</strong> through shared identifiers across supplier and customer.</li>
+<li><strong>Validate predictive models on bonding outcomes,</strong> not only on geometry measurements.</li>
+<li><strong>Set specifications from outcomes,</strong> not from what is easiest to measure.</li>
+</ul>
+</section>
+<section id="lessons" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="lessons"><span class="header-section-number">12.8</span> Lessons</h2>
+<ul>
+<li>In a stacked device, wafer geometry is an integration parameter.</li>
+<li>Each flatness metric sees a different length scale.</li>
+<li>Global BOW decides where the pads land; short-wavelength topography decides whether the surfaces touch.</li>
+<li>Geometry is a history, not a snapshot.</li>
+<li>A tighter specification creates value only when it improves an outcome.</li>
+</ul>
+</section>
+<section id="for-the-classroom" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="for-the-classroom"><span class="header-section-number">12.9</span> For the classroom</h2>
+<p><strong>Exercises</strong></p>
+<ol type="1">
+<li>Using the worked example, compute the energy needed to flatten the same 30 µm BOW on a wafer thinned to 100 µm. How does the comparison with the work of adhesion change, and why does this matter for thinned wafers in 3D stacks?</li>
+<li>For a surface energy of 0.1 J/m², what is the critical amplitude at a wavelength of 0.5 mm? Compare it with a nanotopography or CMP topography value you know, and note the wavelength it refers to.</li>
+<li>Explain why SFQR, ESFQR and ZDD can rank the same set of wafers differently.</li>
+<li>List the process steps between a polished wafer and a hybrid-bonded stack that can change wafer geometry, and for each, whether it mainly changes global shape or short-wavelength topography.</li>
+<li>(Discussion) Are today’s wafer flatness specifications sufficient for 3D integration, or should geometry requirements be linked directly to bonding performance and yield?</li>
+</ol>
+<p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026flatness"><a href="#ref-hu2026flatness" role="doc-biblioref">[8]</a></span>.</p>
 
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-semi_mf1530" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">SEMI, <span>“<span>SEMI MF1530</span> – test method for measuring flatness, thickness, and total thickness variation on silicon wafers by automated non-contact scanning,”</span> SEMI, Milpitas, CA, USA, SEMI Standard.</div>
+</div>
+<div id="ref-semi_m67" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">SEMI, <span>“<span>SEMI M67-0720</span> – test method for determining wafer near-edge geometry from a measured thickness data array using the <span>ESFQR</span>, <span>ESFQD</span>, and <span>ESBIR</span> metrics,”</span> SEMI, Milpitas, CA, USA, SEMI Standard, 2020.</div>
+</div>
+<div id="ref-semi_m68" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">SEMI, <span>“<span>SEMI M68-0720</span> – test method for determining wafer near-edge geometry from a measured height data array using a curvature metric, <span>ZDD</span>,”</span> SEMI, Milpitas, CA, USA, SEMI Standard, 2020.</div>
+</div>
+<div id="ref-hopcroft2010young" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">M. A. Hopcroft, W. D. Nix, and T. W. Kenny, <span>“What is the <span class="nocase">Young’s</span> modulus of silicon?”</span> <em>Journal of Microelectromechanical Systems</em>, vol. 19, no. 2, pp. 229–238, 2010, doi: <a href="https://doi.org/10.1109/JMEMS.2009.2039697">10.1109/JMEMS.2009.2039697</a>.</div>
+</div>
+<div id="ref-turner2002bonding" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">K. T. Turner and S. M. Spearing, <span>“Modeling of direct wafer bonding: Effect of wafer bow and etch patterns,”</span> <em>Journal of Applied Physics</em>, vol. 92, no. 12, pp. 7658–7666, 2002, doi: <a href="https://doi.org/10.1063/1.1521792">10.1063/1.1521792</a>.</div>
+</div>
+<div id="ref-johnson1985contact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">K. L. Johnson, <em><span>Contact Mechanics</span></em>. Cambridge, U.K.: Cambridge University Press, 1985. doi: <a href="https://doi.org/10.1017/CBO9781139171731">10.1017/CBO9781139171731</a>.</div>
+</div>
+<div id="ref-tong1999bonding" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Q.-Y. Tong and U. Gösele, <em><span class="nocase">Semiconductor Wafer Bonding: Science and Technology</span></em>. New York, NY, USA: Wiley, 1999.</div>
+</div>
+<div id="ref-hu2026flatness" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">H. Hu, <span>“The hidden foundation of <span>AI</span> chips: Why silicon wafer flatness matters in <span>3D</span> integration and hybrid bonding,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/hidden-foundation-ai-chips-why-silicon-wafer-flatness-hiroshi-hu--ftbgc/">https://www.linkedin.com/pulse/hidden-foundation-ai-chips-why-silicon-wafer-flatness-hiroshi-hu--ftbgc/</a></div>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -932,15 +1211,166 @@ Note
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Wafer flatness and the hybrid bonding era {#sec-flatness}</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>**Coming soon.** Why silicon wafer flatness and BOW matter for 3D integration and hybrid bonding.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Wafer flatness and the hybrid bonding era {#sec-flatness}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Opening question.** When two processed wafers are bonded face to face, copper pad to copper pad, how flat do they need to be, and which kind of flatness matters?</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>**Why it matters.** AI accelerators increasingly gain performance not only from smaller transistors but from stacking: memory on logic, logic on logic, chiplets bonded at fine pitch. Hybrid bonding joins two surfaces directly, dielectric to dielectric and metal to metal. A bonding void or a misaligned pad can cost a stacked device worth far more than the wafer it started on. Part of that risk is set long before packaging, by the geometry of the silicon wafer.</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## From transistor scaling to three-dimensional integration</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Traditional scaling improved performance mainly by shrinking transistors. Modern AI systems increasingly depend on a second route: integrating several functional parts into compact, high-bandwidth systems, such as stacked high-bandwidth memory, logic-to-logic stacks and logic-to-memory architectures.</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>Hybrid bonding is central to this route because it allows very fine-pitch electrical connections through direct dielectric bonding combined with metal-to-metal contact. Successful bonding needs more than precise alignment. The surfaces must be planar, clean and geometrically compatible enough to make reliable contact across the whole bonding area.</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>In advanced integration, geometry is no longer only a wafer specification. It becomes part of the integration problem.</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>*Lesson: in a stacked device, wafer geometry is an integration parameter, not only an incoming-material check.*</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three geometry parameters worth understanding</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>Flatness is described by several metrics, because no single number captures every relevant feature:</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> What it describes <span class="pp">|</span> Standard <span class="pp">|</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **SFQR**, site front-surface referenced least-squares range <span class="pp">|</span> Local flatness within each measurement site, relative to a least-squares reference plane <span class="pp">|</span> SEMI MF1530 <span class="co">[</span><span class="ot">@semi_mf1530</span><span class="co">]</span> <span class="pp">|</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ESFQR**, edge site front-surface referenced least-squares range <span class="pp">|</span> Site flatness extended into the near-edge region, using sectors around the whole perimeter <span class="pp">|</span> SEMI M67 <span class="co">[</span><span class="ot">@semi_m67</span><span class="co">]</span> <span class="pp">|</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **ZDD**, Z-height double derivative <span class="pp">|</span> Radial curvature of the near-edge profile: how the shape bends, not just how high it is <span class="pp">|</span> SEMI M68 <span class="co">[</span><span class="ot">@semi_m68</span><span class="co">]</span> <span class="pp">|</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>SFQR and ESFQR describe height variation over defined areas; ZDD describes changes in the shape of the edge profile. Alongside them sit the global shape parameters, BOW and warp, and nanotopography, which describes height variation over millimeter-scale distances. These metrics are complementary, not interchangeable.</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>*Lesson: each flatness metric sees a different length scale; choose the one that matches the physics of the problem.*</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why geometry matters for hybrid bonding</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>In wafer-to-wafer hybrid bonding, two processed wafers are aligned and brought into contact. Bonding starts at one point and spreads across the wafer as a bonding wave. Geometry influences several outcomes:</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Contact.** Global shape and local surface variation influence how readily the two surfaces conform to each other.</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Alignment and overlay.** Wafer deformation, process stress and bonding-related distortion shift the relative positions of the pads.</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Edge region.** Near-edge geometry influences contact at the periphery and how much of the edge area is usable.</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Yield and reliability.** Voids, incomplete bonding or misaligned pads reduce the number of working devices.</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>An important distinction must be kept. Starting-wafer SFQR, ESFQR and ZDD are not direct measurements of the final bonding interface. The bonding outcome also depends on processed-wafer warpage, dielectric and copper topography after chemical mechanical polishing (CMP), roughness, particles, surface activation and alignment capability. The starting wafer is one input among many, but it is the first one.</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: which length scales resist bonding?</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>**Published values:** the elastic properties of silicon (Young's modulus about 130 GPa along ⟨100⟩, Poisson's ratio about 0.28) <span class="co">[</span><span class="ot">@hopcroft2010young</span><span class="co">]</span>; the plate-bending energy argument for wafer bow <span class="co">[</span><span class="ot">@turner2002bonding</span><span class="co">]</span>; the pressure needed to flatten a sinusoidal surface <span class="co">[</span><span class="ot">@johnson1985contact</span><span class="co">]</span>; surface energies of order 0.1 J/m² for room-temperature hydrophilic bonding <span class="co">[</span><span class="ot">@tong1999bonding</span><span class="co">]</span>.</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the BOW of 30 µm, the wavelength range and the three surface energies plotted. The treatment of silicon as isotropic and the simple energy balance are simplifications for teaching. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>Bonding happens when the energy released by forming the interface exceeds the elastic energy needed to bring the surfaces into contact. The work of adhesion is $W = 2\gamma$, where $\gamma$ is the surface energy. Two very different length scales compete for that budget.</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>**Global shape.** A wafer of thickness $t$ with BOW $b$ over radius $R$ has curvature $\kappa \approx 2b/R^2$. Flattening it stores a bending energy per unit area of about $D(1+\nu)\kappa^2$, where $D = Et^3/12(1-\nu^2)$ is the plate stiffness. This is the argument Turner and Spearing used to analyze direct bonding of bowed wafers <span class="co">[</span><span class="ot">@turner2002bonding</span><span class="co">]</span>.</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>**Short wavelengths.** A surface wave of amplitude $\Delta$ and wavelength $\lambda$ on a thick body needs a pressure of $\pi E^*\Delta/\lambda$ to be flattened completely, with $E^* = E/(1-\nu^2)$ [@johnson1985contact]. The elastic energy stored is about $\pi E^*\Delta^2/4\lambda$ per unit area. Setting it equal to $W$ gives a rough critical amplitude, $\Delta_c \approx \sqrt{4\lambda W/\pi E^*}$, above which adhesion alone cannot close the gap.</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bond-scales</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative estimate: the amplitude of a surface wave that adhesion alone can just close, versus its wavelength, for three surface energies. Global BOW, by contrast, costs almost nothing to flatten."</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>E, nu <span class="op">=</span> <span class="fl">130e9</span>, <span class="fl">0.28</span>                  <span class="co"># Pa, silicon along &lt;100&gt; (Hopcroft et al.)</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>E_star <span class="op">=</span> E <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> nu<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>t, R <span class="op">=</span> <span class="fl">775e-6</span>, <span class="fl">0.15</span>                  <span class="co"># m, 300 mm wafer</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> E <span class="op">*</span> t<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> (<span class="dv">12</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> nu<span class="op">**</span><span class="dv">2</span>))    <span class="co"># plate stiffness, N m</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="co"># Global shape: energy to flatten a 30 um BOW</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>bow <span class="op">=</span> <span class="fl">30e-6</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>kappa <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> bow <span class="op">/</span> R<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>U_bow <span class="op">=</span> D <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> nu) <span class="op">*</span> kappa<span class="op">**</span><span class="dv">2</span>      <span class="co"># J/m^2</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>lam <span class="op">=</span> np.logspace(np.log10(<span class="fl">5e-5</span>), np.log10(<span class="fl">7.5e-4</span>), <span class="dv">100</span>)   <span class="co"># 0.05 to 0.75 mm, below the wafer thickness</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.8</span>))</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> gamma, c <span class="kw">in</span> [(<span class="fl">0.05</span>, <span class="st">"#1f3b63"</span>), (<span class="fl">0.1</span>, <span class="st">"#0e9488"</span>), (<span class="fl">0.2</span>, <span class="st">"#1d6fd8"</span>)]:</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> gamma</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    delta_c <span class="op">=</span> np.sqrt(<span class="dv">4</span> <span class="op">*</span> lam <span class="op">*</span> W <span class="op">/</span> (np.pi <span class="op">*</span> E_star))</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    ax.plot(lam <span class="op">*</span> <span class="fl">1e3</span>, delta_c <span class="op">*</span> <span class="fl">1e9</span>, color<span class="op">=</span>c, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"surface energy </span><span class="sc">{</span>gamma<span class="sc">}</span><span class="ss"> J/m²"</span>)</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>ax.set_xscale(<span class="st">"log"</span>)<span class="op">;</span> ax.set_yscale(<span class="st">"log"</span>)</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Wavelength of surface variation (mm)"</span>)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Critical amplitude (nm)"</span>)</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Energy to flatten a </span><span class="sc">{</span>bow<span class="op">*</span><span class="fl">1e6</span><span class="sc">:.0f}</span><span class="ss"> um BOW: </span><span class="sc">{</span>U_bow<span class="op">*</span><span class="fl">1e6</span><span class="sc">:.0f}</span><span class="ss"> uJ/m^2, "</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"about </span><span class="sc">{</span>U_bow <span class="op">/</span> <span class="fl">0.2</span> <span class="op">*</span> <span class="dv">100</span><span class="sc">:.3f}</span><span class="ss"> % of a 0.2 J/m^2 work of adhesion"</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> [<span class="fl">0.1e-3</span>, <span class="fl">0.3e-3</span>, <span class="fl">0.7e-3</span>]:</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Critical amplitude at </span><span class="sc">{</span>l<span class="op">*</span><span class="fl">1e3</span><span class="sc">:.1f}</span><span class="ss"> mm wavelength (gamma = 0.1 J/m^2): "</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(<span class="dv">4</span> <span class="op">*</span> l <span class="op">*</span> <span class="fl">0.2</span> <span class="op">/</span> (np.pi <span class="op">*</span> E_star)) <span class="op">*</span> <span class="fl">1e9</span><span class="sc">:.0f}</span><span class="ss"> nm"</span>)</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>The two numbers tell different stories. Flattening a 30 µm BOW on a full-thickness 300 mm wafer costs only a few hundredths of a percent of the adhesion budget. Global shape does not stop two wafers from touching. It matters for other reasons: the distortion it leaves behind after bonding, and therefore overlay between the pads.</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>At short wavelengths the budget is tight. Surface variations of a few tens of nanometers over fractions of a millimeter sit close to what adhesion can close. That overlaps the short-wavelength end of nanotopography on the starting wafer and the CMP topography of the processed surface. In this simple picture, that is where voids begin.</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Note for engineers"}</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>The half-space estimate holds for wavelengths well below the wafer thickness; at longer wavelengths the wafer behaves as a bending plate and closes long-wavelength gaps much more easily. Real hybrid bonding surfaces are dielectric films with copper pads recessed by a few nanometers, and the bonding wave adds dynamic effects. The estimate shows which length scales deserve attention, not a pass/fail limit.</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>*Lesson: global BOW decides where the pads land; short-wavelength topography decides whether the surfaces touch.*</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>In my discussions with customers, the hardest question has rarely been whether a wafer meets the flatness specification, but which part of the geometry actually matters for their process.</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## The missing connection: from starting wafer to bonding interface</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>This raises a question for wafer makers: how does the geometry of the incoming substrate influence the geometry and stress of the wafer after hundreds of process steps?</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>A polished wafer enters device manufacturing with a thickness distribution, site flatness, edge profile and residual shape. Later steps add their own effects: film deposition and thermal stress (@sec-measurement), etching, CMP, thinning and handling, pattern-dependent distortion, and the bonding anneal itself. The final geometry is not determined by the starting wafer alone. It evolves through the entire process history.</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>That is why wafer geometry should increasingly be treated as a cross-process engineering problem, not only an incoming-material acceptance criterion.</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>*Lesson: geometry is a history, not a snapshot.*</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## From specifications to predictive geometry engineering</span></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>Wafer suppliers characterize geometry through SFQR, ESFQR, ZDD, BOW, warp and nanotopography. These measurements remain essential. The next opportunity is to connect them with downstream manufacturing performance, through a physics-informed framework that combines:</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>starting-wafer geometry maps and their spatial-frequency content (@sec-vm);</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>wafering and polishing history;</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>film stress and thermal-process information;</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>post-process geometry and distortion measurements;</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>bonding-interface metrology, and actual bonding yield and defects.</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>Such a framework could help answer questions that specifications alone cannot: which starting-wafer signatures persist after processing, which are amplified or attenuated, which contribute to overlay error, voids or lost edge area, and which should therefore be optimized at the wafer-making stage. These are questions for joint work between wafer suppliers, device makers, equipment providers and packaging specialists. Physics-informed AI and digital twins can help, but their predictions must be validated against independent measurements and real manufacturing outcomes (@sec-missing-link).</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>*Lesson: a tighter specification creates value only when it improves an outcome the customer cares about.*</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Match the metric to the mechanism:** global shape for overlay and distortion, short-wavelength topography for contact and voids, edge metrics for usable area.</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Record geometry as maps, not only scalars,** so that spatial-frequency content can travel with the wafer.</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Link starting-wafer data to downstream results** through shared identifiers across supplier and customer.</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Validate predictive models on bonding outcomes,** not only on geometry measurements.</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Set specifications from outcomes,** not from what is easiest to measure.</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In a stacked device, wafer geometry is an integration parameter.</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Each flatness metric sees a different length scale.</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Global BOW decides where the pads land; short-wavelength topography decides whether the surfaces touch.</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Geometry is a history, not a snapshot.</span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A tighter specification creates value only when it improves an outcome.</span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Using the worked example, compute the energy needed to flatten the same 30 µm BOW on a wafer thinned to 100 µm. How does the comparison with the work of adhesion change, and why does this matter for thinned wafers in 3D stacks?</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>For a surface energy of 0.1 J/m², what is the critical amplitude at a wavelength of 0.5 mm? Compare it with a nanotopography or CMP topography value you know, and note the wavelength it refers to.</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Explain why SFQR, ESFQR and ZDD can rank the same set of wafers differently.</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>List the process steps between a polished wafer and a hybrid-bonded stack that can change wafer geometry, and for each, whether it mainly changes global shape or short-wavelength topography.</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) Are today's wafer flatness specifications sufficient for 3D integration, or should geometry requirements be linked directly to bonding performance and yield?</span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026flatness</span><span class="co">]</span>.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
