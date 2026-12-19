@@ -549,7 +549,73 @@
     "href": "chapters/ch07-spc-to-adaptive-control.html",
     "title": "7  From SPC to adaptive process control",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. When AI should close the loop, and what SPC still does better.",
+    "text": "7.1 What SPC does, and what it does not\nWhy it matters. Every correction that comes after an alarm is paid for in wafers already made. A controller that adjusts the process a little on every run can keep it on target, but a controller that is wrong adjusts every run in the wrong direction. The step from watching to acting is where the largest gains, and the largest risks, sit.\nSemiconductor manufacturing has relied on statistical process control (SPC) for decades. It remains fundamental to stability, quality assurance and manufacturing discipline. SPC tells us when a process is behaving differently from its established statistical baseline: a point outside the control limits, a run of points on one side of the center line, a trend.\nWhat SPC does not do is say what to change, or by how much. It hands that question to an engineer, usually after the deviation has already reached product.\nConsider crystal growth or wafer processing. Conventional SPC monitors critical parameters and calls for engineering intervention when limits are exceeded. An AI-enabled system could go further by combining real-time measurements, equipment histories, process conditions and physics-based models to anticipate changes in product characteristics. The possible evolution is:\nMonitor → Detect → Diagnose → Predict → Recommend → Control\nEach arrow is a step in authority, not only in technology.\nLesson: SPC is the alarm; control is the hand on the knob. They need different levels of trust.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#three-questions-before-closing-the-loop",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#three-questions-before-closing-the-loop",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.2 Three questions before closing the loop",
+    "text": "7.2 Three questions before closing the loop\n1. Can we trust the prediction? A model may show excellent statistical accuracy and still fail when operating conditions change. Physical consistency, uncertainty estimates and validation across tools and operating conditions are essential (Chapter 3).\n2. Can we act on it safely? A process adjustment must respect equipment limits, physical constraints, process interactions and every product specification, not only the one being controlled. Improving one parameter must not quietly damage another.\n3. Who makes the final decision? Not every decision needs the same level of autonomy. Some adjustments can be automated within validated boundaries; others need engineering review and approval (Chapter 8).\nLesson: trust the prediction, bound the action, and name the decision owner, in that order.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#a-worked-example-watching-adjusting-and-adjusting-wrongly",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#a-worked-example-watching-adjusting-and-adjusting-wrongly",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.3 A worked example: watching, adjusting, and adjusting wrongly",
+    "text": "7.3 A worked example: watching, adjusting, and adjusting wrongly\nThe data in this example are fictional, built to show the pattern.\nA deposition step has a target thickness of 100 (arbitrary units). Its output depends on a recipe setting, here a process time, with a gain of about 2 units per unit of time. A slow drift pushes the output up, and twice a sudden step change hits the process, for example after maintenance.\nFour strategies run on the same 300 runs:\n\nNo control: the recipe never changes.\nSPC with manual correction: when a run falls outside the control limits, an engineer re-centers the recipe, but only after a delay of 10 runs while the cause is investigated.\nRun-to-run controller (R2R): after every run, an exponentially weighted moving average (EWMA) updates the estimate of the process offset, and the recipe is adjusted to hit target. Its model of the gain is correct.\nR2R with a wrong model: the same controller, but it believes the gain is 0.42 instead of 2.0, so every correction is almost five times too large.\n\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(5)\nn, target, b_true = 300, 100.0, 2.0\nnoise = rng.normal(0, 0.6, n)\ndisturb = 0.02 * np.arange(n) + np.where(np.arange(n) &gt;= 100, 3.0, 0) + np.where(np.arange(n) &gt;= 220, -4.0, 0)\na0 = 60.0                                     # process offset at u = 0 (fictional)\n\ndef run(strategy, b_model=2.0, lam=0.4, delay=10):\n    u = (target - a0) / b_true               # start on target\n    a_hat = a0 + (b_true - b_model) * u     # calibrated at the starting recipe\n    y = np.empty(n)\n    pending = None\n    for t in range(n):\n        y[t] = a0 + disturb[t] + b_true * u + noise[t]\n        if strategy == \"r2r\":\n            a_hat = lam * (y[t] - b_model * u) + (1 - lam) * a_hat\n            u = (target - a_hat) / b_model\n        elif strategy == \"spc\":\n            if pending is None and abs(y[t] - target) &gt; 3 * 0.6:\n                pending = t + delay\n            if pending is not None and t &gt;= pending:\n                u += (target - np.mean(y[t - 4:t + 1])) / b_true\n                pending = None\n    return y\n\nresults = {\"No control\": run(\"none\"),\n           \"SPC + manual correction\": run(\"spc\"),\n           \"R2R, correct model\": run(\"r2r\", b_model=2.0),\n           \"R2R, wrong gain\": run(\"r2r\", b_model=0.42)}\n\ncolors = {\"No control\": \"#888888\", \"SPC + manual correction\": \"#e08a00\",\n          \"R2R, correct model\": \"#0e9488\", \"R2R, wrong gain\": \"#c0392b\"}\nfig, axes = plt.subplots(2, 1, figsize=(6.5, 5), sharex=True)\nfor name in [\"No control\", \"SPC + manual correction\", \"R2R, correct model\"]:\n    axes[0].plot(results[name], lw=1, color=colors[name], label=name)\naxes[1].plot(results[\"R2R, wrong gain\"], lw=1, color=colors[\"R2R, wrong gain\"], label=\"R2R, wrong gain\")\nfor ax in axes:\n    ax.axhline(target, color=\"#0b1f3a\", lw=0.8)\n    ax.set_ylabel(\"Thickness (a.u.)\")\n    ax.legend(fontsize=7.5, loc=\"upper left\")\naxes[1].set_xlabel(\"Run\")\nplt.tight_layout()\nplt.show()\n\nfor name, y in results.items():\n    rmse = np.sqrt(np.mean((y - target) ** 2))\n    print(f\"{name:26s} distance from target (RMS): {rmse:5.2f}\")\n\n\n\n\n\n\n\n\nFigure 7.1: Fictional data: the same drifting process under four control strategies. A correct run-to-run controller holds target; the same controller with a wrong gain over-corrects and oscillates.\n\n\n\n\n\nNo control                 distance from target (RMS):  4.60\nSPC + manual correction    distance from target (RMS):  1.28\nR2R, correct model         distance from target (RMS):  0.71\nR2R, wrong gain            distance from target (RMS):  2.43\n\n\nWithout control, the drift and the steps carry the process away. SPC catches the large deviations, but each correction arrives after a delay, and the slow drift between corrections still reaches product. The run-to-run controller with a correct model keeps the process close to target throughout, because it corrects a little on every run instead of a lot after an alarm.\nThe last panel is the warning. The same controller, given a wrong model of how strongly the recipe affects the output, over-corrects on every run. Each correction overshoots and the next tries to undo it, so the output rings around the target, amplifying ordinary noise. It ends up further from target than the plain SPC loop, and it is one small step from instability: with a slightly smaller assumed gain, the oscillation grows without limit (exercise 2). All of this comes from a system that was “adapting” the whole time.\n\n\n\n\n\n\nTipNote for engineers\n\n\n\nFor this simple EWMA controller, with true gain \\(b\\), assumed gain \\(\\hat b\\) and weight \\(\\lambda\\), the closed loop is stable only if \\(0 &lt; \\lambda\\, b / \\hat b &lt; 2\\). Here \\(\\lambda = 0.4\\) and \\(b/\\hat b \\approx 4.8\\), so \\(\\lambda b/\\hat b \\approx 1.9\\): formally stable, but every correction overshoots and the loop amplifies noise, which is why the output rings. Below \\(\\hat b = 0.4\\) the product passes 2 and the loop diverges. Real controllers add bounds on each adjustment, dead bands and model checks, and are qualified on the range of gains the process can actually show.\n\n\nLesson: closing the loop multiplies the model’s errors as well as its insight; bound the action before you automate it.\nEven where we automated corrections, the SPC chart remained the first thing I looked at, because it is the one check the controller cannot argue with.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#what-changes-in-the-organization",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#what-changes-in-the-organization",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.4 What changes in the organization",
+    "text": "7.4 What changes in the organization\nAI-native manufacturing does not mean removing engineers from the control loop. It means building systems that understand their physical processes, anticipate risks and take increasingly capable actions with appropriate oversight.\nThe move from SPC to adaptive control is therefore not a software upgrade. It changes:\n\nProcess engineering: the gain of each knob has to be known and kept current, not assumed.\nMetrology: measurement delay and uncertainty set how fast and how hard a controller can act (Chapter 5).\nControl architecture: limits on each adjustment, fallback to a fixed recipe, and alarms on the controller itself.\nValidation: controllers are qualified like process changes, across tools and conditions.\nHuman roles: engineers move from making every correction to supervising the corrector and investigating what it cannot handle.\n\nLesson: an adaptive process needs engineers who supervise the adapter.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#what-this-means-for-an-ai-native-fab",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.5 What this means for an AI-native fab",
+    "text": "7.5 What this means for an AI-native fab\n\nKeep SPC. It remains the independent check on any controller.\nStart with run-to-run control where the physics is simple and the gain is well known.\nBound every automatic adjustment in size and range, with a fallback to the qualified recipe.\nMonitor the controller, not only the process: its corrections, its model error, its oscillation.\nDecide case by case which loops close automatically and which stay with an engineer.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#lessons",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#lessons",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.6 Lessons",
+    "text": "7.6 Lessons\n\nSPC is the alarm; control is the hand on the knob.\nTrust the prediction, bound the action, name the owner.\nClosing the loop multiplies a model’s errors as well as its insight.\nAn adaptive process needs engineers who supervise the adapter.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07-spc-to-adaptive-control.html#for-the-classroom",
+    "href": "chapters/ch07-spc-to-adaptive-control.html#for-the-classroom",
+    "title": "7  From SPC to adaptive process control",
+    "section": "7.7 For the classroom",
+    "text": "7.7 For the classroom\nExercises\n\nIn the worked example, change the controller weight lam to 0.1 and to 0.8 with the correct model. What do you gain and lose?\nFind the assumed gain at which the “wrong model” controller becomes unstable. Check your answer against the stability condition in the note.\nAdd a limit so that no single adjustment changes the recipe by more than 0.5 units. How does that change the behavior of the wrong-gain controller?\nReduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?\n(Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?\n\nSources and further reading\n\nD. C. Montgomery, Introduction to Statistical Quality Control, Wiley: control charts and EWMA.\nE. Sachs, A. Hu and A. Ingolfsson, “Run by run process control: combining SPC and feedback control,” IEEE Transactions on Semiconductor Manufacturing 8(1), 26–43 (1995).\nJ. Moyne, E. del Castillo and A. M. Hurwitz (eds.), Run-to-Run Control in Semiconductor Manufacturing, CRC Press (2001).\nH. Hu, “From SPC to Adaptive Process Control: When Should AI Close the Loop?,” AI-Native Manufacturing Notes, LinkedIn, October 18, 2026. https://www.linkedin.com/pulse/from-spc-adaptive-process-control-when-should-ai-loop-hiroshi-hu--cizyc/",
     "crumbs": [
       "Part II. From prediction to decision",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>From SPC to adaptive process control</span>"
@@ -560,7 +626,84 @@
     "href": "chapters/ch08-decision-authority.html",
     "title": "8  Decision authority: when may AI act on its own?",
     "section": "",
-    "text": "Note\n\n\n\nComing soon. Earning decision authority one decision type at a time; supervised autonomy.",
+    "text": "8.1 Accuracy is not authority\nWhy it matters. A wrong prediction costs an engineer’s time. A wrong action costs product, sometimes a whole crystal or a whole lot, and it can stay hidden until the wafers reach a customer. The question of decision authority is the question of who pays when the model is wrong.\nAs AI moves from predictive analytics toward autonomous industrial agents, a fundamental question emerges: when should an AI system be authorized to intervene in a manufacturing process?\nHigh predictive accuracy alone does not justify execution. A credible recommendation must also account for process physics, equipment constraints, measurement uncertainty and the effect on every other critical quality attribute.\nTake Czochralski crystal growth, the method used to grow almost all silicon for chips. Adjusting the heater power or the pulling speed changes the shape of the solid-liquid interface, the formation of intrinsic point defects, the incorporation of oxygen and the thermal stress in the crystal. An intervention that improves one predicted quality parameter may damage another.\nThe challenge is therefore not only to predict process behavior, but to establish whether a proposed intervention is physically feasible, operationally safe and validated well enough.\nLesson: a model can be confident and still be wrong about what its action will do.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html#three-levels-of-decision-authority",
+    "href": "chapters/ch08-decision-authority.html#three-levels-of-decision-authority",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "8.2 Three levels of decision authority",
+    "text": "8.2 Three levels of decision authority\n\n\n\n\n\n\n\n\nLevel\nWhat the AI does\nWhat the level requires\n\n\n\n\n1. Advisory intelligence\nDetects anomalies, estimates states that cannot be measured directly, suggests mechanisms, recommends investigations\nTraceable reasoning, physical plausibility, a record of recommendations\n\n\n2. Human-supervised execution\nEvaluates candidate actions against physical and operational constraints; an authorized engineer approves\nConstraint checks, stated uncertainty, a decision record, a simple approval path\n\n\n3. Bounded autonomous control\nActs within a validated operating envelope\nHard limits, independent monitoring, fallback logic, change control, model-validity checks\n\n\n\nThese levels represent different engineering requirements, not merely increasing algorithmic sophistication. Moving up a level needs integration with process control, equipment interlocks, metrology feedback, monitoring of whether the model is still valid, and traceable records of every decision.\nLesson: each level of authority is an engineering system, not a smarter model.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html#a-worked-example-a-confident-recommendation-that-breaks-the-physics",
+    "href": "chapters/ch08-decision-authority.html#a-worked-example-a-confident-recommendation-that-breaks-the-physics",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "8.3 A worked example: a confident recommendation that breaks the physics",
+    "text": "8.3 A worked example: a confident recommendation that breaks the physics\nThe data in this example are fictional, built to show the pattern.\nDuring crystal growth, the type of defect that forms near the growth interface depends on the ratio of pulling speed \\(v\\) to the axial temperature gradient \\(G\\) at the interface. This is the Voronkov criterion. Above a critical value, roughly \\(\\xi_t \\approx 0.13\\) mm²/(min·K), the crystal grows vacancy-rich and can form voids; below it, it grows interstitial-rich and can form dislocation loops. Crystals for the most demanding applications are grown close to the critical value, inside a narrow window, across the whole diameter.\nThe difficulty is that \\(G\\) is not uniform: in this fictional puller it is higher at the edge of the crystal than in the center. So one pulling speed gives a different \\(v/G\\) at every radius.\nSuppose a model trained to improve throughput recommends raising the pulling speed by 6 percent, and its throughput prediction is excellent. A level-2 system does not stop at the prediction. It checks the recommendation against the physical constraint across the radius.\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nxi_t = 0.13                                  # mm^2/(min K), approximate critical value\nwindow = (0.95 * xi_t, 1.05 * xi_t)          # defect-free window (fictional width)\nr = np.linspace(0, 1, 100)                   # normalized radius\nG = 2.50 * (1 + 0.08 * r**2)                 # K/mm, fictional gradient profile\n\ncandidates = {\"current speed\": 0.335, \"AI recommendation (+6 %)\": 0.355, \"engineer's alternative (+1.5 %)\": 0.340}\ncolors = [\"#1f3b63\", \"#c0392b\", \"#0e9488\"]\n\nfig, ax = plt.subplots(figsize=(6.2, 3.6))\nax.axhspan(*window, color=\"#0e9488\", alpha=0.12, label=\"defect-free window (fictional)\")\nax.axhline(xi_t, color=\"#888888\", lw=0.8, ls=\"--\")\nfor (name, v), c in zip(candidates.items(), colors):\n    ratio = v / G\n    ok = np.all((ratio &gt;= window[0]) & (ratio &lt;= window[1]))\n    ax.plot(r, ratio, color=c, lw=2, label=f\"{name}: v = {v:.3f} mm/min, {'passes' if ok else 'fails'}\")\nax.set_xlabel(\"Normalized radius (center = 0, edge = 1)\")\nax.set_ylabel(\"v / G  (mm²/(min·K))\")\nax.set_ylim(0.115, 0.145)\nax.legend(fontsize=7.5, loc=\"lower left\")\nplt.tight_layout()\nplt.show()\n\nfor name, v in candidates.items():\n    ratio = v / G\n    inside = np.mean((ratio &gt;= window[0]) & (ratio &lt;= window[1])) * 100\n    print(f\"{name:30s} v/G from {ratio.min():.4f} to {ratio.max():.4f}; inside window over {inside:3.0f} % of the radius\")\n\n\n\n\n\n\n\n\nFigure 8.1: Fictional puller: v/G across the crystal radius for three pulling speeds. Only a speed that keeps v/G inside the window everywhere passes the physics check.\n\n\n\n\n\ncurrent speed                  v/G from 0.1241 to 0.1340; inside window over 100 % of the radius\nAI recommendation (+6 %)       v/G from 0.1315 to 0.1420; inside window over  29 % of the radius\nengineer's alternative (+1.5 %) v/G from 0.1259 to 0.1360; inside window over 100 % of the radius\n\n\nThe model’s recommendation would raise throughput, as it predicted. It would also push most of the crystal, from the center outward, out of the window into the vacancy-rich regime, a quality change that the throughput model never saw and that would only show up much later, in defect measurements on finished wafers. The smaller change proposed by the engineer, 1.5 percent, keeps the whole radius inside the window and still gains some speed.\nNothing in the model’s confidence warned about this. The warning came from a physical constraint that the decision system checked before acting.\nLesson: before any action runs, check it against every physical constraint it touches, not only the target it was optimized for.\nIn crystal growth I learned early that every gain in one parameter is paid for somewhere else; the only question is whether you find out before or after the wafers are sliced.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html#model-confidence-is-not-engineering-assurance",
+    "href": "chapters/ch08-decision-authority.html#model-confidence-is-not-engineering-assurance",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "8.4 Model confidence is not engineering assurance",
+    "text": "8.4 Model confidence is not engineering assurance\nA statistically confident prediction does not establish causal validity, and it does not guarantee that an intervention will be safe when manufacturing conditions change. Confidence intervals describe how well the model fits the data it has seen; they say nothing about what happens to a quality attribute the model was never trained on.\nEngineering assurance comes from other evidence:\n\nPhysics: the action is consistent with known mechanisms and constraints.\nExperiment: the effect of the action has been tested, for example in a designed experiment, not only inferred from history.\nOperating envelope: the action stays inside the range where it was validated.\nMonitoring: independent signals would show quickly if the action went wrong.\nFallback: there is a defined way back to a qualified state.\n\nLesson: confidence is a property of the model; assurance is a property of the whole system around it.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html#earned-not-assumed",
+    "href": "chapters/ch08-decision-authority.html#earned-not-assumed",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "8.5 Earned, not assumed",
+    "text": "8.5 Earned, not assumed\nFor semiconductor manufacturing, the next frontier of industrial AI is not unrestricted autonomy. It is physics-informed, risk-bounded autonomy, where decision authority is earned through validation, not assumed from predictive performance.\nEarning authority works one decision type at a time. A decision whose wrong answer is cheap, visible and reversible should go first; a decision that changes a crystal or a recipe should come much later, with a higher bar of evidence. Chapter 9 walks one such decision up all three levels.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html#what-this-means-for-an-ai-native-fab",
+    "href": "chapters/ch08-decision-authority.html#what-this-means-for-an-ai-native-fab",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "8.6 What this means for an AI-native fab",
+    "text": "8.6 What this means for an AI-native fab\n\nClassify every AI use by level of authority, and write down what each level requires.\nCheck every proposed action against all the constraints it touches, not only its target.\nSeparate the model that predicts from the logic that approves. The approval logic should be simple, readable and testable.\nKeep decision records: what was recommended, what evidence supported it, who approved it, what happened.\nDefine how authority is withdrawn, automatically, when the evidence no longer holds.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html#lessons",
+    "href": "chapters/ch08-decision-authority.html#lessons",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "8.7 Lessons",
+    "text": "8.7 Lessons\n\nA model can be confident and still be wrong about what its action will do.\nEach level of authority is an engineering system, not a smarter model.\nCheck every action against every constraint it touches.\nConfidence belongs to the model; assurance belongs to the system.\nAuthority is earned through validation, one decision at a time.",
+    "crumbs": [
+      "Part II. From prediction to decision",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch08-decision-authority.html#for-the-classroom",
+    "href": "chapters/ch08-decision-authority.html#for-the-classroom",
+    "title": "8  Decision authority: when may AI act on its own?",
+    "section": "8.8 For the classroom",
+    "text": "8.8 For the classroom\nExercises\n\nIn the worked example, find the largest increase in pulling speed that still passes the physics check. How does the answer change if the gradient profile becomes flatter (replace 0.08 with 0.04)?\nExplain in your own words why a model trained only on throughput data cannot detect the problem in its own recommendation.\nFor one process you know, list one decision for each of the three levels of authority. What would have to be true before moving each up a level?\nDesign a decision record for a level-2 action: list the fields you would store, and explain who would read them and when.\n(Discussion) What evidence would you require before allowing an AI agent to change a manufacturing process without direct human approval?\n\nSources and further reading\n\nV. V. Voronkov, “The mechanism of swirl defects formation in silicon,” Journal of Crystal Growth 59, 625–643 (1982).\nV. V. Voronkov and R. Falster, “Vacancy-type microdefect formation in Czochralski silicon,” Journal of Crystal Growth 194, 76–88 (1998).\nNIST, Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (2023). https://doi.org/10.6028/NIST.AI.100-1\nH. Hu, “Industrial AI: From Predictive Intelligence to Decision Authority,” AI-Native Manufacturing Notes, LinkedIn, October 30, 2026. https://www.linkedin.com/pulse/industrial-ai-from-predictive-intelligence-decision-hiroshi-hu--ptmcc/",
     "crumbs": [
       "Part II. From prediction to decision",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Decision authority: when may AI act on its own?</span>"
