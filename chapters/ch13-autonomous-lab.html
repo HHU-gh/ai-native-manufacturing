@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -101,7 +101,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -359,8 +359,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/appendix-instructors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">For instructors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/appendix-template.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Chapter template</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Chapter template</span></span></a>
   </div>
 </li>
       </ul>
@@ -381,10 +387,11 @@ div.csl-indent {
   <li><a href="#keep-ai-out-of-the-decision-loop-and-put-it-where-it-helps" id="toc-keep-ai-out-of-the-decision-loop-and-put-it-where-it-helps" class="nav-link" data-scroll-target="#keep-ai-out-of-the-decision-loop-and-put-it-where-it-helps"><span class="header-section-number">13.4</span> 2. Keep AI out of the decision loop, and put it where it helps</a></li>
   <li><a href="#the-digital-twin-where-autonomy-may-fail-safely" id="toc-the-digital-twin-where-autonomy-may-fail-safely" class="nav-link" data-scroll-target="#the-digital-twin-where-autonomy-may-fail-safely"><span class="header-section-number">13.5</span> 3. The digital twin: where autonomy may fail safely</a></li>
   <li><a href="#a-worked-example-a-drift-that-product-spc-cannot-see" id="toc-a-worked-example-a-drift-that-product-spc-cannot-see" class="nav-link" data-scroll-target="#a-worked-example-a-drift-that-product-spc-cannot-see"><span class="header-section-number">13.6</span> A worked example: a drift that product SPC cannot see</a></li>
-  <li><a href="#towards-autonomous-metrology-and-process-control" id="toc-towards-autonomous-metrology-and-process-control" class="nav-link" data-scroll-target="#towards-autonomous-metrology-and-process-control"><span class="header-section-number">13.7</span> Towards autonomous metrology and process control</a></li>
-  <li><a href="#what-this-means-for-an-ai-native-fab" id="toc-what-this-means-for-an-ai-native-fab" class="nav-link" data-scroll-target="#what-this-means-for-an-ai-native-fab"><span class="header-section-number">13.8</span> What this means for an AI-native fab</a></li>
-  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons"><span class="header-section-number">13.9</span> Lessons</a></li>
-  <li><a href="#for-the-classroom" id="toc-for-the-classroom" class="nav-link" data-scroll-target="#for-the-classroom"><span class="header-section-number">13.10</span> For the classroom</a></li>
+  <li><a href="#how-the-loop-chooses-its-next-experiment" id="toc-how-the-loop-chooses-its-next-experiment" class="nav-link" data-scroll-target="#how-the-loop-chooses-its-next-experiment"><span class="header-section-number">13.7</span> How the loop chooses its next experiment</a></li>
+  <li><a href="#towards-autonomous-metrology-and-process-control" id="toc-towards-autonomous-metrology-and-process-control" class="nav-link" data-scroll-target="#towards-autonomous-metrology-and-process-control"><span class="header-section-number">13.8</span> Towards autonomous metrology and process control</a></li>
+  <li><a href="#what-this-means-for-an-ai-native-fab" id="toc-what-this-means-for-an-ai-native-fab" class="nav-link" data-scroll-target="#what-this-means-for-an-ai-native-fab"><span class="header-section-number">13.9</span> What this means for an AI-native fab</a></li>
+  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons"><span class="header-section-number">13.10</span> Lessons</a></li>
+  <li><a href="#for-the-classroom" id="toc-for-the-classroom" class="nav-link" data-scroll-target="#for-the-classroom"><span class="header-section-number">13.11</span> For the classroom</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/HHU-gh/ai-native-manufacturing/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -545,8 +552,71 @@ Figure&nbsp;13.1: Illustrative data: the same tool drift seen by the product con
 <p><em>Lesson: a tool drift is invisible to product data; only a known reference can see it.</em></p>
 <p>Whenever a tool and the product data disagreed, the monitor wafer was the referee I trusted most.</p>
 </section>
-<section id="towards-autonomous-metrology-and-process-control" class="level2" data-number="13.7">
-<h2 data-number="13.7" class="anchored" data-anchor-id="towards-autonomous-metrology-and-process-control"><span class="header-section-number">13.7</span> Towards autonomous metrology and process control</h2>
+<section id="how-the-loop-chooses-its-next-experiment" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="how-the-loop-chooses-its-next-experiment"><span class="header-section-number">13.7</span> How the loop chooses its next experiment</h2>
+<p>A self-driving laboratory saves time because it does not test a grid of recipes. After each result it decides which experiment is most worth running next. The usual method is Bayesian optimization <span class="citation" data-cites="shahriari2016bo"><a href="#ref-shahriari2016bo" role="doc-biblioref">[4]</a></span>. A surrogate model, often a Gaussian process, predicts the result for every untested setting <em>and</em> how unsure it is. An acquisition rule then picks the next setting, trading off two aims: exploit a region that already looks good, or explore a region the model knows little about.</p>
+<p>The measurement sits at the center of this loop. The surrogate is fitted to measured results, so measurement noise must be in the model. If it is set too small, the optimizer chases noise and declares a lucky reading the optimum. If it is set too large, it never trusts anything it sees.</p>
+<div id="cell-fig-bo" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="kw">lambda</span> x: np.exp(<span class="op">-</span>(x <span class="op">-</span> <span class="fl">0.64</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="fl">0.004</span>) <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> np.exp(<span class="op">-</span>(x <span class="op">-</span> <span class="fl">0.25</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="fl">0.03</span>)  <span class="co"># true response (illustrative)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> <span class="fl">0.03</span>                                                    <span class="co"># measurement noise, known from a gauge study</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gp(xtr, ytr, xq, ell<span class="op">=</span><span class="fl">0.06</span>, sn<span class="op">=</span>noise):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="kw">lambda</span> a, b: np.exp(<span class="op">-</span>(a[:, <span class="va">None</span>] <span class="op">-</span> b[<span class="va">None</span>, :]) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> ell <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> k(xtr, xtr) <span class="op">+</span> sn <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> np.eye(<span class="bu">len</span>(xtr))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    Ks <span class="op">=</span> k(xq, xtr)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    mean <span class="op">=</span> Ks <span class="op">@</span> np.linalg.solve(K, ytr)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    var <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> np.einsum(<span class="st">"ij,ji-&gt;i"</span>, Ks, np.linalg.solve(K, Ks.T))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mean, np.sqrt(np.clip(var, <span class="fl">1e-12</span>, <span class="va">None</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>xq <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">401</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>x_bo <span class="op">=</span> np.array([<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>])                                <span class="co"># three starting experiments</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>y_bo <span class="op">=</span> f(x_bo) <span class="op">+</span> rng.normal(<span class="dv">0</span>, noise, <span class="dv">3</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):                                              <span class="co"># five chosen experiments</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    mean, sd <span class="op">=</span> gp(x_bo, y_bo, xq)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    x_next <span class="op">=</span> xq[np.argmax(mean <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> sd)]                     <span class="co"># upper confidence bound rule</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    x_bo <span class="op">=</span> np.append(x_bo, x_next)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    y_bo <span class="op">=</span> np.append(y_bo, f(x_next) <span class="op">+</span> rng.normal(<span class="dv">0</span>, noise))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>x_grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">8</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>y_grid <span class="op">=</span> f(x_grid) <span class="op">+</span> rng.normal(<span class="dv">0</span>, noise, <span class="dv">8</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>mean, sd <span class="op">=</span> gp(x_bo, y_bo, xq)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.4</span>))</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>ax.plot(xq, f(xq), color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"True response (unknown)"</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>ax.plot(xq, mean, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, lw<span class="op">=</span><span class="fl">1.2</span>, label<span class="op">=</span><span class="st">"GP prediction"</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>ax.fill_between(xq, mean <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> sd, mean <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> sd, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, alpha<span class="op">=</span><span class="fl">0.15</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>ax.scatter(x_bo, y_bo, color<span class="op">=</span><span class="st">"#0e9488"</span>, zorder<span class="op">=</span><span class="dv">3</span>, s<span class="op">=</span><span class="dv">22</span>, label<span class="op">=</span><span class="st">"Chosen experiments (8)"</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>ax.scatter(x_grid, y_grid, color<span class="op">=</span><span class="st">"#e08a00"</span>, marker<span class="op">=</span><span class="st">"x"</span>, zorder<span class="op">=</span><span class="dv">3</span>, s<span class="op">=</span><span class="dv">26</span>, label<span class="op">=</span><span class="st">"Grid experiments (8)"</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Recipe setting (normalized)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"Result (a.u.)"</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="fl">0.6</span>, <span class="fl">1.7</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best setting found, chosen experiments: </span><span class="sc">{</span>x_bo[np.argmax(y_bo)]<span class="sc">:.2f}</span><span class="ss">; grid: </span><span class="sc">{</span>x_grid[np.argmax(y_grid)]<span class="sc">:.2f}</span><span class="ss">; true optimum: 0.64"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-bo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch13-autonomous-lab_files/figure-html/fig-bo-output-1.png" width="616" height="316" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.2: Illustrative data: Bayesian optimization of one recipe setting. After 8 measured experiments, the Gaussian process (line and band) has located the narrow optimum; a grid of 8 experiments steps over it and settles on the smaller, broader peak.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best setting found, chosen experiments: 0.66; grid: 0.29; true optimum: 0.64</code></pre>
+</div>
+</div>
+<p>Two things carry over from the lab to the fab. The optimizer is only as good as the noise it assumes, so the gauge study (<a href="ch05-uncertainty.html" class="quarto-xref"><span>Chapter 5</span></a>) is an input to the algorithm, not paperwork. And in production, the acquisition rule must respect limits the lab can ignore: settings that risk scrap or tool damage are excluded before the optimizer ever sees them, and each chosen experiment is approved like any other split (<a href="ch08-decision-authority.html" class="quarto-xref"><span>Chapter 8</span></a>).</p>
+<p><em>Lesson: a self-driving loop is an optimizer around a measurement; give it the measurement’s true noise and the fab’s hard limits.</em></p>
+</section>
+<section id="towards-autonomous-metrology-and-process-control" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="towards-autonomous-metrology-and-process-control"><span class="header-section-number">13.8</span> Towards autonomous metrology and process control</h2>
 <p>A self-driving laboratory shows what a closed loop looks like when every piece works together. For metrology in a fab, I see a practical path in four steps:</p>
 <ol type="1">
 <li><strong>Physics-correct measurement:</strong> a deterministic engine with traceable results.</li>
@@ -556,35 +626,40 @@ Figure&nbsp;13.1: Illustrative data: the same tool drift seen by the product con
 </ol>
 <p>None of this replaces the metrology engineer. It changes the job from reacting to alarms to designing the policies the system follows, and verifying them in a twin before they reach the fab.</p>
 </section>
-<section id="what-this-means-for-an-ai-native-fab" class="level2" data-number="13.8">
-<h2 data-number="13.8" class="anchored" data-anchor-id="what-this-means-for-an-ai-native-fab"><span class="header-section-number">13.8</span> What this means for an AI-native fab</h2>
+<section id="what-this-means-for-an-ai-native-fab" class="level2" data-number="13.9">
+<h2 data-number="13.9" class="anchored" data-anchor-id="what-this-means-for-an-ai-native-fab"><span class="header-section-number">13.9</span> What this means for an AI-native fab</h2>
 <ul>
 <li><strong>Treat measurement as the foundation of autonomy,</strong> and invest in it first.</li>
 <li><strong>Separate tool signal from wafer signal</strong> before any model learns from the data.</li>
 <li><strong>Keep production decisions deterministic and auditable;</strong> let language models explain, never supply numbers.</li>
 <li><strong>Keep reference wafers and correlated equipment signals</strong> as the only reliable view of tool health.</li>
 <li><strong>Use a twin with known ground truth</strong> to score holds, tune monitoring and rehearse policies.</li>
+<li><strong>Give any optimizer the measured noise and the hard limits</strong> before it chooses experiments.</li>
 </ul>
 </section>
-<section id="lessons" class="level2" data-number="13.9">
-<h2 data-number="13.9" class="anchored" data-anchor-id="lessons"><span class="header-section-number">13.9</span> Lessons</h2>
+<section id="lessons" class="level2" data-number="13.10">
+<h2 data-number="13.10" class="anchored" data-anchor-id="lessons"><span class="header-section-number">13.10</span> Lessons</h2>
 <ul>
 <li>An autonomous loop is only as trustworthy as its measurement.</li>
 <li>Know which part of the signal is the wafer and which is the tool.</li>
 <li>Place each kind of intelligence where its failure modes are acceptable.</li>
 <li>A tool drift is invisible to product data; only a known reference can see it.</li>
+<li>A self-driving loop is an optimizer around a measurement.</li>
 </ul>
 </section>
-<section id="for-the-classroom" class="level2" data-number="13.10">
-<h2 data-number="13.10" class="anchored" data-anchor-id="for-the-classroom"><span class="header-section-number">13.10</span> For the classroom</h2>
+<section id="for-the-classroom" class="level2" data-number="13.11">
+<h2 data-number="13.11" class="anchored" data-anchor-id="for-the-classroom"><span class="header-section-number">13.11</span> For the classroom</h2>
 <p><strong>Exercises</strong></p>
 <ol type="1">
 <li>In the worked example, reduce the lot-to-lot variation from 1.5 µm to 0.1 µm. When does the product chart start to see the drift? What does this tell you about which processes can rely on product SPC for tool health?</li>
 <li>Change the monitor interval to 8 hours and to 12 hours. Plot the drift size at detection against the interval and compare it with the cost of the extra monitor wafers.</li>
 <li>Design an experiment that tells a tool fault from a process change using only product wafers and one reference wafer.</li>
 <li>Explain why a thickness map can contain far less short-wavelength roughness than either surface map of the same wafer.</li>
+<li>In the Bayesian optimization example, set the assumed noise to 0.001 while the real noise stays 0.03, then to 0.3. How does the choice of experiments change, and which setting is declared best?</li>
 <li>(Discussion) What would you allow an autonomous metrology system to decide on its own, and what should always stay with an engineer?</li>
 </ol>
+<p><strong>Further reading</strong></p>
+<p>For Bayesian optimization, see the review by Shahriari et al. <span class="citation" data-cites="shahriari2016bo"><a href="#ref-shahriari2016bo" role="doc-biblioref">[4]</a></span>; for self-driving laboratories, Abolhasani and Kumacheva <span class="citation" data-cites="abolhasani2023sdl"><a href="#ref-abolhasani2023sdl" role="doc-biblioref">[1]</a></span>.</p>
 <p><em>This chapter expands an edition of</em> AI-Native Manufacturing Notes <span class="citation" data-cites="hu2026lab"><a href="#ref-hu2026lab" role="doc-biblioref">[3]</a></span>.</p>
 
 
@@ -599,6 +674,9 @@ Figure&nbsp;13.1: Illustrative data: the same tool drift seen by the product con
 </div>
 <div id="ref-hu2026lab" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Hu, <span>“What an autonomous lab taught me about metrology,”</span> <em>AI-Native Manufacturing Notes (LinkedIn)</em>, Oct. 2026, Accessed: Dec. 19, 2026. [Online]. Available: <a href="https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/">https://www.linkedin.com/pulse/what-autonomous-lab-taught-me-metrology-d-sc-tech-emba-smieee-67uxc/</a></div>
+</div>
+<div id="ref-shahriari2016bo" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">B. Shahriari, K. Swersky, Z. Wang, R. P. Adams, and N. de Freitas, <span>“Taking the human out of the loop: A review of <span>Bayesian</span> optimization,”</span> <em>Proceedings of the IEEE</em>, vol. 104, no. 1, pp. 148–175, 2016, doi: <a href="https://doi.org/10.1109/JPROC.2015.2494218">10.1109/JPROC.2015.2494218</a>.</div>
 </div>
 </div>
 </section>
@@ -1143,166 +1221,224 @@ Figure&nbsp;13.1: Illustrative data: the same tool drift seen by the product con
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># What an autonomous lab taught me about metrology {#sec-lab}</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Opening question.** In a laboratory where robots move samples and AI chooses the next experiment, which part of the loop does everything else depend on?</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>**Why it matters.** Autonomous laboratories and fabs share a weakness: every automated decision trusts the measurement it is given. If the measurement drifts, the whole loop drifts with it, faster and more confidently than any human team would. Making measurement trustworthy is the first job of autonomy, not the last.</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## A visit to a self-driving laboratory</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>I recently visited an AI-driven autonomous materials laboratory at a national research institute in Singapore. Such self-driving laboratories bring together artificial intelligence, materials science and high-throughput experimentation <span class="co">[</span><span class="ot">@abolhasani2023sdl</span><span class="co">]</span>. AI models propose the next experiment, automated systems prepare and process the material, instruments characterize it, and the results go straight back into the model. The closed loop turns weeks of trial and error into a continuous, data-driven cycle.</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>Seeing it in person made the idea concrete:</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>an automated guided vehicle moved samples between stations with no one pushing a trolley;</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a robot arm picked up samples and loaded them into instruments;</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>camera coverage across the lab let every step be watched and traced;</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a digital twin of the lab mirrored what was happening on the floor in real time.</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>Each piece has a counterpart in a semiconductor fab. The vehicle is our overhead transport. The robot arm is the wafer handler inside every tool. The cameras are our equipment monitoring and fault detection and classification (FDC). The digital twin is the piece most fabs are still building <span class="co">[</span><span class="ot">@tao2019twin</span><span class="co">]</span>.</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>Walking out, one thought stayed with me. In a closed loop, the measurement is the one thing every other step trusts without question. An autonomous lab is only as good as its metrology. So is a 300 mm fab, where a single geometry tool's numbers feed the manufacturing execution system, statistical process control and the decision to hold or release every lot.</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>*Lesson: an autonomous loop is only as trustworthy as the measurement at its center.*</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## From a lab visit to a fab question</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>That connects directly to my own work: an adaptive process control platform built around geometry analysis for double-sided interferometric wafer metrology. The platform turns wafer thickness, flatness and shape data into decisions: hold or release a lot, check or trust a tool, adjust or leave a process.</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>What does it take for metrology, and the control built on it, to become autonomous: a system that decides what to measure, when to check itself and what an anomaly means, not only one that measures faster? My answer so far has three parts: a physics-correct engine, a trustworthy decision layer, and a digital twin in which both can be tested before anything touches production.</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Start with physics, not with AI</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>Autonomy built on the wrong numbers only automates mistakes faster. The first layer is therefore a deterministic analysis engine:</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>global flatness and shape metrics (GBIR, GFLR, BOW, warp) computed from front- and back-surface maps;</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a power-spectral-density pipeline that splits each wafer into global shape, mid-spatial and nanotopography bands.</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>On a reference dataset from a double-sided geometry tool, the engine reproduced the tool's own GBIR exactly and its flatness metrics to within 0.35 percent <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>. The spectral view added something the scalar metrics hide. The thickness map carried about 17 times less nanotopography-band roughness than either surface, because the shape that front and back share cancels out. Sharp ring peaks in the spectrum turned out to be an instrument signature, not wafer topography. A naive model would have learned them as "process."</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>*Lesson: before an algorithm decides anything, it must know which part of the signal is the wafer and which part is the tool.*</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Keep AI out of the decision loop, and put it where it helps</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>On a production line, a summary that is sometimes creative is worse than none. The production summary is therefore fully rule-based: limit checks, repeatability against the tool's precision specification and robust outlier screening. It is deterministic, auditable and needs no external service.</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>A language model is optional. It may explain results in plain language under one strict guardrail: it never sees or writes a number. It works only with placeholders such as "wafer W3, metric M2, fact F7," and the software fills in the verified values. Any output containing a number that did not come from the engine is rejected, and the rule-based summary is used instead.</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>*Lesson: autonomy does not mean handing judgment to a model; it means placing each kind of intelligence where its failure modes are acceptable.*</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. The digital twin: where autonomy may fail safely</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>In a fab, a twin's most valuable job is to let us rehearse decisions we cannot afford to test live: monitor-wafer frequencies, SPC rules, dispatch policies. I built two levels, both in simulation:</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A tool-and-systems twin.** A virtual geometry tool feeds stand-ins for the execution, SPC, FDC, yield and data-management systems. Faults are injected (an upstream polishing excursion, chuck contamination, calibration drift, light-source degradation) to see which system catches each one.</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A fleet twin.** Several tools share a bay, a stocker and overhead transport. Each tool is modeled station by station: load ports, robot, aligner, measurement chamber. Lots are dispatched, maintenance and alarms happen, and monitor wafers check that the tools stay matched.</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>What makes a twin valuable is that it knows the ground truth. A real fab never knows for certain whether a held lot was truly bad. The twin does, so every hold can be scored as correct or false. That is exactly what is needed to tune an autonomous system.</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: a drift that product SPC cannot see</span></span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>**Values from my own study:** the twin results that a slow calibration drift is invisible to product SPC and reaches about 215 nm before a 24-hour monitor catches it, but only about 36 nm with a 4-hour monitor <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>. The drift rate of 9 nm per hour is derived from them.</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the lot-to-lot thickness variation (1.5 µm), the monitor-wafer repeatability (10 nm), the time of drift onset and the lot schedule. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>A geometry tool measures the thickness of product lots every two hours. Lot-to-lot thickness varies naturally by about 1.5 µm. Just after the monitor wafer at hour 24, the tool's calibration begins to drift at 9 nm per hour. A reference monitor wafer, whose true thickness is known, is measured with a repeatability of 10 nm.</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-drift-hidden</span></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative data: the same tool drift seen by the product control chart (top) and by monitor wafers (bottom). The drift hides inside natural lot-to-lot variation; only the reference wafer sees it."</span></span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">4</span>)</span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>hours <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">96</span>, <span class="fl">2.0</span>)                   <span class="co"># product lot every 2 h</span></span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>onset, rate <span class="op">=</span> <span class="fl">24.1</span>, <span class="fl">0.009</span>                       <span class="co"># h, um per hour (9 nm/h); starts just after a monitor</span></span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> offset(t):</span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.where(t <span class="op">&gt;=</span> onset, (t <span class="op">-</span> onset) <span class="op">*</span> rate, <span class="fl">0.0</span>)</span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>sigma_lot, sigma_mon <span class="op">=</span> <span class="fl">1.5</span>, <span class="fl">0.010</span>               <span class="co"># um</span></span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>product <span class="op">=</span> <span class="fl">775.0</span> <span class="op">+</span> rng.normal(<span class="dv">0</span>, sigma_lot, hours.size) <span class="op">+</span> offset(hours)</span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>ucl, lcl <span class="op">=</span> <span class="fl">775.0</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> sigma_lot, <span class="fl">775.0</span> <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> sigma_lot</span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> monitor_detect(interval):</span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    times <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">96</span> <span class="op">+</span> interval, interval)</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    reading <span class="op">=</span> offset(times) <span class="op">+</span> rng.normal(<span class="dv">0</span>, sigma_mon, times.size)</span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    hit <span class="op">=</span> np.flatnonzero((times <span class="op">&gt;</span> onset) <span class="op">&amp;</span> (reading <span class="op">&gt;</span> <span class="dv">3</span> <span class="op">*</span> sigma_mon))</span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> times, reading, (times[hit[<span class="dv">0</span>]] <span class="cf">if</span> hit.size <span class="cf">else</span> <span class="va">None</span>)</span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>t24, r24, d24 <span class="op">=</span> monitor_detect(<span class="fl">24.0</span>)</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>t4, r4, d4 <span class="op">=</span> monitor_detect(<span class="fl">4.0</span>)</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">6.4</span>, <span class="dv">5</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(hours, product, <span class="st">"o-"</span>, ms<span class="op">=</span><span class="dv">3</span>, lw<span class="op">=</span><span class="fl">0.8</span>, color<span class="op">=</span><span class="st">"#1f3b63"</span>, label<span class="op">=</span><span class="st">"product lots"</span>)</span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axhline(ucl, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"product control limits"</span>)</span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axhline(lcl, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axvline(onset, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Thickness (µm)"</span>)</span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(t4, r4 <span class="op">*</span> <span class="fl">1e3</span>, <span class="st">"s-"</span>, ms<span class="op">=</span><span class="dv">3</span>, lw<span class="op">=</span><span class="fl">0.8</span>, color<span class="op">=</span><span class="st">"#0e9488"</span>, label<span class="op">=</span><span class="st">"monitor wafer every 4 h"</span>)</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(t24, r24 <span class="op">*</span> <span class="fl">1e3</span>, <span class="st">"D"</span>, ms<span class="op">=</span><span class="dv">6</span>, color<span class="op">=</span><span class="st">"#c0392b"</span>, label<span class="op">=</span><span class="st">"monitor wafer every 24 h"</span>)</span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].axhline(<span class="dv">3</span> <span class="op">*</span> sigma_mon <span class="op">*</span> <span class="fl">1e3</span>, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"monitor alarm limit"</span>)</span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].axvline(onset, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">"Monitor reading offset (nm)"</span>)</span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Hour"</span>)</span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>alarms <span class="op">=</span> np.flatnonzero((product <span class="op">&gt;</span> ucl) <span class="op">|</span> (product <span class="op">&lt;</span> lcl))</span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Product chart alarms after drift onset: </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(hours[alarms] <span class="op">&gt;</span> onset)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, d <span class="kw">in</span> [(<span class="st">"24 h monitor"</span>, d24), (<span class="st">"4 h monitor"</span>, d4)]:</span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: drift detected at hour </span><span class="sc">{</span>d<span class="sc">:.0f}</span><span class="ss">, offset </span><span class="sc">{</span><span class="bu">float</span>(offset(d))<span class="op">*</span><span class="fl">1e3</span><span class="sc">:.0f}</span><span class="ss"> nm"</span>)</span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>The product chart stays quiet. The drift is real, but it is small compared with the natural variation between lots, so it hides in plain sight. Only the reference wafer, whose true value is known, reveals it. The longer the monitor interval, the further the drift has gone before anyone knows, and every lot measured in between carries the error into SPC, disposition and, possibly, a customer's incoming inspection.</span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>The twin found a second effect. With a chuck contamination fault, every reading is slightly high, so product SPC starts holding perfectly good lots until the next monitor wafer reveals that the tool, not the process, is at fault. Monitoring more often cuts these false holds but costs tool time. That is a trade-off a twin can quantify, so nobody has to guess (@sec-first-decision).</span>
-<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>*Lesson: a tool drift is invisible to product data; only a known reference can see it.*</span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>Whenever a tool and the product data disagreed, the monitor wafer was the referee I trusted most.</span>
-<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="fu">## Towards autonomous metrology and process control</span></span>
-<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>A self-driving laboratory shows what a closed loop looks like when every piece works together. For metrology in a fab, I see a practical path in four steps:</span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Physics-correct measurement:** a deterministic engine with traceable results.</span>
-<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Trustworthy interpretation:** rule-based decisions in production; AI that explains but cannot invent.</span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**A twin calibrated to the real fleet:** station timings from tool logs, noise from gauge studies, faults from history.</span>
-<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Closed-loop policies proven in the twin first:** adaptive monitor frequency, tool-versus-process diagnosis, matching-aware dispatch, with engineers approving each step into production (@sec-decision-authority).</span>
-<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>None of this replaces the metrology engineer. It changes the job from reacting to alarms to designing the policies the system follows, and verifying them in a twin before they reach the fab.</span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
-<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Treat measurement as the foundation of autonomy,** and invest in it first.</span>
-<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Separate tool signal from wafer signal** before any model learns from the data.</span>
-<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep production decisions deterministic and auditable;** let language models explain, never supply numbers.</span>
-<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep reference wafers and correlated equipment signals** as the only reliable view of tool health.</span>
-<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Use a twin with known ground truth** to score holds, tune monitoring and rehearse policies.</span>
-<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
-<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>An autonomous loop is only as trustworthy as its measurement.</span>
-<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Know which part of the signal is the wafer and which is the tool.</span>
-<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Place each kind of intelligence where its failure modes are acceptable.</span>
-<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A tool drift is invisible to product data; only a known reference can see it.</span>
-<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
-<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, reduce the lot-to-lot variation from 1.5 µm to 0.1 µm. When does the product chart start to see the drift? What does this tell you about which processes can rely on product SPC for tool health?</span>
-<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Change the monitor interval to 8 hours and to 12 hours. Plot the drift size at detection against the interval and compare it with the cost of the extra monitor wafers.</span>
-<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Design an experiment that tells a tool fault from a process change using only product wafers and one reference wafer.</span>
-<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain why a thickness map can contain far less short-wavelength roughness than either surface map of the same wafer.</span>
-<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>(Discussion) What would you allow an autonomous metrology system to decide on its own, and what should always stay with an engineer?</span>
-<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># What an autonomous lab taught me about metrology {#sec-lab}</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Opening question.** In a laboratory where robots move samples and AI chooses the next experiment, which part of the loop does everything else depend on?</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>**Why it matters.** Autonomous laboratories and fabs share a weakness: every automated decision trusts the measurement it is given. If the measurement drifts, the whole loop drifts with it, faster and more confidently than any human team would. Making measurement trustworthy is the first job of autonomy, not the last.</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## A visit to a self-driving laboratory</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>I recently visited an AI-driven autonomous materials laboratory at a national research institute in Singapore. Such self-driving laboratories bring together artificial intelligence, materials science and high-throughput experimentation <span class="co">[</span><span class="ot">@abolhasani2023sdl</span><span class="co">]</span>. AI models propose the next experiment, automated systems prepare and process the material, instruments characterize it, and the results go straight back into the model. The closed loop turns weeks of trial and error into a continuous, data-driven cycle.</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>Seeing it in person made the idea concrete:</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>an automated guided vehicle moved samples between stations with no one pushing a trolley;</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a robot arm picked up samples and loaded them into instruments;</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>camera coverage across the lab let every step be watched and traced;</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a digital twin of the lab mirrored what was happening on the floor in real time.</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>Each piece has a counterpart in a semiconductor fab. The vehicle is our overhead transport. The robot arm is the wafer handler inside every tool. The cameras are our equipment monitoring and fault detection and classification (FDC). The digital twin is the piece most fabs are still building <span class="co">[</span><span class="ot">@tao2019twin</span><span class="co">]</span>.</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>Walking out, one thought stayed with me. In a closed loop, the measurement is the one thing every other step trusts without question. An autonomous lab is only as good as its metrology. So is a 300 mm fab, where a single geometry tool's numbers feed the manufacturing execution system, statistical process control and the decision to hold or release every lot.</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>*Lesson: an autonomous loop is only as trustworthy as the measurement at its center.*</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## From a lab visit to a fab question</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>That connects directly to my own work: an adaptive process control platform built around geometry analysis for double-sided interferometric wafer metrology. The platform turns wafer thickness, flatness and shape data into decisions: hold or release a lot, check or trust a tool, adjust or leave a process.</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>What does it take for metrology, and the control built on it, to become autonomous: a system that decides what to measure, when to check itself and what an anomaly means, not only one that measures faster? My answer so far has three parts: a physics-correct engine, a trustworthy decision layer, and a digital twin in which both can be tested before anything touches production.</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Start with physics, not with AI</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>Autonomy built on the wrong numbers only automates mistakes faster. The first layer is therefore a deterministic analysis engine:</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>global flatness and shape metrics (GBIR, GFLR, BOW, warp) computed from front- and back-surface maps;</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>a power-spectral-density pipeline that splits each wafer into global shape, mid-spatial and nanotopography bands.</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>On a reference dataset from a double-sided geometry tool, the engine reproduced the tool's own GBIR exactly and its flatness metrics to within 0.35 percent <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>. The spectral view added something the scalar metrics hide. The thickness map carried about 17 times less nanotopography-band roughness than either surface, because the shape that front and back share cancels out. Sharp ring peaks in the spectrum turned out to be an instrument signature, not wafer topography. A naive model would have learned them as "process."</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>*Lesson: before an algorithm decides anything, it must know which part of the signal is the wafer and which part is the tool.*</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Keep AI out of the decision loop, and put it where it helps</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>On a production line, a summary that is sometimes creative is worse than none. The production summary is therefore fully rule-based: limit checks, repeatability against the tool's precision specification and robust outlier screening. It is deterministic, auditable and needs no external service.</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>A language model is optional. It may explain results in plain language under one strict guardrail: it never sees or writes a number. It works only with placeholders such as "wafer W3, metric M2, fact F7," and the software fills in the verified values. Any output containing a number that did not come from the engine is rejected, and the rule-based summary is used instead.</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>*Lesson: autonomy does not mean handing judgment to a model; it means placing each kind of intelligence where its failure modes are acceptable.*</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. The digital twin: where autonomy may fail safely</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>In a fab, a twin's most valuable job is to let us rehearse decisions we cannot afford to test live: monitor-wafer frequencies, SPC rules, dispatch policies. I built two levels, both in simulation:</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A tool-and-systems twin.** A virtual geometry tool feeds stand-ins for the execution, SPC, FDC, yield and data-management systems. Faults are injected (an upstream polishing excursion, chuck contamination, calibration drift, light-source degradation) to see which system catches each one.</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A fleet twin.** Several tools share a bay, a stocker and overhead transport. Each tool is modeled station by station: load ports, robot, aligner, measurement chamber. Lots are dispatched, maintenance and alarms happen, and monitor wafers check that the tools stay matched.</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>What makes a twin valuable is that it knows the ground truth. A real fab never knows for certain whether a held lot was truly bad. The twin does, so every hold can be scored as correct or false. That is exactly what is needed to tune an autonomous system.</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example: a drift that product SPC cannot see</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="About the numbers"}</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>**Values from my own study:** the twin results that a slow calibration drift is invisible to product SPC and reaches about 215 nm before a 24-hour monitor catches it, but only about 36 nm with a 4-hour monitor <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>. The drift rate of 9 nm per hour is derived from them.</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>**Illustrative values:** the lot-to-lot thickness variation (1.5 µm), the monitor-wafer repeatability (10 nm), the time of drift onset and the lot schedule. They are chosen for demonstration and a clear understanding of the method; they are not experimental results.</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>A geometry tool measures the thickness of product lots every two hours. Lot-to-lot thickness varies naturally by about 1.5 µm. Just after the monitor wafer at hour 24, the tool's calibration begins to drift at 9 nm per hour. A reference monitor wafer, whose true thickness is known, is measured with a repeatability of 10 nm.</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-drift-hidden</span></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative data: the same tool drift seen by the product control chart (top) and by monitor wafers (bottom). The drift hides inside natural lot-to-lot variation; only the reference wafer sees it."</span></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">4</span>)</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>hours <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">96</span>, <span class="fl">2.0</span>)                   <span class="co"># product lot every 2 h</span></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>onset, rate <span class="op">=</span> <span class="fl">24.1</span>, <span class="fl">0.009</span>                       <span class="co"># h, um per hour (9 nm/h); starts just after a monitor</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> offset(t):</span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.where(t <span class="op">&gt;=</span> onset, (t <span class="op">-</span> onset) <span class="op">*</span> rate, <span class="fl">0.0</span>)</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>sigma_lot, sigma_mon <span class="op">=</span> <span class="fl">1.5</span>, <span class="fl">0.010</span>               <span class="co"># um</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>product <span class="op">=</span> <span class="fl">775.0</span> <span class="op">+</span> rng.normal(<span class="dv">0</span>, sigma_lot, hours.size) <span class="op">+</span> offset(hours)</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>ucl, lcl <span class="op">=</span> <span class="fl">775.0</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> sigma_lot, <span class="fl">775.0</span> <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> sigma_lot</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> monitor_detect(interval):</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>    times <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">96</span> <span class="op">+</span> interval, interval)</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>    reading <span class="op">=</span> offset(times) <span class="op">+</span> rng.normal(<span class="dv">0</span>, sigma_mon, times.size)</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>    hit <span class="op">=</span> np.flatnonzero((times <span class="op">&gt;</span> onset) <span class="op">&amp;</span> (reading <span class="op">&gt;</span> <span class="dv">3</span> <span class="op">*</span> sigma_mon))</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> times, reading, (times[hit[<span class="dv">0</span>]] <span class="cf">if</span> hit.size <span class="cf">else</span> <span class="va">None</span>)</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>t24, r24, d24 <span class="op">=</span> monitor_detect(<span class="fl">24.0</span>)</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>t4, r4, d4 <span class="op">=</span> monitor_detect(<span class="fl">4.0</span>)</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">6.4</span>, <span class="dv">5</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(hours, product, <span class="st">"o-"</span>, ms<span class="op">=</span><span class="dv">3</span>, lw<span class="op">=</span><span class="fl">0.8</span>, color<span class="op">=</span><span class="st">"#1f3b63"</span>, label<span class="op">=</span><span class="st">"product lots"</span>)</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axhline(ucl, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"product control limits"</span>)</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axhline(lcl, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].axvline(onset, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Thickness (µm)"</span>)</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(t4, r4 <span class="op">*</span> <span class="fl">1e3</span>, <span class="st">"s-"</span>, ms<span class="op">=</span><span class="dv">3</span>, lw<span class="op">=</span><span class="fl">0.8</span>, color<span class="op">=</span><span class="st">"#0e9488"</span>, label<span class="op">=</span><span class="st">"monitor wafer every 4 h"</span>)</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(t24, r24 <span class="op">*</span> <span class="fl">1e3</span>, <span class="st">"D"</span>, ms<span class="op">=</span><span class="dv">6</span>, color<span class="op">=</span><span class="st">"#c0392b"</span>, label<span class="op">=</span><span class="st">"monitor wafer every 24 h"</span>)</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].axhline(<span class="dv">3</span> <span class="op">*</span> sigma_mon <span class="op">*</span> <span class="fl">1e3</span>, color<span class="op">=</span><span class="st">"#e08a00"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"monitor alarm limit"</span>)</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].axvline(onset, color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">"Monitor reading offset (nm)"</span>)</span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Hour"</span>)</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>alarms <span class="op">=</span> np.flatnonzero((product <span class="op">&gt;</span> ucl) <span class="op">|</span> (product <span class="op">&lt;</span> lcl))</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Product chart alarms after drift onset: </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(hours[alarms] <span class="op">&gt;</span> onset)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, d <span class="kw">in</span> [(<span class="st">"24 h monitor"</span>, d24), (<span class="st">"4 h monitor"</span>, d4)]:</span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: drift detected at hour </span><span class="sc">{</span>d<span class="sc">:.0f}</span><span class="ss">, offset </span><span class="sc">{</span><span class="bu">float</span>(offset(d))<span class="op">*</span><span class="fl">1e3</span><span class="sc">:.0f}</span><span class="ss"> nm"</span>)</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>The product chart stays quiet. The drift is real, but it is small compared with the natural variation between lots, so it hides in plain sight. Only the reference wafer, whose true value is known, reveals it. The longer the monitor interval, the further the drift has gone before anyone knows, and every lot measured in between carries the error into SPC, disposition and, possibly, a customer's incoming inspection.</span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>The twin found a second effect. With a chuck contamination fault, every reading is slightly high, so product SPC starts holding perfectly good lots until the next monitor wafer reveals that the tool, not the process, is at fault. Monitoring more often cuts these false holds but costs tool time. That is a trade-off a twin can quantify, so nobody has to guess (@sec-first-decision).</span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>*Lesson: a tool drift is invisible to product data; only a known reference can see it.*</span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>Whenever a tool and the product data disagreed, the monitor wafer was the referee I trusted most.</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a><span class="fu">## How the loop chooses its next experiment</span></span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>A self-driving laboratory saves time because it does not test a grid of recipes. After each result it decides which experiment is most worth running next. The usual method is Bayesian optimization <span class="co">[</span><span class="ot">@shahriari2016bo</span><span class="co">]</span>. A surrogate model, often a Gaussian process, predicts the result for every untested setting *and* how unsure it is. An acquisition rule then picks the next setting, trading off two aims: exploit a region that already looks good, or explore a region the model knows little about.</span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>The measurement sits at the center of this loop. The surrogate is fitted to measured results, so measurement noise must be in the model. If it is set too small, the optimizer chases noise and declares a lucky reading the optimum. If it is set too large, it never trusts anything it sees.</span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bo</span></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Illustrative data: Bayesian optimization of one recipe setting. After 8 measured experiments, the Gaussian process (line and band) has located the narrow optimum; a grid of 8 experiments steps over it and settles on the smaller, broader peak."</span></span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="kw">lambda</span> x: np.exp(<span class="op">-</span>(x <span class="op">-</span> <span class="fl">0.64</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="fl">0.004</span>) <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> np.exp(<span class="op">-</span>(x <span class="op">-</span> <span class="fl">0.25</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="fl">0.03</span>)  <span class="co"># true response (illustrative)</span></span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> <span class="fl">0.03</span>                                                    <span class="co"># measurement noise, known from a gauge study</span></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gp(xtr, ytr, xq, ell<span class="op">=</span><span class="fl">0.06</span>, sn<span class="op">=</span>noise):</span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="kw">lambda</span> a, b: np.exp(<span class="op">-</span>(a[:, <span class="va">None</span>] <span class="op">-</span> b[<span class="va">None</span>, :]) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> ell <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> k(xtr, xtr) <span class="op">+</span> sn <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> np.eye(<span class="bu">len</span>(xtr))</span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>    Ks <span class="op">=</span> k(xq, xtr)</span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>    mean <span class="op">=</span> Ks <span class="op">@</span> np.linalg.solve(K, ytr)</span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>    var <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> np.einsum(<span class="st">"ij,ji-&gt;i"</span>, Ks, np.linalg.solve(K, Ks.T))</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mean, np.sqrt(np.clip(var, <span class="fl">1e-12</span>, <span class="va">None</span>))</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>xq <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">401</span>)</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>x_bo <span class="op">=</span> np.array([<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>])                                <span class="co"># three starting experiments</span></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>y_bo <span class="op">=</span> f(x_bo) <span class="op">+</span> rng.normal(<span class="dv">0</span>, noise, <span class="dv">3</span>)</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):                                              <span class="co"># five chosen experiments</span></span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>    mean, sd <span class="op">=</span> gp(x_bo, y_bo, xq)</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>    x_next <span class="op">=</span> xq[np.argmax(mean <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> sd)]                     <span class="co"># upper confidence bound rule</span></span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>    x_bo <span class="op">=</span> np.append(x_bo, x_next)</span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>    y_bo <span class="op">=</span> np.append(y_bo, f(x_next) <span class="op">+</span> rng.normal(<span class="dv">0</span>, noise))</span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a>x_grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">8</span>)</span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>y_grid <span class="op">=</span> f(x_grid) <span class="op">+</span> rng.normal(<span class="dv">0</span>, noise, <span class="dv">8</span>)</span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a>mean, sd <span class="op">=</span> gp(x_bo, y_bo, xq)</span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.4</span>))</span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a>ax.plot(xq, f(xq), color<span class="op">=</span><span class="st">"#888888"</span>, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"True response (unknown)"</span>)</span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>ax.plot(xq, mean, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, lw<span class="op">=</span><span class="fl">1.2</span>, label<span class="op">=</span><span class="st">"GP prediction"</span>)</span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a>ax.fill_between(xq, mean <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> sd, mean <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> sd, color<span class="op">=</span><span class="st">"#1d6fd8"</span>, alpha<span class="op">=</span><span class="fl">0.15</span>)</span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a>ax.scatter(x_bo, y_bo, color<span class="op">=</span><span class="st">"#0e9488"</span>, zorder<span class="op">=</span><span class="dv">3</span>, s<span class="op">=</span><span class="dv">22</span>, label<span class="op">=</span><span class="st">"Chosen experiments (8)"</span>)</span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a>ax.scatter(x_grid, y_grid, color<span class="op">=</span><span class="st">"#e08a00"</span>, marker<span class="op">=</span><span class="st">"x"</span>, zorder<span class="op">=</span><span class="dv">3</span>, s<span class="op">=</span><span class="dv">26</span>, label<span class="op">=</span><span class="st">"Grid experiments (8)"</span>)</span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Recipe setting (normalized)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"Result (a.u.)"</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="fl">0.6</span>, <span class="fl">1.7</span>)</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="fl">7.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best setting found, chosen experiments: </span><span class="sc">{</span>x_bo[np.argmax(y_bo)]<span class="sc">:.2f}</span><span class="ss">; grid: </span><span class="sc">{</span>x_grid[np.argmax(y_grid)]<span class="sc">:.2f}</span><span class="ss">; true optimum: 0.64"</span>)</span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a>Two things carry over from the lab to the fab. The optimizer is only as good as the noise it assumes, so the gauge study (@sec-uncertainty) is an input to the algorithm, not paperwork. And in production, the acquisition rule must respect limits the lab can ignore: settings that risk scrap or tool damage are excluded before the optimizer ever sees them, and each chosen experiment is approved like any other split (@sec-decision-authority).</span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a>*Lesson: a self-driving loop is an optimizer around a measurement; give it the measurement's true noise and the fab's hard limits.*</span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Towards autonomous metrology and process control</span></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a>A self-driving laboratory shows what a closed loop looks like when every piece works together. For metrology in a fab, I see a practical path in four steps:</span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Physics-correct measurement:** a deterministic engine with traceable results.</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Trustworthy interpretation:** rule-based decisions in production; AI that explains but cannot invent.</span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**A twin calibrated to the real fleet:** station timings from tool logs, noise from gauge studies, faults from history.</span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Closed-loop policies proven in the twin first:** adaptive monitor frequency, tool-versus-process diagnosis, matching-aware dispatch, with engineers approving each step into production (@sec-decision-authority).</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>None of this replaces the metrology engineer. It changes the job from reacting to alarms to designing the policies the system follows, and verifying them in a twin before they reach the fab.</span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for an AI-native fab</span></span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Treat measurement as the foundation of autonomy,** and invest in it first.</span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Separate tool signal from wafer signal** before any model learns from the data.</span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep production decisions deterministic and auditable;** let language models explain, never supply numbers.</span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Keep reference wafers and correlated equipment signals** as the only reliable view of tool health.</span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Use a twin with known ground truth** to score holds, tune monitoring and rehearse policies.</span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Give any optimizer the measured noise and the hard limits** before it chooses experiments.</span>
+<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons</span></span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>An autonomous loop is only as trustworthy as its measurement.</span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Know which part of the signal is the wafer and which is the tool.</span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Place each kind of intelligence where its failure modes are acceptable.</span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A tool drift is invisible to product data; only a known reference can see it.</span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A self-driving loop is an optimizer around a measurement.</span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a><span class="fu">## For the classroom</span></span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a>**Exercises**</span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>In the worked example, reduce the lot-to-lot variation from 1.5 µm to 0.1 µm. When does the product chart start to see the drift? What does this tell you about which processes can rely on product SPC for tool health?</span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Change the monitor interval to 8 hours and to 12 hours. Plot the drift size at detection against the interval and compare it with the cost of the extra monitor wafers.</span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Design an experiment that tells a tool fault from a process change using only product wafers and one reference wafer.</span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Explain why a thickness map can contain far less short-wavelength roughness than either surface map of the same wafer.</span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>In the Bayesian optimization example, set the assumed noise to 0.001 while the real noise stays 0.03, then to 0.3. How does the choice of experiments change, and which setting is declared best?</span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>(Discussion) What would you allow an autonomous metrology system to decide on its own, and what should always stay with an engineer?</span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a>**Further reading**</span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a>For Bayesian optimization, see the review by Shahriari et al. <span class="co">[</span><span class="ot">@shahriari2016bo</span><span class="co">]</span>; for self-driving laboratories, Abolhasani and Kumacheva <span class="co">[</span><span class="ot">@abolhasani2023sdl</span><span class="co">]</span>.</span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a>*This chapter expands an edition of* AI-Native Manufacturing Notes <span class="co">[</span><span class="ot">@hu2026lab</span><span class="co">]</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
