@@ -351,10 +351,65 @@
     "href": "chapters/appendix-glossary.html",
     "title": "附录 A — 术语表（中文 / English）",
     "section": "",
-    "text": "本表是中文版的术语基准。正文中术语首次出现时附英文，之后只用中文；晶圆参数名称保留英文。\n\n\n\n\n\n\n\n\n中文\nEnglish\n简要定义\n\n\n\n\n体微缺陷\nBulk micro defect (BMD)\n晶圆内部的氧沉淀，可吸除金属沾污\n\n\n洁净区\nDenuded zone\n晶圆表面附近无沉淀的区域，器件在此制作\n\n\n外延\nEpitaxy (epi)\n在晶圆上生长一层薄的单晶层\n\n\n混合键合\nHybrid bonding\n晶圆或芯片之间铜对铜与介质的直接键合\n\n\n激光散射层析\nLaser scattering tomography (LST)\n利用散射光无损统计晶圆内部缺陷的方法\n\n\n量测\nMetrology\n对晶圆和工艺特性的测量\n\n\n择优腐蚀\nPreferential etching\n使晶体缺陷显现为蚀坑的化学腐蚀\n\n\n滑移\nSlip\n晶体在热应力或机械应力下的塑性变形\n\n\n临界分切应力\nCritical resolved shear stress (CRSS)\n位错开始滑移时的切应力\n\n\n虚拟量测\nVirtual metrology\n用工艺数据预测量测结果，而非实际测量\n\n\n翘曲 / 弯曲度\nWarpage / BOW\n晶圆或衬底的面外变形；参数名保留 BOW\n\n\n统计过程控制\nStatistical process control (SPC)\n用统计方法监控过程是否处于受控状态\n\n\n制造执行系统\nManufacturing execution system (MES)\n记录和管理生产批次与流程的系统\n\n\n批次间控制\nRun-to-run (R2R) control\n根据上一批次的量测结果调整下一批次的工艺参数\n\n\n量测系统分析 / 量具重复性与再现性\nMeasurement system analysis (MSA) / Gauge R&R\n评估量测误差中重复性与再现性所占比例的方法\n\n\n不确定度\nMeasurement uncertainty\n表征可合理赋予被测量的值的分散性的参数\n\n\n决策权\nDecision authority\nAI 可在何种范围内建议、执行或自主行动\n\n\n数字孪生\nDigital twin\n反映实际工艺或设备行为的计算模型\n\n\n监控片\nMonitor wafer\n定期运行、用于监控设备状态的测试晶圆\n\n\n不合格品报告\nNonconformance report (NCR)\n记录不符合要求的产品及其处置的报告\n\n\n纠正与预防措施\nCorrective and preventive action (CAPA)\n消除问题根因并防止再发生的措施\n\n\n物理信息驱动的自主半导体制造\nPhysics-informed autonomous semiconductor manufacturing (PIASM)\n本书第 18 章讨论的概念",
+    "text": "本表是中文版的术语基准。正文中术语首次出现时附英文，之后只用中文；晶圆参数名称保留英文。\n\n\n\n\n\n\n\n\n中文\nEnglish\n简要定义\n\n\n\n\n体微缺陷\nBulk micro defect (BMD)\n晶圆内部的氧沉淀，可吸除金属沾污\n\n\n洁净区\nDenuded zone\n晶圆表面附近无沉淀的区域，器件在此制作\n\n\n外延\nEpitaxy (epi)\n在晶圆上生长一层薄的单晶层\n\n\n混合键合\nHybrid bonding\n晶圆或芯片之间铜对铜与介质的直接键合\n\n\n激光散射层析\nLaser scattering tomography (LST)\n利用散射光无损统计晶圆内部缺陷的方法\n\n\n量测\nMetrology\n对晶圆和工艺特性的测量\n\n\n择优腐蚀\nPreferential etching\n使晶体缺陷显现为蚀坑的化学腐蚀\n\n\n滑移\nSlip\n晶体在热应力或机械应力下的塑性变形\n\n\n临界分切应力\nCritical resolved shear stress (CRSS)\n位错开始滑移时的切应力\n\n\n虚拟量测\nVirtual metrology\n用工艺数据预测量测结果，而非实际测量\n\n\n翘曲 / 弯曲度\nWarpage / BOW\n晶圆或衬底的面外变形；参数名保留 BOW\n\n\n统计过程控制\nStatistical process control (SPC)\n用统计方法监控过程是否处于受控状态\n\n\n制造执行系统\nManufacturing execution system (MES)\n记录和管理生产批次与流程的系统\n\n\n批次间控制\nRun-to-run (R2R) control\n根据上一批次的量测结果调整下一批次的工艺参数\n\n\n量测系统分析 / 量具重复性与再现性\nMeasurement system analysis (MSA) / Gauge R&R\n评估量测误差中重复性与再现性所占比例的方法\n\n\n不确定度\nMeasurement uncertainty\n表征可合理赋予被测量的值的分散性的参数\n\n\n决策权\nDecision authority\nAI 可在何种范围内建议、执行或自主行动\n\n\n数字孪生\nDigital twin\n反映实际工艺或设备行为的计算模型\n\n\n监控片\nMonitor wafer\n定期运行、用于监控设备状态的测试晶圆\n\n\n不合格品报告\nNonconformance report (NCR)\n记录不符合要求的产品及其处置的报告\n\n\n纠正与预防措施\nCorrective and preventive action (CAPA)\n消除问题根因并防止再发生的措施\n\n\n故障检测与分类\nFault detection and classification (FDC)\n利用设备传感器数据发现并归类工艺或设备异常\n\n\n主成分分析\nPrincipal component analysis (PCA)\n找出多个变量通常共同变化的少数方向\n\n\n平方预测误差\nSquared prediction error (SPE, Q)\n衡量一次运行偏离正常变化方向的程度\n\n\n迁移学习 / 负迁移\nTransfer learning / Negative transfer\n复用其他设备或历史数据训练的模型；物理关系已改变时反而有害\n\n\n贝叶斯优化\nBayesian optimization\n用代理模型及其不确定度选择下一次最值得做的实验\n\n\n物理信息驱动的自主半导体制造\nPhysics-informed autonomous semiconductor manufacturing (PIASM)\n本书第 18 章讨论的概念",
     "crumbs": [
       "附录",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>术语表（中文 / English）</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-instructors.html",
+    "href": "chapters/appendix-instructors.html",
+    "title": "附录 B — 致授课教师",
+    "section": "",
+    "text": "B.1 14 周课程安排\n本书可以作为“AI 在半导体制造中的应用”一学期课程的主教材，也可以作为机器学习方法课程的配套读物。本书把物理、量测和决策归属放在首位，只在制造问题需要时才讲解方法。需要深入学习某种方法的学生，可搭配一本方法类教材（见本附录末尾）。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>致授课教师</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-instructors.html#周课程安排",
+    "href": "chapters/appendix-instructors.html#周课程安排",
+    "title": "附录 B — 致授课教师",
+    "section": "",
+    "text": "周次\n章节\n核心思想\n练习的方法\n\n\n\n\n1\n章节 1、章节 2\n工厂中的 AI 为什么需要物理；晶圆是起点\n基于物理的特征\n\n\n2\n章节 3、章节 5\n量测是事实的来源\n量具研究、不确定度传递\n\n\n3\n章节 4\n标签取决于测量方法\n测量方法之间的桥接；合成数据的检验\n\n\n4\n章节 7\n从 SPC 到批次间控制\nEWMA 控制与稳定性\n\n\n5\n章节 7\n隐藏在传感器关系中的故障\nPCA、Hotelling T²、SPE\n\n\n6\n章节 9\n让 AI 决定何时测量\n基于风险的抽样\n\n\n7\n章节 10\n自适应抽样与虚拟量测\n回归、跨腔室迁移\n\n\n8\n\n项目开题\n\n\n\n9\n章节 6、章节 8\n从预测到决策；谁可以采取行动\n考虑不确定度的决策规则\n\n\n10\n章节 11\n以物理为先的实例\n物理与数据混合模型\n\n\n11\n章节 12、章节 14\n几何形貌与检测\n图像与晶圆图分类\n\n\n12\n章节 13\n自主闭环\n贝叶斯优化\n\n\n13\n章节 15、章节 16、章节 17\nAI 原生组织；测试 AI 工具\n评估设计\n\n\n14\n章节 18\n物理信息驱动的自主制造\n项目答辩",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>致授课教师</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-instructors.html#用于练习和项目的公开数据集",
+    "href": "chapters/appendix-instructors.html#用于练习和项目的公开数据集",
+    "title": "附录 B — 致授课教师",
+    "section": "B.2 用于练习和项目的公开数据集",
+    "text": "B.2 用于练习和项目的公开数据集\n书中实例使用虚构数据，以便每种规律都清晰可见，每个数字都可以修改。如果项目需要真实数据，有两个常用的公开半导体数据集：\n\nWM-811K： 约 81.1 万张晶圆图（wafer map），其中一部分标注了失效图案，如中心型、边缘环、划痕和环形 [1]。适合 章节 14 中的分类练习和 章节 4 中的标签问题。它的类别不平衡本身就是一课。\nSECOM： 一条半导体产线的工艺传感器数据，带有合格/不合格结果，并有大量缺失值 [2]。适合 章节 7 中的多变量故障检测和 章节 5 中的不确定度问题。\n\n学生使用真实数据时，请要求他们说明每个标签是用什么方法测得的，以及关于它还有哪些未知。这个问题贯穿全书。",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>致授课教师</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-instructors.html#考核建议",
+    "href": "chapters/appendix-instructors.html#考核建议",
+    "title": "附录 B — 致授课教师",
+    "section": "B.3 考核建议",
+    "text": "B.3 考核建议\n\n练习： 每章“课堂练习”部分的习题，要求修改代码，并用物理语言解释结果。\n策略卡： 学生自选一个模型，按 章节 10 中的一页策略卡格式填写：所做的决策、依据的物理、验证范围、安全默认值、重新验证的触发条件、负责人。\n项目： 在公开数据集或学生自建的虚构工艺上建立模型，评判标准是它是否值得信赖，而不只是是否准确。它是否在未见过的数据上测试过？是否报告不确定度？是否说明了不应在哪些场合使用？",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>致授课教师</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/appendix-instructors.html#本书留给其他教材的方法",
+    "href": "chapters/appendix-instructors.html#本书留给其他教材的方法",
+    "title": "附录 B — 致授课教师",
+    "section": "B.4 本书留给其他教材的方法",
+    "text": "B.4 本书留给其他教材的方法\n有些方法在本书中只是简要提及，因为本书关注的是何时可以信任它们，而不是它们的内部原理：\n\n深度学习与生成模型 [3]；\n用于控制的强化学习 [4]；\n深入的统计过程控制与实验设计 [5], [6]。\n\n\n\n\n\n\n\n[1] M.-J. Wu, J.-S. R. Jang, and J.-L. Chen, “Wafer map failure pattern recognition and similarity ranking for large-scale data sets,” IEEE Transactions on Semiconductor Manufacturing, vol. 28, no. 1, pp. 1–12, 2015, doi: 10.1109/TSM.2014.2364237.\n\n\n[2] M. McCann and A. Johnston, “SECOM.” UCI Machine Learning Repository, 2008. doi: 10.24432/C54305.\n\n\n[3] I. Goodfellow, Y. Bengio, and A. Courville, Deep learning. Cambridge, MA: MIT Press, 2016.\n\n\n[4] R. S. Sutton and A. G. Barto, Reinforcement learning: An introduction, 2nd ed. Cambridge, MA: MIT Press, 2018.\n\n\n[5] D. C. Montgomery, Introduction to Statistical Quality Control, 8th ed. Hoboken, NJ, USA: Wiley, 2019.\n\n\n[6] D. C. Montgomery, Design and Analysis of Experiments, 9th ed. Hoboken, NJ, USA: Wiley, 2017.",
+    "crumbs": [
+      "附录",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>致授课教师</span>"
     ]
   }
 ]
