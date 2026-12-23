@@ -25,4 +25,9 @@
 | 监控片 | Monitor wafer | 定期运行、用于监控设备状态的测试晶圆 |
 | 不合格品报告 | Nonconformance report (NCR) | 记录不符合要求的产品及其处置的报告 |
 | 纠正与预防措施 | Corrective and preventive action (CAPA) | 消除问题根因并防止再发生的措施 |
+| 故障检测与分类 | Fault detection and classification (FDC) | 利用设备传感器数据发现并归类工艺或设备异常 |
+| 主成分分析 | Principal component analysis (PCA) | 找出多个变量通常共同变化的少数方向 |
+| 平方预测误差 | Squared prediction error (SPE, Q) | 衡量一次运行偏离正常变化方向的程度 |
+| 迁移学习 / 负迁移 | Transfer learning / Negative transfer | 复用其他设备或历史数据训练的模型；物理关系已改变时反而有害 |
+| 贝叶斯优化 | Bayesian optimization | 用代理模型及其不确定度选择下一次最值得做的实验 |
 | 物理信息驱动的自主半导体制造 | Physics-informed autonomous semiconductor manufacturing (PIASM) | 本书第 18 章讨论的概念 |
