@@ -123,7 +123,9 @@ This is why I spent part of the past few years on a SEMI guide for measuring BMD
 
 I learned this matching laser scattering tomography tools: two instruments looking at the same wafers reported different BMD densities until we aligned what each one counted as the smallest detectable precipitate, so a BMD number only means something together with its detection limit.
 
-*Lesson: a model is only as credible as the method behind its data.*
+The same holds when real labels are scarce. Defects that matter are rare, so it is tempting to fill the gap with synthetic examples, from a generative model or a simulator. Synthetic data inherit the method behind the labels they were made from: images generated from one inspection tool's defect maps teach a model that tool's detection limit, and a simulator teaches its own assumptions. Synthetic data can help a model see more variety. They cannot tell it whether it is right. That test needs real wafers, measured by a recorded method, that played no part in training or in generating the synthetic set.
+
+*Lesson: a model is only as credible as the method behind its data, and synthetic data cannot vouch for themselves.*
 
 ## What this means for an AI-native fab
 
@@ -143,7 +145,8 @@ I learned this matching laser scattering tomography tools: two instruments looki
 2. Reduce the number of reference wafers from 12 to 4. How does the uncertainty of the bridge factor change? How many reference wafers would you keep in practice, and why?
 3. Explain in your own words why a detection limit makes two methods disagree even when both are "correct".
 4. Design a data record for one BMD measurement that would let a model use it safely: list every field you would store.
-5. (Discussion) A reader asked whether physics-informed AI could combine both methods, the precipitation physics and each instrument's detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.
+5. A team trains a defect classifier on 200 real images and 5,000 synthetic images generated from them, and reports 98% accuracy on a test set drawn from the same pool. List what that number does and does not show, and design a test that would convince you.
+6. (Discussion) A reader asked whether physics-informed AI could combine both methods, the precipitation physics and each instrument's detection limit to estimate the underlying size distribution. Sketch how such a model would work and what reference measurement would anchor the smallest sizes.
 
 **Further reading**
 

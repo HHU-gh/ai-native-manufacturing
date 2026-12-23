@@ -111,6 +111,62 @@ For this simple EWMA controller, with true gain $b$, assumed gain $\hat b$ and w
 
 Even where we automated corrections, the SPC chart remained the first thing I looked at, because it is the one check the controller cannot argue with.
 
+## Many sensors at once: multivariate fault detection
+
+A modern process tool reports dozens to hundreds of sensor traces per wafer: pressures, flows, temperatures, powers, valve positions. Charting each one separately has two problems. With many charts, false alarms add up. And many faults do not push any single sensor outside its limits; they break the *relationship* between sensors. A heater that draws more power for the same temperature, or a flow that no longer follows its set point, can stay inside every individual limit.
+
+Fault detection and classification (FDC) systems handle this with multivariate statistics [@macgregor1995mspc; @wise1996chemometrics]. Principal component analysis (PCA) learns, from normal runs, the few directions in which the sensors normally move together. Each new run then gets two numbers:
+
+- **Hotelling's T²:** how far the run is from normal *along* the learned directions, an unusually large but familiar kind of movement;
+- **Squared prediction error (SPE, also called Q):** how far the run is *off* those directions, a new kind of movement that normal data never showed.
+
+```{python}
+#| label: fig-fdc
+#| fig-cap: "Illustrative data: a fault that breaks the link between heater power and temperature. Neither sensor leaves its own limits (top two panels); the SPE statistic from PCA flags it at once (bottom)."
+rng = np.random.default_rng(11)
+m, n_train = 200, 100
+load = rng.normal(0, 1, m)                        # common driver, e.g. chamber load
+power = 50 + 2.0 * load + rng.normal(0, 0.3, m)   # heater power (a.u.)
+temp = 400 + 3.0 * load + rng.normal(0, 0.45, m)  # temperature (a.u.)
+power[150:] += 1.5                                # fault: more power for the same temperature
+
+X = np.column_stack([power, temp])
+mu, sd = X[:n_train].mean(0), X[:n_train].std(0)
+Z = (X - mu) / sd
+_, s, Vt = np.linalg.svd(Z[:n_train], full_matrices=False)
+P = Vt[:1].T                                      # keep one principal component
+lam1 = s[0] ** 2 / (n_train - 1)
+scores = Z @ P
+t2 = scores[:, 0] ** 2 / lam1
+spe = ((Z - scores @ P.T) ** 2).sum(1)
+t2_lim, spe_lim = np.quantile(t2[:n_train], 0.99), np.quantile(spe[:n_train], 0.99)
+
+fig, axes = plt.subplots(3, 1, figsize=(6.5, 6), sharex=True)
+for ax, y, name in [(axes[0], power, "Heater power"), (axes[1], temp, "Temperature")]:
+    m0, s0 = y[:n_train].mean(), y[:n_train].std()
+    ax.plot(y, lw=0.9, color="#1f3b63")
+    for k in (-3, 3):
+        ax.axhline(m0 + k * s0, color="#c0392b", lw=0.8, ls="--")
+    ax.set_ylabel(name, fontsize=8)
+axes[2].plot(spe, lw=0.9, color="#0e9488", label="SPE")
+axes[2].axhline(spe_lim, color="#c0392b", lw=0.8, ls="--", label="99% limit")
+axes[2].legend(fontsize=7.5, loc="upper left")
+axes[2].set_xlabel("Run")
+for ax in axes:
+    ax.axvline(150, color="#e08a00", lw=0.8)
+plt.tight_layout()
+plt.show()
+
+print(f"Fault runs flagged by single-sensor 3-sigma limits: "
+      f"{np.mean(np.abs(power[150:] - power[:n_train].mean()) > 3 * power[:n_train].std()):.0%} (power), "
+      f"{np.mean(np.abs(temp[150:] - temp[:n_train].mean()) > 3 * temp[:n_train].std()):.0%} (temperature)")
+print(f"Fault runs flagged by SPE: {np.mean(spe[150:] > spe_lim):.0%}")
+```
+
+The physics explains why this works. Power and temperature move together because both follow the same load. A fault that changes the heat balance breaks that link, and SPE measures exactly that break. It also explains the limits of the method: PCA learns *normal*, so after a PM, a part change or a new recipe, "normal" must be learned again, or every run looks like a fault. And SPE says *that* the relationship broke, not *why*; the sensors that contribute most to it are where the engineer starts looking.
+
+*Lesson: many faults hide in the relationship between sensors, not in any one sensor; chart the relationship.*
+
 ## What changes in the organization
 
 AI-native manufacturing does not mean removing engineers from the control loop. It means building systems that understand their physical processes, anticipate risks and take increasingly capable actions with appropriate oversight.
@@ -131,6 +187,7 @@ The move from SPC to adaptive control is therefore not a software upgrade. It ch
 - **Start with run-to-run control where the physics is simple and the gain is well known.**
 - **Bound every automatic adjustment** in size and range, with a fallback to the qualified recipe.
 - **Monitor the controller, not only the process:** its corrections, its model error, its oscillation.
+- **Use multivariate FDC for tool sensors,** and re-learn its normal baseline after every PM or recipe change.
 - **Decide case by case which loops close automatically** and which stay with an engineer.
 
 ## Lessons
@@ -138,6 +195,7 @@ The move from SPC to adaptive control is therefore not a software upgrade. It ch
 - SPC is the alarm; control is the hand on the knob.
 - Trust the prediction, bound the action, name the owner.
 - Closing the loop multiplies a model's errors as well as its insight.
+- Many faults hide in the relationship between sensors; chart the relationship.
 - An adaptive process needs engineers who supervise the adapter.
 
 ## For the classroom
@@ -148,6 +206,11 @@ The move from SPC to adaptive control is therefore not a software upgrade. It ch
 2. Find the assumed gain at which the "wrong model" controller becomes unstable. Check your answer against the stability condition in the note.
 3. Add a limit so that no single adjustment changes the recipe by more than 0.5 units. How does that change the behavior of the wrong-gain controller?
 4. Reduce the SPC investigation delay from 10 runs to 2. How close does SPC with manual correction get to the run-to-run controller? What does that suggest about where to invest first?
-5. (Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?
+5. In the FDC example, make the fault a common rise of both power and temperature in their normal ratio. Which statistic sees it now, T² or SPE, and why?
+6. (Discussion) Which process decisions would you trust AI to carry out on its own today, and which should remain under engineering control?
+
+**Further reading**
+
+For multivariate monitoring with PCA, T² and SPE, see MacGregor and Kourti [@macgregor1995mspc] and Wise and Gallagher [@wise1996chemometrics].
 
 *This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026spc].

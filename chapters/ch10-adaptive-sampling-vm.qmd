@@ -134,6 +134,42 @@ Seen this way, VM is not a replacement for metrology. It is a sampling policy wi
 
 *Lesson: a virtual measurement is a sampling decision; it must earn its range and keep re-earning it.*
 
+## When old data help, and when they mislead
+
+A new chamber, or the same chamber after a wet clean, starts with few measured wafers. The tempting shortcut is to reuse a model trained on a sister chamber, or on the same chamber's history. Machine learning calls this transfer learning [@pan2010transfer]. It helps when the physics that links sensors to the result is the same and only an offset differs. It hurts, which is called negative transfer, when the link itself has changed: a clean resets wall conditions, a new part shifts the plasma, and the old data now teach the model the wrong slope.
+
+```{python}
+#| label: tbl-transfer
+#| tbl-cap: "Illustrative data: predicting film thickness on a target chamber. Reusing the sister chamber's model as is fails after a clean; re-anchoring it with a few new wafers recovers most of the accuracy."
+import pandas as pd
+rng = np.random.default_rng(21)
+
+def chamber(n, slope, offset):
+    x = rng.uniform(-1, 1, n)                        # sensor feature, e.g. normalized RF power
+    return x, offset + slope * x + rng.normal(0, 0.1, n)
+
+xs, ys = chamber(400, 1.0, 10.0)                     # sister chamber, long history
+cases = {"Same physics, offset only": (1.0, 10.4),
+         "After a clean: the slope changed": (0.6, 10.4)}
+rows = []
+for case, (slope, offset) in cases.items():
+    xt, yt = chamber(8, slope, offset)               # 8 measured wafers on the target chamber
+    xv, yv = chamber(200, slope, offset)             # wafers the model has not seen
+    b_s, a_s = np.polyfit(xs, ys, 1)
+    rmse = lambda pred: np.sqrt(np.mean((pred - yv) ** 2))
+    r_reuse = rmse(a_s + b_s * xv)
+    a_anchor = np.mean(yt - b_s * xt)                # keep the slope, re-fit only the offset
+    r_anchor = rmse(a_anchor + b_s * xv)
+    b_t, a_t = np.polyfit(xt, yt, 1)                 # re-fit slope and offset on 8 wafers
+    r_local = rmse(a_t + b_t * xv)
+    rows.append([case, r_reuse, r_anchor, r_local])
+pd.DataFrame(rows, columns=["Case", "Reuse as is", "Re-anchor offset", "Re-fit on 8 wafers"]).round(3)
+```
+
+When only the offset differs, re-anchoring the old model with a handful of wafers beats both reusing it and fitting from scratch on so few points. When the slope changed, re-anchoring is not enough: the old data carry the wrong physics, and the few new wafers must be allowed to change the model. In practice the first question is not which algorithm to use, but which events change the physical link. Chamber state, the time since the last clean, and part changes should then be inputs or re-qualification triggers, not noise.
+
+*Lesson: transfer the physics, re-anchor the offset, and re-learn the link whenever the hardware has changed it.*
+
 ## Making AI-driven policies outlive their authors
 
 AI makes the durability problem harder. A policy written as SPC rules can at least be read. A policy embedded in a model, with learned thresholds and features, is opaque to the next owner. If rule-based adaptive sampling decayed after one change of ownership, a model-based one will decay faster unless durability is designed in from the start.
@@ -153,6 +189,7 @@ The common thread is that the policy's reasoning must live in the system, not in
 - **Choose charted statistics to match the physics of expected drifts:** mean for global offsets, zones or bands for local ones.
 - **Keep a baseline measurement that adaptive logic can never remove.**
 - **Treat virtual metrology as a sampling policy** with a qualified range and a re-qualification trigger.
+- **Reuse models across chambers only for what the physics shares;** re-anchor offsets with a few measured wafers and re-learn after cleans and part changes.
 - **Make the value visible** with a ledger of escalations and savings.
 - **Give every policy an owner role, a policy card and a re-validation schedule.**
 
@@ -162,6 +199,7 @@ The common thread is that the policy's reasoning must live in the system, not in
 - The statistic you chart is a physics decision.
 - A smart policy without an owner decays to the simplest thing that runs.
 - A virtual measurement must earn its range and keep re-earning it.
+- Transfer the physics, re-anchor the offset, re-learn the link when hardware changes it.
 
 ## For the classroom
 
@@ -171,6 +209,11 @@ The common thread is that the policy's reasoning must live in the system, not in
 2. Add charts for all five rings and count false alarms over the first 100 wafers. How would you control the total false-alarm rate across many charts?
 3. Write a policy card for a virtual metrology model of your choice: decision, physics, qualified range, safe default, re-qualification triggers, owner.
 4. List three events in a fab that should force a VM model to re-qualify before it is trusted again.
-5. (Discussion) Have you seen a smart sampling or control scheme quietly disappear? What killed it: ownership, tooling, cost or trust?
+5. In the transfer example, vary the number of target-chamber wafers from 3 to 30. At what number does a fresh fit beat re-anchoring in each case? How would you decide in a fab, before you know whether the slope changed?
+6. (Discussion) Have you seen a smart sampling or control scheme quietly disappear? What killed it: ownership, tooling, cost or trust?
+
+**Further reading**
+
+For transfer learning and negative transfer, see the survey by Pan and Yang [@pan2010transfer].
 
 *This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026sampling]. The 2007 account is a personal communication from a former fab engineer, given from memory and used with permission.

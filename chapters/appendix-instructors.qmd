@@ -1,0 +1,45 @@
+# For instructors {#sec-instructors}
+
+This book can serve as the main text for a one-semester course on AI in semiconductor manufacturing, or as a companion to a course on machine learning methods. It puts physics, measurement and decision ownership first, and teaches methods where a manufacturing problem calls for them. Students who need more depth in a method should pair it with a methods text (see the end of this appendix).
+
+## A 14-week course plan
+
+| Week | Chapters | Main idea | Method practiced |
+|---|---|---|---|
+| 1 | @sec-physics, @sec-epi | Why AI in a fab needs physics; the wafer as the starting point | Physics-shaped features |
+| 2 | @sec-measurement, @sec-uncertainty | Measurement as the source of truth | Gauge study, uncertainty propagation |
+| 3 | @sec-two-answers | Labels depend on the measurement method | Bridging methods; synthetic data checks |
+| 4 | @sec-spc | From SPC to run-to-run control | EWMA control, stability |
+| 5 | @sec-spc | Faults in the relationship between sensors | PCA, Hotelling's T², SPE |
+| 6 | @sec-first-decision | Letting AI choose when to measure | Risk-based sampling |
+| 7 | @sec-vm | Adaptive sampling and virtual metrology | Regression, transfer across chambers |
+| 8 | | Project proposals | |
+| 9 | @sec-missing-link, @sec-decision-authority | From prediction to decision; who may act | Decision rules with uncertainty |
+| 10 | @sec-slip | A physics-first worked example | Hybrid physics and data models |
+| 11 | @sec-flatness, @sec-packaging | Geometry and inspection | Image and wafer-map classification |
+| 12 | @sec-lab | Autonomous loops | Bayesian optimization |
+| 13 | @sec-org, @sec-blo, @sec-testing | The AI-native organization; testing AI tools | Evaluation design |
+| 14 | @sec-piasm | Physics-informed autonomous manufacturing | Project presentations |
+
+## Public datasets for exercises and projects
+
+The worked examples use fictional data, so that every pattern is visible and every number can be changed. For projects with real data, two public semiconductor datasets are widely used:
+
+- **WM-811K:** about 811,000 wafer maps, part of them labeled with failure patterns such as center, edge ring, scratch and donut [@wu2015wm811k]. It suits the classification exercises in @sec-packaging and the label questions in @sec-two-answers. Its class imbalance is itself a lesson.
+- **SECOM:** process sensor data from a semiconductor line, with pass/fail outcomes and many missing values [@mccann2008secom]. It suits the multivariate fault detection in @sec-spc and the uncertainty questions in @sec-uncertainty.
+
+When students use real data, ask them to state what each label was measured with and what they do not know about it. That question is the thread of this book.
+
+## Assessment ideas
+
+- **Exercises:** the *For the classroom* exercises in each chapter, with the code changed and the result explained in physical terms.
+- **A policy card:** for a model of the student's choice, the one-page card from @sec-vm: decision, physics, qualified range, safe default, re-qualification triggers, owner.
+- **A project:** a model on a public dataset or a fictional process the student builds, judged on whether it is trustworthy, not only accurate. Was it tested on data it had not seen? Does it report uncertainty? Does it say where it should not be used?
+
+## Methods this book leaves to other texts
+
+Some methods appear only briefly here, because the book's subject is when to trust them rather than how they work inside:
+
+- deep learning and generative models [@goodfellow2016dl];
+- reinforcement learning for control [@sutton2018rl];
+- statistical process control and design of experiments in depth [@montgomery2019sqc; @montgomery2017doe].

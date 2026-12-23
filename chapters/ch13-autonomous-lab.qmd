@@ -121,6 +121,57 @@ The twin found a second effect. With a chuck contamination fault, every reading 
 
 Whenever a tool and the product data disagreed, the monitor wafer was the referee I trusted most.
 
+## How the loop chooses its next experiment
+
+A self-driving laboratory saves time because it does not test a grid of recipes. After each result it decides which experiment is most worth running next. The usual method is Bayesian optimization [@shahriari2016bo]. A surrogate model, often a Gaussian process, predicts the result for every untested setting *and* how unsure it is. An acquisition rule then picks the next setting, trading off two aims: exploit a region that already looks good, or explore a region the model knows little about.
+
+The measurement sits at the center of this loop. The surrogate is fitted to measured results, so measurement noise must be in the model. If it is set too small, the optimizer chases noise and declares a lucky reading the optimum. If it is set too large, it never trusts anything it sees.
+
+```{python}
+#| label: fig-bo
+#| fig-cap: "Illustrative data: Bayesian optimization of one recipe setting. After 8 measured experiments, the Gaussian process (line and band) has located the narrow optimum; a grid of 8 experiments steps over it and settles on the smaller, broader peak."
+rng = np.random.default_rng(7)
+f = lambda x: np.exp(-(x - 0.64) ** 2 / 0.004) + 0.4 * np.exp(-(x - 0.25) ** 2 / 0.03)  # true response (illustrative)
+noise = 0.03                                                    # measurement noise, known from a gauge study
+
+def gp(xtr, ytr, xq, ell=0.06, sn=noise):
+    k = lambda a, b: np.exp(-(a[:, None] - b[None, :]) ** 2 / (2 * ell ** 2))
+    K = k(xtr, xtr) + sn ** 2 * np.eye(len(xtr))
+    Ks = k(xq, xtr)
+    mean = Ks @ np.linalg.solve(K, ytr)
+    var = 1 - np.einsum("ij,ji->i", Ks, np.linalg.solve(K, Ks.T))
+    return mean, np.sqrt(np.clip(var, 1e-12, None))
+
+xq = np.linspace(0, 1, 401)
+x_bo = np.array([0.1, 0.5, 0.9])                                # three starting experiments
+y_bo = f(x_bo) + rng.normal(0, noise, 3)
+for _ in range(5):                                              # five chosen experiments
+    mean, sd = gp(x_bo, y_bo, xq)
+    x_next = xq[np.argmax(mean + 2.0 * sd)]                     # upper confidence bound rule
+    x_bo = np.append(x_bo, x_next)
+    y_bo = np.append(y_bo, f(x_next) + rng.normal(0, noise))
+
+x_grid = np.linspace(0, 1, 8)
+y_grid = f(x_grid) + rng.normal(0, noise, 8)
+mean, sd = gp(x_bo, y_bo, xq)
+
+fig, ax = plt.subplots(figsize=(6.5, 3.4))
+ax.plot(xq, f(xq), color="#888888", lw=1, ls="--", label="True response (unknown)")
+ax.plot(xq, mean, color="#1d6fd8", lw=1.2, label="GP prediction")
+ax.fill_between(xq, mean - 2 * sd, mean + 2 * sd, color="#1d6fd8", alpha=0.15)
+ax.scatter(x_bo, y_bo, color="#0e9488", zorder=3, s=22, label="Chosen experiments (8)")
+ax.scatter(x_grid, y_grid, color="#e08a00", marker="x", zorder=3, s=26, label="Grid experiments (8)")
+ax.set_xlabel("Recipe setting (normalized)"); ax.set_ylabel("Result (a.u.)"); ax.set_ylim(-0.6, 1.7)
+ax.legend(fontsize=7.5, loc="upper left")
+plt.tight_layout(); plt.show()
+
+print(f"Best setting found, chosen experiments: {x_bo[np.argmax(y_bo)]:.2f}; grid: {x_grid[np.argmax(y_grid)]:.2f}; true optimum: 0.64")
+```
+
+Two things carry over from the lab to the fab. The optimizer is only as good as the noise it assumes, so the gauge study (@sec-uncertainty) is an input to the algorithm, not paperwork. And in production, the acquisition rule must respect limits the lab can ignore: settings that risk scrap or tool damage are excluded before the optimizer ever sees them, and each chosen experiment is approved like any other split (@sec-decision-authority).
+
+*Lesson: a self-driving loop is an optimizer around a measurement; give it the measurement's true noise and the fab's hard limits.*
+
 ## Towards autonomous metrology and process control
 
 A self-driving laboratory shows what a closed loop looks like when every piece works together. For metrology in a fab, I see a practical path in four steps:
@@ -139,6 +190,7 @@ None of this replaces the metrology engineer. It changes the job from reacting t
 - **Keep production decisions deterministic and auditable;** let language models explain, never supply numbers.
 - **Keep reference wafers and correlated equipment signals** as the only reliable view of tool health.
 - **Use a twin with known ground truth** to score holds, tune monitoring and rehearse policies.
+- **Give any optimizer the measured noise and the hard limits** before it chooses experiments.
 
 ## Lessons
 
@@ -146,6 +198,7 @@ None of this replaces the metrology engineer. It changes the job from reacting t
 - Know which part of the signal is the wafer and which is the tool.
 - Place each kind of intelligence where its failure modes are acceptable.
 - A tool drift is invisible to product data; only a known reference can see it.
+- A self-driving loop is an optimizer around a measurement.
 
 ## For the classroom
 
@@ -155,6 +208,11 @@ None of this replaces the metrology engineer. It changes the job from reacting t
 2. Change the monitor interval to 8 hours and to 12 hours. Plot the drift size at detection against the interval and compare it with the cost of the extra monitor wafers.
 3. Design an experiment that tells a tool fault from a process change using only product wafers and one reference wafer.
 4. Explain why a thickness map can contain far less short-wavelength roughness than either surface map of the same wafer.
-5. (Discussion) What would you allow an autonomous metrology system to decide on its own, and what should always stay with an engineer?
+5. In the Bayesian optimization example, set the assumed noise to 0.001 while the real noise stays 0.03, then to 0.3. How does the choice of experiments change, and which setting is declared best?
+6. (Discussion) What would you allow an autonomous metrology system to decide on its own, and what should always stay with an engineer?
+
+**Further reading**
+
+For Bayesian optimization, see the review by Shahriari et al. [@shahriari2016bo]; for self-driving laboratories, Abolhasani and Kumacheva [@abolhasani2023sdl].
 
 *This chapter expands an edition of* AI-Native Manufacturing Notes [@hu2026lab].
