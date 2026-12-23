@@ -49,6 +49,7 @@ book:
         - chapters/ch18-piasm.qmd
   appendices:
     - chapters/appendix-glossary.qmd
+    - chapters/appendix-instructors.qmd
     - chapters/appendix-template.qmd
 
 format:
